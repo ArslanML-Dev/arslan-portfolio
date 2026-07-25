@@ -24,6 +24,10 @@
   </a>
 </p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Canva%20Essentials-Certificate%20%F0%9F%8F%86-00C4CC?style=for-the-badge&logo=canva&logoColor=white" alt="Canva Essentials Certificate" />
+</p>
+
 ---
 
 ## 🚀 Overview
@@ -84,12 +88,22 @@ arslan-portfolio/
 
 ---
 
+## 🏆 Achievements & Design Projects
+
+| Type | Title | Platform | Description |
+|---|---|---|---|
+| 🎓 **Certificate** | Canva Essentials | Canva (Official) | Completed Canva's official essentials program covering design fundamentals, typography, color theory & brand consistency |
+| 🖼️ **Project** | Canva Poster Designs | Canva | Designed professional posters applying visual hierarchy, whitespace & brand consistency for college events & digital outreach |
+| ✨ **Project** | Canva Motion & Animation | Canva | Created dynamic animated visuals with slide transitions, element animations & motion graphics for engaging digital content |
+
+---
+
 ## 🧠 About Me
 
 I'm a **3rd-year B.Tech Computer Science student** at GL Bajaj Institute of Technology and Management, Greater Noida. I'm actively learning Data Science and Machine Learning through hands-on projects, Kaggle datasets, and self-study. This portfolio reflects where I am *right now* — and where I'm headed.
 
 **Currently building skills in:**
-`Python` · `NumPy` · `Pandas` · `Matplotlib` · `Scikit-learn` · `Git & GitHub` · `Streamlit`
+`Python` · `NumPy` · `Pandas` · `Matplotlib` · `Scikit-learn` · `Git & GitHub` · `Streamlit` · `Canva`
 
 ---
 
