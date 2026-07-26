@@ -11,6 +11,10 @@
     <img src="https://img.shields.io/badge/🌐 Live Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo" />
   </a>
   &nbsp;
+  <a href="https://arslan-portfolio-lac.vercel.app/resume.pdf" target="_blank">
+    <img src="https://img.shields.io/badge/📄 View Resume-PDF-blue?style=for-the-badge&logo=adobe-acrobat-reader&logoColor=white" alt="View Resume" />
+  </a>
+  &nbsp;
   <a href="https://github.com/ArslanML-Dev" target="_blank">
     <img src="https://img.shields.io/badge/GitHub-ArslanML--Dev-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
   </a>
