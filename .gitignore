@@ -1,0 +1,8 @@
+
+# Secrets (never commit)
+.env
+.env.*
+*.pem
+*.key
+!.env.example
+!.env.*.example
