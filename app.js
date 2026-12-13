@@ -95,7 +95,7 @@ if (copyBtn) {
     const email = copyBtn.dataset.email;
     try {
       await navigator.clipboard.writeText(email);
-      copyStatus.textContent = 'Email copied. Talk soon!';
+      copyStatus.textContent = 'Email copied.';
     } catch {
       copyStatus.textContent = email;
     }
