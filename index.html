@@ -1,683 +1,349 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arslan Khan | AI/ML Engineer · GenAI · Python</title>
   <meta name="description"
-    content="Personal portfolio of Arslan Khan — Computer Science student at GL Bajaj Institute, passionate about Data Science, Machine Learning, and Python. Available for opportunities." />
-  <title>Arslan Khan | Data Scientist &amp; ML Enthusiast</title>
+    content="Arslan Khan: B.Tech CSE (Data Science) student, batch 2028, who has built and deployed 3 live AI products: MindStage, Bio Mantra and Yatra AI. CodeChef 2-Star, 170+ problems solved." />
+  <meta name="theme-color" content="#071226" />
+  <meta property="og:title" content="Arslan Khan | AI/ML Engineer · GenAI · Python" />
+  <meta property="og:description" content="I build AI that ships. 3 live AI products, CodeChef 2-Star (max 1497), 170+ problems solved." />
+  <meta property="og:image" content="https://arslan-portfolio-lac.vercel.app/photo.jpg" />
+  <meta property="og:url" content="https://arslan-portfolio-lac.vercel.app/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071226'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='900' font-size='28' fill='%235EB8FF' text-anchor='middle'%3EAK%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-  <!-- Ambient blobs & cursor glow -->
-  <div class="cursor-glow" id="cursorGlow"></div>
-  <div class="blob blob-1"></div>
-  <div class="blob blob-2"></div>
-  <div class="blob blob-3"></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <!-- ============ NAVBAR ============ -->
-  <nav class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="#home" class="nav-logo">
-        <span class="logo-bracket">&lt;</span>Arslan<span class="logo-bracket">/&gt;</span>
-      </a>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
-        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
-        <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
-        <li><a href="#education" class="nav-link" data-section="education">Education</a></li>
-        <li><a href="#achievements" class="nav-link" data-section="achievements">Achievements</a></li>
-        <li><a href="#hobbies" class="nav-link" data-section="hobbies">Hobbies</a></li>
-        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
-      </ul>
-      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+  <header class="navbar" id="navbar">
+    <nav class="nav-container" aria-label="Main">
+      <a href="#home" class="nav-logo" aria-label="Arslan Khan, back to top">AK<span>.</span></a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
         <span></span><span></span><span></span>
       </button>
-    </div>
-  </nav>
-  <!-- ============ HERO SECTION ============ -->
-  <section class="hero" id="home">
-    <div class="hero-bg"></div>
-    <div class="hero-particles" id="particles"></div>
-    <div class="hero-content">
-      <div class="hero-badge reveal">
-        <span class="badge-dot"></span>
-        Available for opportunities
-      </div>
-      <h1 class="hero-title reveal">
-        Hi, I'm <span class="gradient-text">Arslan Khan</span>
-      </h1>
-      <h2 class="hero-subtitle reveal">
-        <span class="typed-text" id="typed-text"></span><span class="typed-cursor">|</span>
-      </h2>
-      <p class="hero-description reveal">
-        A curious mind exploring data science and machine learning — currently a 3rd year
-        B.Tech CS student at GL Bajaj, self-learning Python
-        and building projects one dataset at a time.
-      </p>
-      <div class="hero-cta reveal">
-        <a href="#contact" class="btn btn-primary">
-          <span>Get In Touch</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M5 12h14M12 5l7 7-7 7" />
-          </svg>
-        </a>
-        <a href="#skills" class="btn btn-outline">Explore My Skills</a>
-      </div>
-    </div>
-    <div class="hero-visual reveal">
-      <div class="hero-photo-glow"></div>
-      <div class="hero-photo-wrap">
-        <img src="photo.jpg" alt="Arslan Khan" class="hero-photo" />
-      </div>
-    </div>
-    <a href="#about" class="scroll-indicator" aria-label="Scroll down">
-      <div class="scroll-dot"></div>
-    </a>
-  </section>
-  <!-- ============ ABOUT SECTION ============ -->
-  <section class="about" id="about">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Who I Am</span>
-        <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
-        <div class="section-line"></div>
-      </div>
-      <div class="about-grid">
-        <div class="about-image-wrap reveal">
-          <div class="about-card-glow"></div>
-          <div class="about-avatar">
-            <div class="avatar-ring"></div>
-            <div class="photo-frame">
-              <img src="photo.jpg" alt="Arslan Khan" class="profile-photo"
-                onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
-              <div class="photo-fallback">
-                <span>AK</span>
-              </div>
-            </div>
-          </div>
-          <div class="about-badges">
-            <div class="about-badge" style="--d: 0s">
-              <span>🐍</span> Python Learner
-            </div>
-            <div class="about-badge" style="--d: 0.1s">
-              <span>📊</span> Data Enthusiast
-            </div>
-            <div class="about-badge" style="--d: 0.2s">
-              <span>🤖</span> ML Explorer
-            </div>
-          </div>
-        </div>
-        <div class="about-content reveal">
-          <h3 class="about-heading">Learning, Building, <span class="gradient-text">Growing.</span></h3>
-          <p class="about-text">
-            I'm Arslan Khan, a 3rd year B.Tech Computer Science student at GL Bajaj Institute of Technology and
-            Management, Greater Noida. I'm currently on my journey into Data Science and Machine Learning — learning
-            every day through online resources, Kaggle practice, and hands-on mini projects.
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#proof" class="nav-link" data-section="proof">Proof</a></li>
+        <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+        <li><a href="resume.pdf" target="_blank" rel="noopener" class="nav-resume">Resume</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="status"><span class="status-dot" aria-hidden="true"></span>Open to AI/ML &amp; SDE internships</p>
+          <h1 class="hero-title">Arslan Khan</h1>
+          <p class="hero-role">AI/ML Engineer <span aria-hidden="true">/</span> GenAI <span aria-hidden="true">/</span> Python</p>
+          <p class="hero-line">I build AI that <em>ships</em>.</p>
+          <p class="hero-intro">
+            B.Tech CSE (Data Science) student, batch 2028, who has built and deployed
+            <strong>3 live AI products</strong>: a RAG classroom platform, an air-quality forecaster with
+            <strong>26% lower error</strong> and an SIH travel planner.
           </p>
-          <p class="about-text">
-            I'm at the beginning of an exciting road and I embrace that honestly. I believe the best way to learn is by
-            doing — exploring real datasets, experimenting with code, and gradually building the skills that matter.
-            Certifications and bigger projects are coming very soon! 🚀
-          </p>
-          <div class="about-highlights">
-            <div class="highlight-item">
-              <div class="highlight-icon">📚</div>
-              <div>
-                <strong>Lifelong Learner</strong>
-                <p>Always exploring new concepts, tools and AI/ML research</p>
-              </div>
-            </div>
-            <div class="highlight-item">
-              <div class="highlight-icon">💡</div>
-              <div>
-                <strong>Creative Thinker</strong>
-                <p>I think outside the box and love finding novel solutions</p>
-              </div>
-            </div>
-            <div class="highlight-item">
-              <div class="highlight-icon">🔍</div>
-              <div>
-                <strong>Detail-Oriented</strong>
-                <p>I care about precision, accuracy and clean, readable code</p>
-              </div>
-            </div>
-            <div class="highlight-item">
-              <div class="highlight-icon">🎯</div>
-              <div>
-                <strong>Problem Solver</strong>
-                <p>Analytical mindset focused on impactful, data-driven solutions</p>
-              </div>
-            </div>
-          </div>
-          <div class="about-cta">
-            <a href="#contact" class="btn btn-primary">Let's Connect</a>
-            <a href="resume.pdf" target="_blank" class="btn btn-ghost">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" />
-              </svg>
-              Resume
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">See my projects
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
+            </a>
+            <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-outline">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3" /></svg>
+              Resume (PDF)
             </a>
           </div>
+          <ul class="hero-links" aria-label="Profiles">
+            <li><a href="https://github.com/ArslanML-Dev" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/arslan-khan-ab41b62ba/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://leetcode.com/u/arslantechno05/" target="_blank" rel="noopener">LeetCode</a></li>
+            <li><a href="https://www.codechef.com/users/arslanml_dev" target="_blank" rel="noopener">CodeChef</a></li>
+          </ul>
+        </div>
+        <div class="hero-photo">
+          <img src="photo.jpg" alt="Portrait of Arslan Khan" width="1024" height="1024" />
+          <p class="photo-tag"><span>Lucknow, India</span><span>GL Bajaj · AKTU</span></p>
         </div>
       </div>
-    </div>
-  </section>
-  <!-- ============ SKILLS SECTION ============ -->
-  <section class="skills" id="skills">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Currently Learning</span>
-        <h2 class="section-title">My <span class="gradient-text">Skills</span></h2>
-        <div class="section-line"></div>
-        <p class="section-subtitle">These are the skills I'm actively developing. Percentages reflect my honest current
-          level — not where I'm going, but where I am right now. 💪</p>
+
+      <div class="container">
+        <ul class="stats" aria-label="Quick numbers">
+          <li><span class="stat-num" data-count="3">3</span><span class="stat-label">AI products live</span></li>
+          <li><span class="stat-num" data-count="1497">1497</span><span class="stat-label">max CodeChef rating (2★)</span></li>
+          <li><span class="stat-num" data-count="474">474</span><span class="stat-label">best contest rank</span></li>
+          <li><span class="stat-num" data-count="170" data-suffix="+">170+</span><span class="stat-label">problems solved</span></li>
+        </ul>
       </div>
-      <!-- Programming Languages -->
-      <div class="skills-category reveal">
-        <div class="skills-cat-label"><span class="cat-dot"></span> Programming Languages</div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">01 · Projects</p>
+          <h2 class="section-title">Three products. All live.</h2>
+          <p class="section-sub">Not tutorials. Each one is deployed, has its code public, and solves a real problem.</p>
+        </div>
+
+        <article class="project reveal">
+          <div class="project-index" aria-hidden="true">01</div>
+          <div class="project-body">
+            <div class="project-top">
+              <h3 class="project-name">MindStage</h3>
+              <span class="project-date">Nov 2026 – Present</span>
+            </div>
+            <p class="project-tagline">AI classroom platform for teachers and students</p>
+            <ul class="project-points">
+              <li>Built a <strong>RAG pipeline</strong> (pgvector + Gemini) that answers student doubts only from the teacher's notes.</li>
+              <li>Live classes on a <strong>6-letter room code</strong>; <strong>WebSockets</strong> sync the lesson and stream students' answers to the teacher as live charts.</li>
+              <li>Strict <strong>Pydantic schema</strong> on Gemini-generated lessons and quizzes; <strong>21 tests</strong> run in CI.</li>
+            </ul>
+            <ul class="chips" aria-label="Stack">
+              <li>Python</li><li>FastAPI</li><li>PostgreSQL + pgvector</li><li>Gemini API</li><li>WebSockets</li><li>Next.js</li><li>Docker</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://mindstage-ai.vercel.app" target="_blank" rel="noopener" class="btn btn-small btn-primary">Live site ↗</a>
+              <a href="https://github.com/ArslanML-Dev/mindstage" target="_blank" rel="noopener" class="btn btn-small btn-outline">Code ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-index" aria-hidden="true">02</div>
+          <div class="project-body">
+            <div class="project-top">
+              <h3 class="project-name">Bio Mantra</h3>
+              <span class="project-date">Oct 2026 – Present</span>
+            </div>
+            <p class="project-tagline">Air-quality forecasting and climate-action app</p>
+            <div class="metric-row">
+              <div class="metric"><span class="metric-num">26%</span><span class="metric-label">lower error than a persistence baseline (MAE 18.1 vs 24.3 µg/m³)</span></div>
+              <div class="metric"><span class="metric-num">77%</span><span class="metric-label">recall on Poor-or-worse air days</span></div>
+            </div>
+            <ul class="project-points">
+              <li>Trained <strong>LightGBM</strong> on <strong>37,008 hourly readings</strong> to forecast next-day PM2.5.</li>
+              <li><strong>SHAP</strong> explains each forecast in one plain sentence.</li>
+              <li>Verified eco-action photos with <strong>YOLOv8</strong>, geofencing and duplicate checks, plus human review.</li>
+            </ul>
+            <ul class="chips" aria-label="Stack">
+              <li>Python</li><li>LightGBM</li><li>SHAP</li><li>Pandas</li><li>YOLOv8</li><li>FastAPI</li><li>SQLite</li><li>React + Capacitor</li><li>Docker</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://biomantra.vercel.app" target="_blank" rel="noopener" class="btn btn-small btn-primary">Live site ↗</a>
+              <a href="https://github.com/ArslanML-Dev/biomantra" target="_blank" rel="noopener" class="btn btn-small btn-outline">Code ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-index" aria-hidden="true">03</div>
+          <div class="project-body">
+            <div class="project-top">
+              <h3 class="project-name">Yatra AI</h3>
+              <span class="project-date">Aug 2026</span>
+            </div>
+            <p class="project-tagline">AI travel planner, built for Smart India Hackathon 2026</p>
+            <ul class="project-points">
+              <li>Generates <strong>day-wise itineraries</strong> from multi-factor scoring, <strong>4 km geographic clusters</strong> and time slots.</li>
+              <li>Interactive <strong>map</strong> (Leaflet + OpenStreetMap) with hands-free <strong>voice input</strong>.</li>
+            </ul>
+            <ul class="chips" aria-label="Stack">
+              <li>TypeScript</li><li>Next.js</li><li>Leaflet + OpenStreetMap</li><li>Web Speech API</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://yatra-ai-five.vercel.app" target="_blank" rel="noopener" class="btn btn-small btn-primary">Live site ↗</a>
+              <a href="https://github.com/ArslanML-Dev/yatra-ai" target="_blank" rel="noopener" class="btn btn-small btn-outline">Code ↗</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ PROOF ============ -->
+    <section class="section section-alt" id="proof">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">02 · Proof</p>
+          <h2 class="section-title">I show up. Every contest, every day.</h2>
+          <p class="section-sub">Competitive programming and a public DSA streak keep my problem-solving sharp.</p>
+        </div>
+        <div class="proof-grid">
+          <div class="proof-card proof-card-big reveal">
+            <p class="proof-label">CodeChef</p>
+            <p class="proof-headline">2-Star <span>max rating 1497</span></p>
+            <ul class="proof-list">
+              <li><strong>Rank 474</strong> in Monday Munch 032</li>
+              <li><strong>Rank 632</strong> in Starters 266</li>
+              <li><strong>15 rated</strong> contests</li>
+            </ul>
+            <a href="https://www.codechef.com/users/arslanml_dev" target="_blank" rel="noopener" class="text-link">CodeChef profile ↗</a>
+          </div>
+          <div class="proof-card reveal">
+            <p class="proof-label">Problem solving</p>
+            <p class="proof-headline">170+ <span>problems</span></p>
+            <p class="proof-text">Solved across CodeChef and LeetCode, mostly in Python.</p>
+            <a href="https://leetcode.com/u/arslantechno05/" target="_blank" rel="noopener" class="text-link">LeetCode profile ↗</a>
+          </div>
+          <div class="proof-card reveal">
+            <p class="proof-label">Hackathon</p>
+            <p class="proof-headline">SIH <span>2026</span></p>
+            <p class="proof-text">Built Yatra AI with my team for Smart India Hackathon 2026.</p>
+            <a href="https://github.com/ArslanML-Dev/yatra-ai" target="_blank" rel="noopener" class="text-link">See the code ↗</a>
+          </div>
+          <div class="proof-card reveal">
+            <p class="proof-label">In public</p>
+            <p class="proof-headline">30-day <span>DSA challenge</span></p>
+            <p class="proof-text">Posting what I solve and what I learned, every day, on LinkedIn.</p>
+            <a href="https://www.linkedin.com/in/arslan-khan-ab41b62ba/" target="_blank" rel="noopener" class="text-link">Follow along ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SKILLS ============ -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">03 · Skills</p>
+          <h2 class="section-title">What I build with</h2>
+          <p class="section-sub">Only what I've used in a shipped project or studied properly. No percentage bars.</p>
+        </div>
         <div class="skills-grid">
-          <div class="skill-card reveal" style="--i:0">
-            <div class="skill-card-glow"></div>
-            <div class="skill-icon">🐍</div>
-            <h3 class="skill-name">Python</h3>
-            <p class="skill-desc">Core Python, OOP, scripting &amp; automation</p>
-            <div class="skill-bar-wrap">
-              <div class="skill-bar" data-width="72">
-                <div class="skill-bar-fill"></div>
-              </div>
-              <span class="skill-pct">72%</span>
-            </div>
+          <div class="skill-group reveal">
+            <h3>Languages</h3>
+            <ul class="chips"><li>Python (Proficient)</li><li>SQL</li></ul>
           </div>
-          <div class="skill-card reveal" style="--i:1">
-            <div class="skill-card-glow"></div>
-            <div class="skill-icon">☕</div>
-            <h3 class="skill-name">Java</h3>
-            <p class="skill-desc">OOP fundamentals, basic DSA, college coursework</p>
-            <div class="skill-bar-wrap">
-              <div class="skill-bar" data-width="50">
-                <div class="skill-bar-fill"></div>
-              </div>
-              <span class="skill-pct">50%</span>
-            </div>
+          <div class="skill-group reveal">
+            <h3>GenAI &amp; LLMs</h3>
+            <ul class="chips"><li>RAG</li><li>pgvector</li><li>Gemini &amp; OpenAI APIs</li><li>Prompt Engineering</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>ML &amp; Deep Learning</h3>
+            <ul class="chips"><li>scikit-learn</li><li>LightGBM</li><li>SHAP</li><li>PyTorch basics</li><li>CNNs</li><li>YOLOv8</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Data</h3>
+            <ul class="chips"><li>NumPy</li><li>Pandas</li><li>Matplotlib</li><li>EDA</li><li>Feature Engineering</li><li>Time Series</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Backend &amp; Deployment</h3>
+            <ul class="chips"><li>FastAPI</li><li>REST APIs</li><li>WebSockets</li><li>PostgreSQL</li><li>Docker</li><li>CI/CD</li><li>Vercel</li></ul>
+          </div>
+          <div class="skill-group reveal">
+            <h3>Core CS</h3>
+            <ul class="chips"><li>DSA</li><li>OOP</li><li>DBMS</li><li>Operating Systems</li><li>System Design basics</li><li>Git</li></ul>
           </div>
         </div>
       </div>
-      <!-- Data Science Libraries -->
-      <div class="skills-category reveal">
-        <div class="skills-cat-label"><span class="cat-dot"></span> Data Science Libraries</div>
-        <div class="skills-grid">
-          <div class="skill-card reveal" style="--i:0">
-            <div class="skill-card-glow"></div>
-            <div class="skill-icon">🔢</div>
-            <h3 class="skill-name">NumPy</h3>
-            <p class="skill-desc">Arrays, numerical computing, linear algebra ops</p>
-            <div class="skill-bar-wrap">
-              <div class="skill-bar" data-width="65">
-                <div class="skill-bar-fill"></div>
-              </div>
-              <span class="skill-pct">65%</span>
-            </div>
-          </div>
-          <div class="skill-card reveal" style="--i:1">
-            <div class="skill-card-glow"></div>
-            <div class="skill-icon">🐼</div>
-            <h3 class="skill-name">Pandas</h3>
-            <p class="skill-desc">DataFrames, data cleaning, EDA &amp; wrangling</p>
-            <div class="skill-bar-wrap">
-              <div class="skill-bar" data-width="68">
-                <div class="skill-bar-fill"></div>
-              </div>
-              <span class="skill-pct">68%</span>
-            </div>
-          </div>
-          <div class="skill-card reveal" style="--i:2">
-            <div class="skill-card-glow"></div>
-            <div class="skill-icon">📈</div>
-            <h3 class="skill-name">Matplotlib</h3>
-            <p class="skill-desc">Charts, plots, data visualization &amp; storytelling</p>
-            <div class="skill-bar-wrap">
-              <div class="skill-bar" data-width="62">
-                <div class="skill-bar-fill"></div>
-              </div>
-              <span class="skill-pct">62%</span>
-            </div>
-          </div>
-          <div class="skill-card reveal" style="--i:3">
-            <div class="skill-card-glow"></div>
-            <div class="skill-icon">🤖</div>
-            <h3 class="skill-name">Scikit-learn</h3>
-            <p class="skill-desc">ML pipelines, regression, classification, clustering</p>
-            <div class="skill-bar-wrap">
-              <div class="skill-bar" data-width="55">
-                <div class="skill-bar-fill"></div>
-              </div>
-              <span class="skill-pct">55%</span>
-            </div>
-          </div>
+    </section>
 
-        </div>
-      </div>
-      <!-- Tools & Platforms -->
-      <div class="skills-category reveal">
-        <div class="skills-cat-label"><span class="cat-dot"></span> Tools &amp; Platforms</div>
-        <div class="skills-grid">
-          <div class="skill-card reveal" style="--i:0">
-            <div class="skill-card-glow"></div>
-            <div class="skill-icon">🐙</div>
-            <h3 class="skill-name">Git &amp; GitHub</h3>
-            <p class="skill-desc">Version control, repos, commits &amp; collaboration</p>
-            <div class="skill-bar-wrap">
-              <div class="skill-bar" data-width="60">
-                <div class="skill-bar-fill"></div>
-              </div>
-              <span class="skill-pct">60%</span>
-            </div>
-          </div>
-          <div class="skill-card reveal" style="--i:1">
-            <div class="skill-card-glow"></div>
-            <div class="skill-icon">🚀</div>
-            <h3 class="skill-name">Streamlit</h3>
-            <p class="skill-desc">Building interactive data web apps with Python</p>
-            <div class="skill-bar-wrap">
-              <div class="skill-bar" data-width="45">
-                <div class="skill-bar-fill"></div>
-              </div>
-              <span class="skill-pct">45%</span>
-            </div>
-          </div>
-          <div class="skill-card reveal" style="--i:2">
-            <div class="skill-card-glow"></div>
-            <div class="skill-icon">⚡</div>
-            <h3 class="skill-name">Vite</h3>
-            <p class="skill-desc">Fast frontend build tooling &amp; dev server setup</p>
-            <div class="skill-bar-wrap">
-              <div class="skill-bar" data-width="40">
-                <div class="skill-bar-fill"></div>
-              </div>
-              <span class="skill-pct">40%</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- Design Tools -->
-      <div class="skills-category reveal">
-        <div class="skills-cat-label"><span class="cat-dot"></span> Design Tools</div>
-        <div class="skills-grid">
-          <div class="skill-card reveal" style="--i:0">
-            <div class="skill-card-glow"></div>
-            <div class="skill-icon">🎨</div>
-            <h3 class="skill-name">Canva</h3>
-            <p class="skill-desc">Presentations, graphics &amp; social media design</p>
-            <div class="skill-bar-wrap">
-              <div class="skill-bar" data-width="75">
-                <div class="skill-bar-fill"></div>
-              </div>
-              <span class="skill-pct">75%</span>
-            </div>
-          </div>
-          <div class="skill-card reveal" style="--i:1">
-            <div class="skill-card-glow"></div>
-            <div class="skill-icon">🖌️</div>
-            <h3 class="skill-name">Adobe Suite</h3>
-            <p class="skill-desc">Photoshop &amp; Illustrator basics for design work</p>
-            <div class="skill-bar-wrap">
-              <div class="skill-bar" data-width="45">
-                <div class="skill-bar-fill"></div>
-              </div>
-              <span class="skill-pct">45%</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- ============ EDUCATION SECTION ============ -->
-  <section class="education" id="education">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">My Journey</span>
-        <h2 class="section-title">Education & <span class="gradient-text">Learning</span></h2>
-        <div class="section-line"></div>
-      </div>
-      <div class="timeline">
-        <div class="timeline-item reveal" style="--i:0">
-          <div class="timeline-dot">
-            <span>🎓</span>
-          </div>
-          <div class="timeline-card">
-            <div class="timeline-header">
-              <span class="timeline-tag">2024 – 2028</span>
-              <span class="timeline-status current">Current</span>
-            </div>
-            <h3 class="timeline-title">Bachelor of Technology in Computer Science</h3>
-            <p class="timeline-subtitle">GL Bajaj Institute of Technology and Management, Greater Noida, UP</p>
-            <p class="timeline-desc">
-              Currently in my 3rd year, studying core CS subjects. Developing an interest in data science and machine
-              learning alongside my coursework, and self-learning Python in my spare time.
-            </p>
-            <div class="timeline-tags">
-              <span>Computer Science</span><span>3rd Year</span><span>Python</span><span>Self-Learning</span>
-            </div>
-          </div>
-        </div>
-        <div class="timeline-item reveal" style="--i:1">
-          <div class="timeline-dot">
-            <span>🎨</span>
-          </div>
-          <div class="timeline-card">
-            <div class="timeline-header">
-              <span class="timeline-tag">2026</span>
-              <span class="timeline-status"
-                style="background:rgba(139,92,246,0.15);color:#a78bfa;border:1px solid rgba(139,92,246,0.3);">Completed</span>
-            </div>
-            <h3 class="timeline-title">Canva Essentials Certificate</h3>
-            <p class="timeline-subtitle">Canva — Official Certification Program</p>
-            <p class="timeline-desc">
-              Earned the official Canva Essentials Certificate, demonstrating proficiency in design fundamentals.
-              Applied skills to create professional posters and animated visuals for real-world use cases. 🏆
-            </p>
-            <div class="timeline-tags">
-              <span>Canva</span><span>Graphic Design</span><span>Animation</span><span>Visual Storytelling</span>
-            </div>
-            <a href="canva-certificate.pdf" target="_blank" rel="noopener" class="achievement-link" style="margin-top:10px;display:inline-flex;">
-              View Certificate
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- ============ ACHIEVEMENTS SECTION ============ -->
-  <section class="achievements" id="achievements">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Certified & Built</span>
-        <h2 class="section-title">Achievements &amp; <span class="gradient-text">Projects</span></h2>
-        <div class="section-line"></div>
-        <p class="section-subtitle">Certifications earned and creative projects built — highlighting design skills that
-          complement my technical journey.</p>
-      </div>
-      <div class="achievements-grid">
-
-        <!-- Canva Essentials Certificate -->
-        <div class="achievement-card reveal" style="--i:0">
-          <div class="achievement-card-glow"></div>
-          <div class="achievement-top">
-            <div class="achievement-icon-wrap">
-              <span class="achievement-icon">🏆</span>
-            </div>
-            <div class="achievement-badge-wrap">
-              <span class="achievement-type-badge cert">Certificate</span>
-            </div>
-          </div>
-          <h3 class="achievement-title">Canva Essentials Certificate</h3>
-          <p class="achievement-org">🎨 Canva — Official Program · 2026</p>
-          <p class="achievement-desc">
-            Completed the official Canva Essentials course and earned a verified certificate. Covers design
-            fundamentals, layout principles, typography, color theory, and brand consistency within Canva's ecosystem.
+    <!-- ============ ABOUT ============ -->
+    <section class="section section-alt" id="about">
+      <div class="container about-grid">
+        <div class="about-copy reveal">
+          <p class="kicker">04 · About</p>
+          <h2 class="section-title">Driven. Honest. Usually building after 11 PM.</h2>
+          <p>
+            I'm Arslan, a third-year B.Tech CSE (Data Science) student from Lucknow, studying at GL Bajaj in
+            Greater Noida. My goal is simple: become an AI/ML engineer who builds things people actually use.
           </p>
-          <div class="achievement-tags">
-            <span>Design Fundamentals</span><span>Typography</span><span>Color Theory</span><span>Branding</span>
-          </div>
-          <a href="canva-certificate.pdf" target="_blank" rel="noopener" class="achievement-link">
-            View Certificate &nbsp;↗
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
-          </a>
+          <p>
+            I'd rather show proof than talk about it, so I build products end to end, from the model and the API to
+            the deploy, and put them live. Between college, contests and projects, most of my building happens late
+            at night.
+          </p>
+          <p>
+            Off the keyboard I swim freestyle. It taught me the same thing contests do: you get better by showing up
+            again tomorrow.
+          </p>
         </div>
 
-        <!-- Canva Posters Project -->
-        <div class="achievement-card reveal" style="--i:1">
-          <div class="achievement-card-glow"></div>
-          <div class="achievement-top">
-            <div class="achievement-icon-wrap">
-              <span class="achievement-icon">🖼️</span>
+        <div class="about-side">
+          <div class="info-card reveal">
+            <h3>Education</h3>
+            <div class="edu">
+              <p class="edu-title">B.Tech, Computer Science &amp; Engineering (Data Science)</p>
+              <p class="edu-meta">GL Bajaj Institute of Technology &amp; Management, Greater Noida (AKTU)</p>
+              <p class="edu-date">Aug 2024 – Jun 2028</p>
             </div>
-            <div class="achievement-badge-wrap">
-              <span class="achievement-type-badge project">Project</span>
+            <div class="edu">
+              <p class="edu-title">Class XII (ISC, Science) · <strong>85.5%</strong></p>
+              <p class="edu-meta">St. Dominic Savio School, Lucknow · 2023</p>
+            </div>
+            <div class="edu">
+              <p class="edu-title">Class X (ICSE) · <strong>90.8%</strong></p>
+              <p class="edu-meta">St. Dominic Savio School, Lucknow · 2021</p>
             </div>
           </div>
-          <h3 class="achievement-title">Canva Poster Designs</h3>
-          <p class="achievement-org">🎨 Canva · Graphic Design Project · IEEE GLBITM</p>
-          <div class="achievement-preview">
-            <img src="IEEE_Poster-1.png" alt="IEEE Student Branch GLBITM Recruitment Poster" class="achievement-preview-img" />
-          </div>
-          <p class="achievement-desc">
-            Designed professional posters for the IEEE Student Branch GLBITM using Canva — applying visual hierarchy,
-            whitespace, and brand consistency for college events and digital media outreach.
-          </p>
-          <div class="achievement-tags">
-            <span>Poster Design</span><span>Visual Hierarchy</span><span>IEEE GLBITM</span><span>Canva</span>
-          </div>
-          <a href="IEEE_Poster-1.png" target="_blank" rel="noopener" class="achievement-link">
-            View Poster &nbsp;↗
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
-          </a>
-        </div>
 
-        <!-- Canva Animation Project -->
-        <div class="achievement-card reveal" style="--i:2">
-          <div class="achievement-card-glow"></div>
-          <div class="achievement-top">
-            <div class="achievement-icon-wrap">
-              <span class="achievement-icon">✨</span>
-            </div>
-            <div class="achievement-badge-wrap">
-              <span class="achievement-type-badge project">Project</span>
-            </div>
+          <div class="info-card reveal">
+            <h3>Right now</h3>
+            <ul class="now-list">
+              <li>Building and improving <strong>MindStage</strong> and <strong>Bio Mantra</strong></li>
+              <li>Running a public <strong>30-day DSA challenge</strong> on LinkedIn</li>
+              <li>Looking for <strong>AI/ML and SDE internships</strong></li>
+            </ul>
           </div>
-          <h3 class="achievement-title">Canva Motion &amp; Animation</h3>
-          <p class="achievement-org">🎨 Canva · Animation Project</p>
-          <div class="achievement-preview achievement-preview--video">
-            <span class="achievement-play-icon">▶</span>
-            <span class="achievement-preview-label">Canva Animation Video</span>
-          </div>
-          <p class="achievement-desc">
-            Created dynamic animated visuals using Canva's animation features — including slide transitions, element
-            animations, and motion graphics. Applied to produce engaging digital content.
-          </p>
-          <div class="achievement-tags">
-            <span>Animation</span><span>Motion Graphics</span><span>Digital Content</span><span>Canva</span>
-          </div>
-          <a href="https://1drv.ms/v/c/389A18B281A79FA5/IQBINdhPoH84SLywtIb2afpBAU_WAUrQPBeOPw7jtV_AgCo?e=1jIyui" target="_blank" rel="noopener" class="achievement-link">
-            Watch Animation &nbsp;↗
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M7 7h10v10"/></svg>
-          </a>
-        </div>
 
-      </div>
-    </div>
-  </section>
-  <!-- ============ HOBBIES SECTION ============ -->
-  <section class="hobbies" id="hobbies">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Beyond the Code</span>
-        <h2 class="section-title">Interests &amp; <span class="gradient-text">Hobbies</span></h2>
-        <div class="section-line"></div>
-        <p class="section-subtitle">Outside of data and code, these pursuits shape the mindset I bring to every project.
-        </p>
-      </div>
-      <div class="hobbies-grid">
-        <!-- Swimming -->
-        <div class="hobby-card reveal" style="--i:0">
-          <div class="hobby-card-glow"></div>
-          <div class="hobby-icon-wrap">
-            <span class="hobby-icon">🏊</span>
+          <div class="info-card design-card reveal">
+            <a href="IEEE_Poster-1.png" target="_blank" rel="noopener" class="design-thumb">
+              <img src="IEEE_Poster-thumb.jpg" alt="Recruitment poster designed for the IEEE Student Branch, GL Bajaj" width="220" height="280" />
+            </a>
+            <div>
+              <h3>Design side</h3>
+              <p>I design in Canva too, like this recruitment poster for the IEEE Student Branch at GL Bajaj.</p>
+              <p class="design-links">
+                <a href="IEEE_Poster-1.png" target="_blank" rel="noopener" class="text-link">View poster ↗</a>
+                <a href="canva-certificate.pdf" target="_blank" rel="noopener" class="text-link">Canva Essentials certificate ↗</a>
+              </p>
+            </div>
           </div>
-          <h3 class="hobby-name">Freestyle Swimming</h3>
-          <p class="hobby-desc">Cutting through the water demands full focus and controlled breathing — one lapse and
-            your rhythm breaks. I train consistently, pushing past fatigue lap after lap.</p>
-          <div class="hobby-traits">
-            <span class="hobby-trait">💪 Discipline</span>
-            <span class="hobby-trait">🔥 Endurance</span>
-            <span class="hobby-trait">🎯 Focus Under Pressure</span>
-          </div>
-          <p class="hobby-reflection">"The same endurance that gets me through grueling training sessions keeps me going
-            when debugging a stubborn model at midnight."</p>
-        </div>
-        <!-- Badminton -->
-        <div class="hobby-card reveal" style="--i:1">
-          <div class="hobby-card-glow"></div>
-          <div class="hobby-icon-wrap">
-            <span class="hobby-icon">🏸</span>
-          </div>
-          <h3 class="hobby-name">Badminton</h3>
-          <p class="hobby-desc">A fast-paced game where the rally can flip in a split second. Reading the opponent,
-            switching strategies on the fly, and reacting instantly — all while staying calm.</p>
-          <div class="hobby-traits">
-            <span class="hobby-trait">⚡ Quick Thinking</span>
-            <span class="hobby-trait">🧠 Adaptability</span>
-            <span class="hobby-trait">🤝 Team Spirit</span>
-          </div>
-          <p class="hobby-reflection">"Adapting strategy mid-rally mirrors how I pivot my approach when a dataset
-            doesn't behave as expected."</p>
-        </div>
-        <!-- Portrait Sketching -->
-        <div class="hobby-card reveal" style="--i:2">
-          <div class="hobby-card-glow"></div>
-          <div class="hobby-icon-wrap">
-            <span class="hobby-icon">✏️</span>
-          </div>
-          <h3 class="hobby-name">Portrait Sketching</h3>
-          <p class="hobby-desc">Translating a face onto paper means observing light, shadow, proportion and depth — all
-            invisible unless you slow down and truly look. Every line is deliberate.</p>
-          <div class="hobby-traits">
-            <span class="hobby-trait">🔍 Attention to Detail</span>
-            <span class="hobby-trait">🎨 Creativity</span>
-            <span class="hobby-trait">🧘 Patience</span>
-          </div>
-          <p class="hobby-reflection">"Spotting tiny patterns in sketches trained my eye for anomalies in data — the
-            kind of detail that makes or breaks a model."</p>
-        </div>
-        <!-- Avid Reader -->
-        <div class="hobby-card reveal" style="--i:3">
-          <div class="hobby-card-glow"></div>
-          <div class="hobby-icon-wrap">
-            <span class="hobby-icon">📖</span>
-          </div>
-          <h3 class="hobby-name">Avid Reader</h3>
-          <p class="hobby-desc">Every page is a lesson — discipline, focus, resilience. Reading isn't passive; it's
-            about absorbing principles and translating them into real‑world action.</p>
-          <div class="hobby-traits">
-            <span class="hobby-trait">🎯 Focus</span>
-            <span class="hobby-trait">📐 Discipline</span>
-            <span class="hobby-trait">🧠 Continuous Improvement</span>
-          </div>
-          <p class="hobby-reflection">"Applying self‑help insights in reading is exactly how I approach corporate
-            challenges — deliberate, growth‑oriented, and always striving to be better."</p>
         </div>
       </div>
-    </div>
-  </section>
-  <!-- ============ CONTACT SECTION ============ -->
-  <section class="contact" id="contact">
-    <div class="container">
-      <div class="section-header reveal">
-        <span class="section-tag">Say Hello</span>
-        <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
-        <div class="section-line"></div>
-      </div>
-      <div class="contact-grid">
-        <div class="contact-info reveal">
-          <h3 class="contact-heading">Let's build something <span class="gradient-text">amazing</span> together.</h3>
-          <p class="contact-desc">
-            Whether you have a project in mind, want to collaborate on research, or just want to talk data — my inbox is
-            always open.
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <div class="contact-box reveal">
+          <p class="kicker">05 · Contact</p>
+          <h2 class="contact-title">Got an internship, a project or a hackathon team? <em>Let's talk.</em></h2>
+          <p class="contact-email-row">
+            <a href="mailto:arslantechno05@gmail.com" class="contact-email">arslantechno05@gmail.com</a>
+            <button type="button" class="btn btn-small btn-outline" id="copy-email" data-email="arslantechno05@gmail.com">Copy email</button>
           </p>
-          <div class="contact-links">
-            <a href="mailto:arslankhandev84@gmail.com" class="contact-link" id="contact-email">
-              <div class="contact-link-icon">📧</div>
-              <div>
-                <span class="contact-link-label">Email</span>
-                <span class="contact-link-value">arslankhandev84@gmail.com</span>
-              </div>
-            </a>
-            <a href="https://github.com/ArslanML-Dev" target="_blank" rel="noopener" class="contact-link"
-              id="contact-github">
-              <div class="contact-link-icon">🐙</div>
-              <div>
-                <span class="contact-link-label">GitHub</span>
-                <span class="contact-link-value">github.com/ArslanML-Dev</span>
-              </div>
-            </a>
-            <a href="https://www.linkedin.com/in/arslan-khan-ab41b62ba/" target="_blank" rel="noopener"
-              class="contact-link" id="contact-linkedin">
-              <div class="contact-link-icon">💼</div>
-              <div>
-                <span class="contact-link-label">LinkedIn</span>
-                <span class="contact-link-value">linkedin.com/in/arslan-khan</span>
-              </div>
-            </a>
+          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+          <div class="contact-cta">
+            <a href="mailto:arslantechno05@gmail.com?subject=Hi%20Arslan" class="btn btn-primary">Email me</a>
+            <a href="https://www.linkedin.com/in/arslan-khan-ab41b62ba/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn ↗</a>
+            <a href="https://github.com/ArslanML-Dev" target="_blank" rel="noopener" class="btn btn-outline">GitHub ↗</a>
+            <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-outline">Resume ↗</a>
           </div>
-        </div>
-        <div class="contact-form-wrap reveal">
-          <form class="contact-form" id="contact-form" novalidate>
-            <div class="form-group">
-              <label for="name">Full Name</label>
-              <input type="text" id="name" name="name" placeholder="John Doe" autocomplete="name" required />
-              <span class="form-error" id="name-error"></span>
-            </div>
-            <div class="form-group">
-              <label for="email">Email Address</label>
-              <input type="email" id="email" name="email" placeholder="john@example.com" autocomplete="email"
-                required />
-              <span class="form-error" id="email-error"></span>
-            </div>
-            <div class="form-group">
-              <label for="subject">Subject</label>
-              <input type="text" id="subject" name="subject" placeholder="Project Collaboration" required />
-              <span class="form-error" id="subject-error"></span>
-            </div>
-            <div class="form-group">
-              <label for="message">Message</label>
-              <textarea id="message" name="message" placeholder="Tell me about your project or idea..." rows="5"
-                required></textarea>
-              <span class="form-error" id="message-error"></span>
-            </div>
-            <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
-              <span id="btn-text">Send Message</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M22 2L11 13M22 2L15 22 11 13 2 9l20-7z" />
-              </svg>
-            </button>
-            <div class="form-success" id="form-success">
-              <span>✅</span> Your message has been sent! I'll get back to you soon.
-            </div>
-          </form>
+          <p class="contact-loc">Based in Lucknow, India · Open to remote, hybrid and on-site</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
+
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
-    <div class="container">
-      <div class="footer-content">
-        <a href="#home" class="nav-logo">
-          <span class="logo-bracket">&lt;</span>Arslan Khan<span class="logo-bracket">/&gt;</span>
-        </a>
-        <p class="footer-text">Crafted with ❤️ &amp; lots of Python</p>
-        <div class="footer-links">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
-          <a href="#education">Education</a>
-          <a href="#achievements">Achievements</a>
-          <a href="#contact">Contact</a>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>© 2026 Arslan Khan. All rights reserved.</p>
-      </div>
+    <div class="container footer-inner">
+      <p>© <span id="year">2026</span> Arslan Khan</p>
+      <p>Hand-built with HTML, CSS and JavaScript · <a href="https://github.com/ArslanML-Dev/arslan-portfolio" target="_blank" rel="noopener">Source</a></p>
     </div>
   </footer>
+
   <script src="app.js"></script>
 </body>
 
