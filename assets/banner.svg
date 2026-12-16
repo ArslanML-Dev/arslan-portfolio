@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="Arslan Khan, AI/ML Engineer. I build AI apps and ship them.">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbe7da"/><stop offset="0.5" stop-color="#f1e3f6"/><stop offset="1" stop-color="#dcecfb"/>
+    </linearGradient>
+    <radialGradient id="peach"><stop offset="0" stop-color="#ffb796" stop-opacity="0.9"/><stop offset="1" stop-color="#ffb796" stop-opacity="0"/></radialGradient>
+    <radialGradient id="lilac"><stop offset="0" stop-color="#b7a6f5" stop-opacity="0.9"/><stop offset="1" stop-color="#b7a6f5" stop-opacity="0"/></radialGradient>
+    <radialGradient id="skyb"><stop offset="0" stop-color="#9fd0f2" stop-opacity="0.9"/><stop offset="1" stop-color="#9fd0f2" stop-opacity="0"/></radialGradient>
+    <linearGradient id="ink" x1="0" x2="1"><stop offset="0" stop-color="#6b4fe0"/><stop offset="0.55" stop-color="#f39bb8"/><stop offset="1" stop-color="#f08a5d"/></linearGradient>
+    <clipPath id="r"><rect width="1200" height="380" rx="32"/></clipPath>
+    <style>
+      .c { animation: drift 14s ease-in-out infinite alternate; }
+      .c2 { animation-duration: 18s; animation-delay: -6s; }
+      .c3 { animation-duration: 22s; animation-delay: -10s; }
+      @keyframes drift { from { transform: translate(0,0); } to { transform: translate(90px, 24px); } }
+      .star { animation: tw 3s ease-in-out infinite; }
+      .star:nth-of-type(2n) { animation-delay: -1.2s; } .star:nth-of-type(3n) { animation-delay: -2.1s; }
+      @keyframes tw { 50% { opacity: 0.15; } }
+      .rise { animation: rise 1.6s cubic-bezier(.22,1,.36,1) both; }
+      .d2 { animation-delay: .25s; } .d3 { animation-delay: .5s; }
+      @keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+      .orb { animation: spin 10s linear infinite; transform-origin: 1040px 190px; }
+      @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+  </defs>
+  <g clip-path="url(#r)">
+    <rect width="1200" height="380" fill="url(#sky)"/>
+    <ellipse class="c" cx="180" cy="60" rx="320" ry="200" fill="url(#peach)"/>
+    <ellipse class="c c2" cx="980" cy="120" rx="300" ry="220" fill="url(#lilac)"/>
+    <ellipse class="c c3" cx="560" cy="400" rx="340" ry="180" fill="url(#skyb)"/>
+    <g fill="#fff">
+      <circle class="star" cx="120" cy="300" r="3"/><circle class="star" cx="420" cy="70" r="2.5"/>
+      <circle class="star" cx="700" cy="40" r="3"/><circle class="star" cx="860" cy="320" r="2.5"/>
+      <circle class="star" cx="1140" cy="60" r="3"/><circle class="star" cx="640" cy="300" r="2"/>
+      <circle class="star" cx="300" cy="180" r="2"/><circle class="star" cx="980" cy="280" r="2"/>
+    </g>
+    <text class="rise" x="80" y="96" font-family="'Segoe Print','Comic Sans MS',cursive" font-size="26" fill="#4a4468">currently daydreaming about AI that ships ✦</text>
+    <text class="rise d2" x="76" y="214" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="112" letter-spacing="-4" fill="#1d1838">Arslan <tspan font-style="italic" font-weight="400" fill="url(#ink)">Khan</tspan></text>
+    <text class="rise d3" x="82" y="272" font-family="'Segoe UI',Helvetica,Arial,sans-serif" font-weight="700" font-size="20" letter-spacing="4" fill="#4a4468">AI/ML ENGINEER  ✦  GENAI  ✦  PYTHON</text>
+    <text class="rise d3" x="82" y="322" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-size="28" fill="#1d1838">I build AI apps and ship them.</text>
+    <g class="orb">
+      <circle cx="1040" cy="190" r="78" fill="none" stroke="#1d1838" stroke-opacity="0.18" stroke-width="2" stroke-dasharray="4 10"/>
+      <circle cx="1118" cy="190" r="10" fill="#f39bb8"/>
+    </g>
+    <circle cx="1040" cy="190" r="48" fill="#fffaf4" stroke="#b7a6f5" stroke-width="3"/>
+    <text x="1040" y="203" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="38" fill="#6b4fe0">ak</text>
+  </g>
+</svg>
