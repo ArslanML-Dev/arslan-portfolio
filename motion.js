@@ -1,9 +1,50 @@
 /* Scroll choreography with GSAP (ScrollTrigger, SplitText, DrawSVG) and Lenis.
-   None of it runs in the awake version or when the device asks for reduced motion. */
+   None of it runs when the device asks for reduced motion. */
+/* Speed, as a camera with a slow shutter sees it: only the lights of cars on a wet bend.
+   Each trail is a line on the ground, seen in perspective, drawn up to where it has driven. */
+let driven = 1;
+function drawTrails(p) {
+  driven = p;
+  const box = $('trails');
+  const k = Math.min(window.devicePixelRatio || 1, 1.5);
+  const W = box.width = Math.round(box.clientWidth * k);
+  const H = box.height = Math.round(box.clientHeight * k);
+  const c = box.getContext('2d');
+  const day = root.classList.contains('day');
+  c.globalCompositeOperation = day ? 'source-over' : 'lighter';
+  c.lineCap = 'butt';
+  const f = Math.max(W * 0.5, H * 0.8);
+  const at = (x, up, z) => [W * 0.6 + ((x + 0.011 * z * z - 0.25 * z) / z) * f, H * 0.2 + ((1.5 - up) / z) * f * 0.62];
+  for (let i = 0; i < 34; i += 1) {
+    const away = i % 2 === 0;
+    const r = (n) => Math.abs(Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1;
+    const lane = away ? 0.5 + r(1) * 3.6 : -0.7 - r(1) * 3.8;
+    const up = 0.35 + r(2) * 0.55;
+    const colour = away ? (day ? '122, 20, 34' : '255, 42, 24') : (day ? '150, 104, 44' : (r(3) > 0.4 ? '255, 226, 178' : '206, 222, 255'));
+    const reach = Math.min(1, Math.max(0, p * 1.5 - r(4) * 0.5));
+    const steps = 56;
+    /* tail lights drive away from you, headlights come towards you */
+    const depth = (t) => 0.45 * (30 / 0.45) ** (away ? t : 1 - t);
+    let from = at(lane, up, depth(0));
+    for (let s = 1; s <= steps * reach; s += 1) {
+      const z = depth(s / steps);
+      const to = at(lane, up, z);
+      const fade = Math.min(1, (30 - z) / 12 + 0.12);
+      [[11, 0.05], [4, 0.13], [1.3, 0.7]].forEach(([w, o]) => {
+        c.strokeStyle = `rgba(${colour}, ${o * fade * (0.45 + r(5) * 0.55)})`;
+        c.lineWidth = Math.max(0.6, (w * k * 2.1) / z ** 0.8);
+        c.beginPath(); c.moveTo(...from); c.lineTo(...to); c.stroke();
+      });
+      from = to;
+    }
+  }
+}
+
 (function motion() {
-  const dragonBox = $('dragon');
-  drawDragon();
-  if (awake || reduceMotion || !window.gsap || !window.ScrollTrigger) return;
+  drawTrails(1);
+  window.addEventListener('resize', () => drawTrails(driven));
+  document.addEventListener('flight', () => drawTrails(driven));
+  if (reduceMotion || !window.gsap || !window.ScrollTrigger) return;
   gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin);
   ScrollTrigger.config({ ignoreMobileResize: true });
   gsap.defaults({ ease: 'power2.out' });
@@ -21,7 +62,7 @@
 
   const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
   Promise.race([fonts, new Promise((r) => { setTimeout(r, 2500); })]).then(() => {
-    pencil(); throughTheWindow(); trainOfThought(); reveal(); objects(); dragon(); swim(); if (mouse) lamp();
+    pencil(); throughTheWindow(); trainOfThought(); reveal(); objects(); speed(); breeze(); if (mouse) lamp();
     ScrollTrigger.refresh();
   });
 
@@ -86,10 +127,10 @@
     gsap.to('.puff', { xPercent: -14, yPercent: -10, scale: 1.12, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1, stagger: 0.6 });
   }
 
-  /* ---------- Words surface the way they do in a dream ---------- */
+  /* ---------- Words surface out of the dark ---------- */
   function reveal() {
     all('.dream .big, .proof .big, .about .big, .proj h3').forEach((h) => {
-      const target = h.querySelector('.dream-only') || h;
+      const target = h;
       const { chars } = new SplitText(target, { type: 'words,chars', aria: 'auto' });
       gsap.from(chars, { autoAlpha: 0, y: () => gsap.utils.random(-26, 26), x: () => gsap.utils.random(-14, 14), rotation: () => gsap.utils.random(-9, 9), duration: 1.3, ease: 'power3.out', stagger: { amount: 0.5, from: 'random' }, scrollTrigger: once(h, 'top 86%') });
     });
@@ -115,13 +156,16 @@
     gsap.from('.pin', { autoAlpha: 0, duration: 0.9, stagger: 0.16, scrollTrigger: { ...once('.map', 'top 70%'), onEnter: () => document.dispatchEvent(new Event('travel')) } });
   }
 
-  function dragon() {
-    gsap.timeline({ scrollTrigger: scrub('#proof', 'top 70%', 'top 5%') })
-      .from('.dragon circle', { autoAlpha: 0, duration: 0.2, stagger: 0.02 }, 0)
-      .from('.dragon path', { drawSVG: '0%', duration: 1, ease: 'none', stagger: 0.06 }, 0.05);
+  /* the longer you scroll, the further the lights have driven */
+  function speed() {
+    const drive = { p: 0 };
+    gsap.to(drive, { p: 1, ease: 'none', onUpdate: () => drawTrails(drive.p), scrollTrigger: scrub('#proof', 'top 75%', 'top -10%') });
+    drawTrails(0);
   }
 
-  function swim() {
+  /* leaves move in the wind that comes before rain */
+  function breeze() {
+    gsap.fromTo('.leaves', { rotation: -1.6, x: 0 }, { rotation: 2.4, x: -16, duration: 3.4, ease: 'sine.inOut', yoyo: true, repeat: -1 });
     gsap.fromTo('.portrait', { y: 120, rotation: 1.6 }, { y: -30, rotation: 0, ease: 'none', scrollTrigger: scrub('.about', 'top 90%', 'bottom 80%') });
     gsap.from('.about-copy > p', { autoAlpha: 0, y: 30, duration: 1.1, stagger: 0.2, scrollTrigger: once('.about-copy', 'top 55%') });
   }
@@ -131,22 +175,5 @@
     const x = gsap.quickTo('#lamp-glow', 'x', { duration: 0.9, ease: 'power3' }); const y = gsap.quickTo('#lamp-glow', 'y', { duration: 0.9, ease: 'power3' });
     window.addEventListener('pointermove', (e) => { x(e.clientX); y(e.clientY); }, { passive: true });
     window.addEventListener('pointermove', () => gsap.to('#lamp-glow', { opacity: 1, duration: 1.2 }), { once: true });
-  }
-
-  /* A dragon, as a constellation. Points first, then which ones hold hands. */
-  function drawDragon() {
-    if (awake) return;
-    const lines = [
-      [[1130, 150], [1080, 132], [1030, 118], [990, 96], [962, 120], [930, 168], [884, 214], [820, 244], [742, 246], [664, 226], [590, 214], [514, 230], [446, 272], [374, 316], [292, 330], [212, 304], [150, 252], [96, 226], [52, 246]],
-      [[1130, 150], [1104, 172], [1052, 166], [1006, 160], [966, 188], [930, 236], [872, 284], [790, 306], [700, 300], [622, 278], [548, 282], [474, 322], [392, 364], [296, 374], [206, 340], [150, 252]],
-      [[990, 96], [946, 60], [900, 52]], [[1010, 106], [984, 56], [944, 24]],
-      [[742, 246], [700, 150], [640, 62], [540, 18], [560, 92], [486, 88], [520, 150], [446, 162], [514, 230]], [[700, 150], [560, 92]], [[700, 150], [520, 150]],
-      [[820, 298], [842, 360], [812, 408], [846, 424]], [[812, 408], [790, 430]], [[560, 282], [548, 346], [506, 384], [534, 404]], [[506, 384], [478, 402]],
-      [[1130, 150], [1176, 140], [1196, 116]], [[52, 246], [20, 214], [58, 206], [52, 246]],
-    ];
-    const seen = new Set();
-    lines.forEach((l) => make('path', { d: `M${l.map((p) => p.join(' ')).join('L')}` }, dragonBox));
-    lines.flat().forEach((p, i) => { if (!seen.has(`${p}`)) { seen.add(`${p}`); make('circle', { cx: p[0], cy: p[1], r: 1.8 + ((i * 7) % 5) * 0.5 }, dragonBox); } });
-    make('circle', { cx: 1050, cy: 136, r: 4.4 }, dragonBox);
   }
 }());
