@@ -1,8 +1,7 @@
-/* Arslan Khan portfolio: menu, waking up, and the small things inside each dream.
+/* Arslan Khan portfolio: menu, day and night, and the small demo beside each project.
    Works without sky.js and motion.js. */
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
-const awake = root.classList.contains('awake');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const make = (tag, attrs = {}, parent = null) => {
@@ -31,24 +30,35 @@ const spy = new IntersectionObserver((entries) => entries.forEach((e) => {
 }), { rootMargin: '-45% 0px -50% 0px' });
 links.forEach((a) => { const s = document.querySelector(a.hash); if (s) spy.observe(s); });
 
-/* ---------- Wake me up: a slow blink, then the formal version ---------- */
-const wakeBtn = $('wake');
-if (awake) { wakeBtn.textContent = 'Back to the dream'; wakeBtn.href = location.pathname; }
-wakeBtn.addEventListener('click', (e) => {
-  if (reduceMotion || e.metaKey || e.ctrlKey) return;
-  e.preventDefault();
-  root.classList.add('blink');
-  setTimeout(() => { location.href = wakeBtn.href; }, 620);
-});
-window.addEventListener('pageshow', () => root.classList.remove('blink'));
+/* ---------- One button in the header that turns into what you need where you are ---------- */
+const tool = $('tool');
+const email = ['Copy email', 'mailto:arslantechno05@gmail.com'];
+const tools = [
+  ['#home', ...email],
+  ['.d-book', 'Open MindStage', 'https://mindstage-ai.vercel.app'],
+  ['.d-city', 'Open Bio Mantra', 'https://biomantra.vercel.app'],
+  ['.d-map', 'Open Yatra AI', 'https://yatra-ai-xi.vercel.app'],
+  ['#proof', 'CodeChef profile', 'https://www.codechef.com/users/arslanml_dev'],
+  ['#about', ...email],
+  ['#skills', ...email],
+  ['#contact', ...email],
+].map(([where, text, href]) => ({ el: document.querySelector(where), text, href }));
+const toolSpy = new IntersectionObserver((entries) => entries.forEach((e) => {
+  if (!e.isIntersecting) return;
+  const t = tools.find((k) => k.el === e.target);
+  tool.textContent = t.text;
+  tool.href = t.href;
+}), { rootMargin: '-45% 0px -50% 0px' });
+tools.forEach((t) => toolSpy.observe(t.el));
+tool.addEventListener('click', (e) => { if (tool.href.startsWith('mailto:')) { e.preventDefault(); $('copy-email').click(); } });
 
-/* ---------- Night flight or day flight ---------- */
+/* ---------- Night or day ---------- */
 const flightBtn = $('flight');
 const themeColour = document.querySelector('meta[name=theme-color]');
 function showFlight() {
   const day = root.classList.contains('day');
-  flightBtn.textContent = awake ? (day ? 'Dark' : 'Light') : (day ? 'Night flight' : 'Day flight');
-  flightBtn.setAttribute('aria-label', day ? 'Switch to the dark version' : 'Switch to the light version');
+  flightBtn.textContent = day ? 'Night' : 'Day';
+  flightBtn.setAttribute('aria-label', day ? 'Night, switch to the dark version' : 'Day, switch to the light version');
   themeColour.content = day ? '#f4ecdd' : '#0a1220';
 }
 flightBtn.addEventListener('click', () => {
@@ -56,6 +66,7 @@ flightBtn.addEventListener('click', () => {
   root.classList.toggle('night', !day);
   try { localStorage.setItem('flight', day ? 'day' : 'night'); } catch { /* not remembered, still switched */ }
   showFlight();
+  document.dispatchEvent(new Event('flight'));
 });
 showFlight();
 
@@ -63,7 +74,7 @@ showFlight();
 const doubts = {
   blue: 'Air scatters blue light far more than red, so blue reaches your eyes from the whole sky. It says so in my notes.',
   red: 'Evening light crosses much more air. The blue is gone by the time it reaches you, and red is left. That is in my notes too.',
-  train: "That isn't in my notes, so I won't make something up. (You did see one a minute ago, though.)",
+  hire: "That isn't in my notes, so I won't make something up. He did ask me to say yes.",
 };
 const asks = document.querySelectorAll('[data-ask]');
 asks.forEach((b) => {
@@ -77,12 +88,12 @@ asks.forEach((b) => {
 
 /* ---------- Bio Mantra: PM2.5 bands from the CPCB scale ---------- */
 const bands = [
-  [30, 'Good', 'The city breathes out. You can count its windows.'],
+  [30, 'Good', 'Clear air, and the whole city in view.'],
   [60, 'Satisfactory', 'Fine for almost everyone.'],
   [90, 'Moderate', 'People with asthma may feel it.'],
-  [120, 'Poor', 'Keep the long run for another day.'],
-  [250, 'Very Poor', 'The city is holding its breath.'],
-  [Infinity, 'Severe', 'Where did the city go?'],
+  [120, 'Poor', 'Take the long run another day.'],
+  [250, 'Very Poor', 'Better to stay in than go out.'],
+  [Infinity, 'Severe', 'You can barely see the city.'],
 ];
 const pm = $('pm');
 function showAir() {
@@ -146,7 +157,6 @@ function planTrip() {
 }
 /* the line draws itself behind a small moving light */
 function travel() {
-  if (awake) return;
   trip += 1;
   const me = trip;
   const route = $('route');
