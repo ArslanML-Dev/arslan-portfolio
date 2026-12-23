@@ -6,80 +6,135 @@
   <title>Arslan Khan | AI/ML Engineer · GenAI · Python</title>
   <meta name="description"
     content="Arslan Khan: B.Tech CSE (Data Science) student, batch 2028, who has built and deployed 3 live AI products: MindStage, Bio Mantra and Yatra AI. CodeChef 2-Star, 170+ problems solved." />
-  <meta name="theme-color" content="#f7efe6" />
+  <meta name="theme-color" content="#1b2447" />
   <meta property="og:title" content="Arslan Khan | AI/ML Engineer · GenAI · Python" />
-  <meta property="og:description" content="I build AI apps and ship them. 3 live AI products, CodeChef 2-Star (max 1497), 170+ problems solved." />
-  <meta property="og:image" content="https://arslan-portfolio-lac.vercel.app/photo.jpg" />
+  <meta property="og:description" content="I imagine things like flying trains, then build the ones I can. 3 live AI products, CodeChef 2-Star (max 1497)." />
+  <meta property="og:image" content="https://arslan-portfolio-lac.vercel.app/assets/og.jpg" />
   <meta property="og:url" content="https://arslan-portfolio-lac.vercel.app/" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ffc7a8'/%3E%3Cstop offset='1' stop-color='%23b7a6f5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Georgia' font-style='italic' font-size='28' fill='%231d1838' text-anchor='middle'%3Eak%3C/text%3E%3C/svg%3E" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&family=Instrument+Sans:wght@400..700&family=Caveat:wght@500;700&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&family=Kalnia:wdth,wght@100..125,400..700&display=swap" rel="stylesheet">
+  <!-- station board only: Hindi and Urdu, cut down to the letters used -->
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@700&text=%E0%A4%85%E0%A4%B0%E0%A5%8D%E0%A4%B8%E0%A4%B2%E0%A4%BE%E0%A4%A8%20%E0%A4%96%E0%A4%BC&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@700&text=%D8%A7%D8%B1%D8%B3%D9%84%D8%A7%D9%86%20%D8%AE&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Dream sky: drifting clouds + motes canvas (decorative) -->
-  <div class="sky" aria-hidden="true">
-    <div class="cloud c1"></div>
-    <div class="cloud c2"></div>
-    <div class="cloud c3"></div>
-    <div class="cloud c4"></div>
-    <canvas id="motes"></canvas>
-  </div>
-  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
-  <div class="scroll-line" id="scroll-line" aria-hidden="true"></div>
+  <!-- ============ Drawing parts, reused everywhere ============ -->
+  <svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <!-- engine and carriages: rail level is y=0, centre is x=0, facing right -->
+    <symbol id="engine" overflow="visible">
+      <path d="M-70 -14h-8" stroke="#1b2447" stroke-width="4" />
+      <path d="M-66 -12V-62h42v10h54c26 0 40 14 40 32v8z" fill="#a3243b" />
+      <path d="M-66 -12h136v-8c0-3 0-6-1-9H-66z" fill="#74172c" />
+      <path d="M-66 -32H68" stroke="#f2a93b" stroke-width="3" />
+      <path d="M-73 -62c0-7 5-11 11-11h34c7 0 11 4 11 11z" fill="#fbeedd" />
+      <path d="M-73 -62h56" stroke="#e2b7a4" stroke-width="3" />
+      <path d="M-58 -40v-10a8 8 0 0 1 16 0v10z" fill="#ffd98a" />
+      <path d="M-58 -40h16" stroke="#f2a93b" stroke-width="2" />
+      <path d="M36 -51l-5-22h22l-5 24z" fill="#1b2447" />
+      <path d="M27 -76h30" stroke="#f2a93b" stroke-width="6" stroke-linecap="round" />
+      <path d="M-6 -52c0-10 18-10 18 0z" fill="#f2a93b" />
+      <path d="M-14 -52v40M18 -52v40" stroke="#f2a93b" stroke-width="2.5" />
+      <circle cx="66" cy="-37" r="8" fill="#ffe9b0" stroke="#f2a93b" stroke-width="3" />
+      <path d="M58 -12h20l12 10H62z" fill="#f2a93b" />
+      <path d="M64 -12l5 10M71 -12l8 10" stroke="#74172c" stroke-width="2" />
+      <g fill="#1b2447" stroke="#f2a93b" stroke-width="3">
+        <circle cx="-46" cy="-10" r="10" /><circle cx="-14" cy="-8" r="8" /><circle cx="12" cy="-8" r="8" /><circle cx="38" cy="-8" r="8" />
+      </g>
+      <path d="M-46 -10L12 -8h26" stroke="#fbeedd" stroke-width="3" stroke-linecap="round" fill="none" />
+    </symbol>
+    <symbol id="car-shell" overflow="visible">
+      <path d="M-68 -14h8M60 -14h8" stroke="#1b2447" stroke-width="4" />
+      <rect x="-62" y="-56" width="124" height="46" rx="7" fill="#a3243b" />
+      <path d="M-62 -24H62v7a7 7 0 0 1-7 7H-55a7 7 0 0 1-7-7z" fill="#74172c" />
+      <path d="M-62 -25H62" stroke="#f2a93b" stroke-width="3" />
+      <path d="M-66 -55c2-9 9-12 18-12h96c9 0 16 3 18 12z" fill="#fbeedd" />
+      <path d="M-66 -55H66" stroke="#e2b7a4" stroke-width="3" />
+      <g fill="#1b2447" stroke="#f2a93b" stroke-width="3"><circle cx="-42" cy="-7" r="7" /><circle cx="-24" cy="-7" r="7" /><circle cx="24" cy="-7" r="7" /><circle cx="42" cy="-7" r="7" /></g>
+      <path d="M-52 -31v-9a8 8 0 0 1 16 0v9zM-30 -31v-9a8 8 0 0 1 16 0v9zM-8 -31v-9a8 8 0 0 1 16 0v9zM14 -31v-9a8 8 0 0 1 16 0v9zM36 -31v-9a8 8 0 0 1 16 0v9z" fill="#ffd98a" />
+    </symbol>
+    <!-- passengers: a cat, a plant, books, a fishbowl -->
+    <symbol id="car-a" overflow="visible">
+      <use href="#car-shell" />
+      <path d="M-28 -31c-1-8 0-13 2-15l3 3h3l3-3c2 2 3 7 2 15z" fill="#1b2447" />
+      <path d="M22 -31v-7m0 0c-5 0-6-3-6-6 4 0 6 2 6 6zm0 2c4 0 6-3 6-6-4 0-6 2-6 6z" stroke="#2c6b5c" stroke-width="2" fill="#2c6b5c" />
+    </symbol>
+    <symbol id="car-b" overflow="visible">
+      <use href="#car-shell" />
+      <path d="M-50 -33h12M-49 -36h10M-50 -39h11" stroke="#1b2447" stroke-width="2.4" />
+      <circle cx="0" cy="-36" r="5.5" fill="#bfe0d6" /><path d="M-3 -36c2-2 4-2 5 0-1 2-3 2-5 0zm5 0l2-1.6v3.2z" fill="#e2603b" />
+      <path d="M40 -31v-6c0-6 8-6 8 0v6z" fill="#1b2447" />
+    </symbol>
+
+    <!-- clouds with curled lines, like the ones in old miniature paintings -->
+    <symbol id="cloud" viewBox="0 0 300 120">
+      <path class="cl-fill" d="M22 110C4 110 0 88 16 80c-4-20 18-32 34-22C56 32 92 24 108 44 122 8 180 4 192 42c20-12 46 0 46 22 24-8 48 8 42 28 10 6 6 18-6 18z" />
+      <path class="cl-line" d="M34 92c-6-14 14-22 20-10 3 7-6 12-10 6M104 84c-16-22 14-44 32-26 12 14-4 32-18 24-8-6-2-16 6-13M206 92c-8-16 14-28 24-14 6 10-6 18-12 11" />
+    </symbol>
+    <symbol id="cloud-long" viewBox="0 0 420 90">
+      <path class="cl-fill" d="M20 80C2 80 2 60 20 58c0-18 28-24 38-10 14-24 56-22 64 4 14-32 72-34 86-2 16-14 44-8 48 10 18-12 44-4 46 10 22-10 60-6 74 2 14 2 16 8 2 8z" />
+      <path class="cl-line" d="M138 62c-6-16 18-24 26-8 4 10-8 16-13 8M60 68c-4-10 10-16 16-6M272 72c0-10 14-12 18-3" />
+    </symbol>
+    <symbol id="kettle" viewBox="0 0 150 210" overflow="visible">
+      <path d="M44 128l10 40M106 128l-10 40" stroke="#1b2447" stroke-width="2.5" />
+      <path d="M118 64c24 0 24-26 34-32" fill="none" stroke="#f2a93b" stroke-width="13" stroke-linecap="round" />
+      <path d="M34 42c-34-6-40 52 0 62" fill="none" stroke="#74172c" stroke-width="9" stroke-linecap="round" />
+      <path d="M75 22c40 0 54 30 54 62 0 34-24 50-54 50S21 118 21 84c0-32 14-62 54-62z" fill="#f2a93b" />
+      <path d="M22 76c32 14 74 14 106 0l1 16c-32 14-76 14-108 0z" fill="#a3243b" />
+      <path d="M50 24c6-10 44-10 50 0z" fill="#a3243b" /><circle cx="75" cy="12" r="7" fill="#fbeedd" />
+      <path d="M50 166h50l-5 30H55z" fill="#74172c" /><path d="M50 166h50" stroke="#fbeedd" stroke-width="5" stroke-linecap="round" />
+    </symbol>
+    <symbol id="auto" viewBox="-60 -60 120 76" overflow="visible">
+      <g class="wing"><path d="M-6 -30c-16-26-40-30-54-24 8 2 10 6 10 9 8-2 11 2 12 6 8-2 10 4 11 8z" fill="#fbeedd" stroke="#1b2447" stroke-width="2" /></g>
+      <path d="M-34 0v-30c0-10 8-14 18-14h22c12 0 18 6 24 20l8 10v14z" fill="#f5c63c" />
+      <path d="M-34 -4h72v-10l-3-4H-34z" fill="#2c6b5c" />
+      <path d="M8 -40c10 0 14 8 18 18H8zM-24 -40H2v18h-26z" fill="#1b2447" />
+      <circle cx="-22" cy="2" r="9" fill="#1b2447" stroke="#fbeedd" stroke-width="3" /><circle cx="28" cy="2" r="8" fill="#1b2447" stroke="#fbeedd" stroke-width="3" />
+    </symbol>
+  </svg>
 
   <!-- ============ NAVBAR ============ -->
   <header class="navbar" id="navbar">
-    <nav class="nav-container" aria-label="Main">
-      <a href="#home" class="nav-logo" aria-label="Arslan Khan, back to top"><span class="logo-orb" aria-hidden="true"></span>arslan<em>.dreams</em></a>
-      <div class="nav-right">
-        <ul class="nav-links" id="nav-links">
-          <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
-          <li><a href="#proof" class="nav-link" data-section="proof">Contests</a></li>
-          <li><a href="#skills" class="nav-link" data-section="skills">Skills</a></li>
-          <li><a href="#about" class="nav-link" data-section="about">About</a></li>
-          <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
-          <li><a href="resume.pdf" target="_blank" rel="noopener" class="nav-resume">Resume</a></li>
-        </ul>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to night dream" aria-pressed="false">
-          <span class="sun" aria-hidden="true"></span><span class="moon" aria-hidden="true"></span>
-        </button>
-        <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-          <span></span><span></span>
-        </button>
-      </div>
+    <nav class="nav-in" aria-label="Main">
+      <a href="#home" class="nav-logo">Arslan Khan</a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#proof">Contests</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="resume.pdf" target="_blank" rel="noopener" class="nav-resume">Resume</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
     </nav>
   </header>
 
   <main id="main">
     <!-- ============ HERO ============ -->
     <section class="hero" id="home">
-      <div class="container hero-grid">
+      <button class="sun" type="button" data-dream="sun" aria-label="The sun. Tap to swap it for the moon"><span class="crater a"></span><span class="crater b"></span><span class="crater c"></span></button>
+      <span class="stars" aria-hidden="true"></span>
+      <svg class="cloud h1c" aria-hidden="true"><use href="#cloud" /></svg>
+      <svg class="cloud h2c" aria-hidden="true"><use href="#cloud-long" /></svg>
+      <svg class="cloud h3c" aria-hidden="true"><use href="#cloud" /></svg>
+
+      <svg class="run run-back" id="hero-back" aria-hidden="true"></svg>
+
+      <div class="wrap hero-in">
+        <h1 aria-label="Arslan Khan"><span class="l1" aria-hidden="true"><span id="n-back">Ars</span><span id="n-front">lan</span></span> <span class="l2" aria-hidden="true">Khan</span></h1>
         <div class="hero-copy">
-          <p class="hand-note">currently daydreaming about <span class="typed" id="typed" aria-live="off">RAG classrooms</span><span class="caret" aria-hidden="true"></span></p>
-          <h1 class="hero-title" aria-label="Arslan Khan">
-            <span class="word"><span class="drift">Arslan</span></span>
-            <span class="word italic"><span class="drift">Khan</span></span>
-          </h1>
-          <p class="hero-role">AI/ML Engineer <i aria-hidden="true">✦</i> GenAI <i aria-hidden="true">✦</i> Python</p>
-          <p class="hero-line">I build AI apps and <em>ship them</em>.</p>
-          <p class="hero-intro">
-            B.Tech CSE (Data Science) student, batch 2028, who has built and deployed
-            <strong>3 live AI products</strong>: a RAG classroom platform, an air-quality forecaster with
-            <strong>26% lower error</strong> and an SIH travel planner.
+          <p class="hero-line">I imagine things like flying trains. Then I build the ones I can.</p>
+          <p class="hero-intro"><strong>AI/ML Engineer, GenAI, Python.</strong> B.Tech CSE (Data Science) student, batch 2028, with <strong>3 AI products live</strong>: a RAG classroom, an air-quality forecaster with 26% lower error and an SIH travel planner.</p>
+          <p class="hero-cta">
+            <a href="#projects" class="btn btn-red">See the projects</a>
+            <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-line">Resume (PDF)</a>
           </p>
-          <div class="hero-cta">
-            <a href="#projects" class="btn btn-primary"><span>See my projects</span>
-              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12l7 7 7-7" /></svg>
-            </a>
-            <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Resume (PDF) ↗</a>
-          </div>
           <ul class="hero-links" aria-label="Profiles">
             <li><a href="https://github.com/ArslanML-Dev" target="_blank" rel="noopener">GitHub</a></li>
             <li><a href="https://www.linkedin.com/in/arslan-khan-ab41b62ba/" target="_blank" rel="noopener">LinkedIn</a></li>
@@ -87,441 +142,290 @@
             <li><a href="https://www.codechef.com/users/arslanml_dev" target="_blank" rel="noopener">CodeChef</a></li>
           </ul>
         </div>
-
-        <div class="hero-portrait" id="portrait">
-          <svg class="orbit-text" viewBox="0 0 300 300" aria-hidden="true">
-            <defs><path id="ring" d="M150,150 m-128,0 a128,128 0 1,1 256,0 a128,128 0 1,1 -256,0" /></defs>
-            <text><textPath href="#ring">open to AI/ML &amp; SDE internships ✦ Lucknow, India ✦ GL Bajaj · AKTU ✦ </textPath></text>
-          </svg>
-          <div class="arch">
-            <img src="photo.jpg" alt="Portrait of Arslan Khan" width="840" height="840" />
-          </div>
-          <span class="float-tag t1" aria-hidden="true">pgvector</span>
-          <span class="float-tag t2" aria-hidden="true">LightGBM</span>
-          <span class="float-tag t3" aria-hidden="true">Next.js</span>
-        </div>
       </div>
 
-      <div class="container">
-        <ul class="stats" aria-label="Quick numbers">
-          <li><span class="stat-num" data-count="3">3</span><span class="stat-label">AI products live</span></li>
-          <li><span class="stat-num" data-count="1497">1497</span><span class="stat-label">max CodeChef rating (2★)</span></li>
-          <li><span class="stat-num" data-count="474">474</span><span class="stat-label">best contest rank</span></li>
-          <li><span class="stat-num" data-count="170" data-suffix="+">170+</span><span class="stat-label">problems solved</span></li>
-        </ul>
-      </div>
-      <a href="#projects" class="scroll-cue" aria-label="Scroll to projects"><span></span></a>
+      <svg class="run run-front" id="hero-front" aria-hidden="true"></svg>
+
+      <!-- Lucknow rooftops, and me on the terrace -->
+      <svg class="roofs" viewBox="0 0 1440 330" preserveAspectRatio="xMaxYMax slice" role="group" aria-label="Lucknow rooftops with someone lying on a cot, flying a kite">
+        <g class="roof-far">
+          <path d="M0 330v-62h70v-14h40v14h60v-30c0-22 40-22 40 0v30h90v-20h50v20h60v-46h10v-16l8-14 8 14v16h10v18c6-34 74-34 80 0v-18h10v-16l8-14 8 14v16h10v46h80v-24h60v24h70v-34c0-26 48-26 48 0v34h100v-18h70v18h90v-26h40v26h260v62z" />
+        </g>
+        <g class="roof-near">
+          <path d="M0 330v-34h120v-16h70v16h170v-22h90v22h220v-14h60v14h130v34z" />
+          <path d="M860 330v-60h100v-34h480v94z" />
+        </g>
+        <g class="roof-trim">
+          <path d="M948 236h492M860 270h100" stroke-width="8" fill="none" />
+          <path d="M984 330v-50a22 22 0 0 1 44 0v50zM1064 330v-50a22 22 0 0 1 44 0v50zM1304 330v-50a22 22 0 0 1 44 0v50z" stroke="none" class="lit" />
+        </g>
+        <!-- water tank -->
+        <path d="M1368 232v-14h50v14M1362 218v-44c0-10 62-10 62 0v44z" fill="#1b2447" />
+        <!-- charpai -->
+        <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M1096 232v-38M1310 232v-38" stroke="#74172c" stroke-width="9" />
+          <path d="M1090 204h226" stroke="#a3243b" stroke-width="9" />
+          <path d="M1104 200l8 8 8-8 8 8 8-8 8 8 8-8 8 8 8-8 8 8 8-8 8 8 8-8 8 8 8-8 8 8 8-8 8 8 8-8 8 8 8-8 8 8 8-8 8 8" stroke="#fbeedd" stroke-width="2" />
+          <path d="M1108 192h44" stroke="#fbeedd" stroke-width="14" />
+          <!-- dreamer -->
+          <path d="M1166 186h52" stroke="#2c6b5c" stroke-width="26" />
+          <path d="M1222 188l34-34 26 40" stroke="#1b2447" stroke-width="15" />
+          <path class="foot" d="M1226 184l30-26 40-10" stroke="#24305c" stroke-width="15" />
+          <path class="foot" d="M1297 148l7-13" stroke="#fbeedd" stroke-width="10" />
+          <path d="M1282 194h10" stroke="#fbeedd" stroke-width="10" />
+          <path d="M1170 180l24-26 4-20" stroke="#9c6446" stroke-width="9" />
+          <circle cx="1137" cy="174" r="15" fill="#9c6446" />
+          <path d="M1123 181c-6-16 2-26 16-25 5 0 8 2 9 5-9 0-13 5-14 11-2 6-5 9-11 9z" fill="#1b2447" />
+          <path d="M1147 178c-2 3-5 4-8 3" stroke="#1b2447" stroke-width="2" />
+        </g>
+        <!-- laptop on the roof, still running -->
+        <path d="M1030 232h48M1036 230l-7-30h38l7 30z" fill="#fbeedd" stroke="#1b2447" stroke-width="4" stroke-linejoin="round" />
+        <g class="kite" data-dream="kite" role="button" tabindex="0" aria-label="A kite. Tap to give it more string">
+          <path class="kite-string" d="M1198 134C1200 90 1236 60 1262 8" />
+          <circle cx="1262" cy="-26" r="46" fill="transparent" />
+          <g class="kite-body"><path d="M1262 -66l34 34-34 42-34-42z" fill="#a3243b" /><path d="M1262 -66l34 34h-68z" fill="#f2a93b" /><path d="M1262 -66v76M1228 -32c20-16 48-16 68 0" stroke="#1b2447" stroke-width="2.5" fill="none" /><path d="M1262 10l-9 14h18z" fill="#fbeedd" /></g>
+        </g>
+      </svg>
     </section>
+
+    <!-- ============ INTERLUDE: the cloud sea ============ -->
+    <div class="inter inter-sea" data-inter="loop">
+      <svg class="cloud s1" aria-hidden="true"><use href="#cloud" /></svg>
+      <svg class="cloud s2" aria-hidden="true"><use href="#cloud" /></svg>
+      <svg class="run" aria-hidden="true"></svg>
+      <button class="swimmer" type="button" data-dream="swim" aria-label="Someone swimming freestyle through a cloud. Tap to race them">
+        <svg viewBox="0 0 170 80" aria-hidden="true">
+          <g class="swim-body" stroke-linecap="round" fill="none">
+            <path d="M30 58l66-6" stroke="#9c6446" stroke-width="15" /><path d="M34 58l18-2" stroke="#a3243b" stroke-width="17" />
+            <g class="arm"><path d="M94 50c4-24 24-32 42-18" stroke="#9c6446" stroke-width="9" /></g>
+            <circle cx="116" cy="50" r="12" fill="#9c6446" stroke="none" /><path d="M104 48a12 12 0 0 1 23-4z" fill="#f2a93b" stroke="none" /><path d="M118 49h9" stroke="#1b2447" stroke-width="5" />
+          </g>
+        </svg>
+      </button>
+      <svg class="sea" viewBox="0 0 1440 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path class="sea-b" d="M0 170V84c30-34 90-34 110 0 22-52 120-50 140 0 26-26 74-22 90 6 26-62 150-60 172-2 30-30 86-22 100 8 28-52 126-52 150-4 24-34 92-30 108 4 24-56 140-54 164 0 24-30 80-26 98 6 26-50 118-50 138-4 24-26 60-28 80-12 30-20 70-12 90 14v70z" />
+        <path class="sea-f" d="M0 170v-40c50-34 104-24 124 6 30-46 126-46 152 0 36-28 90-20 108 6 34-50 150-48 178 0 34-26 86-22 106 4 36-46 134-46 164 0 30-28 90-24 108 4 36-50 144-46 172 0 34-26 82-22 104 4 34-40 118-38 144 0 22-18 54-22 80-10v26z" />
+      </svg>
+    </div>
 
     <!-- ============ PROJECTS ============ -->
-    <section class="section" id="projects">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="kicker">Projects</p>
-          <h2 class="section-title">Three daydreams, <em>all live</em></h2>
-          <p class="section-sub">Each one started as a “what if”. Watch how it works, then open the live site or read the code.</p>
-        </div>
+    <section id="projects" class="mind">
+      <div class="wrap">
+        <h2 class="big">Three things I imagined, then built</h2>
+        <p class="lead">Each project comes with a small gadget that shows its main idea. Play with it, then open the real thing.</p>
+        <p class="lead small">Also, five daydreams are hiding on this page. Tap anything that looks out of place.</p>
 
-        <!-- MindStage -->
-        <article class="project p-mind reveal" data-project>
-          <div class="demo" data-demo data-steps="4" aria-label="Animated walkthrough of MindStage">
-            <div class="demo-stage" data-step="0">
-              <svg viewBox="0 0 400 260" role="img" aria-label="Notes turn into a lesson, students join and their answers become live charts">
-                <rect class="board" x="10" y="10" width="380" height="240" rx="18" />
-                <!-- step 0: notes page -->
-                <g class="s s0">
-                  <rect class="paper" x="140" y="40" width="120" height="150" rx="8" />
-                  <rect class="line" x="156" y="62" width="88" height="6" rx="3" />
-                  <rect class="line" x="156" y="80" width="70" height="6" rx="3" />
-                  <rect class="line" x="156" y="98" width="80" height="6" rx="3" />
-                  <rect class="line" x="156" y="116" width="58" height="6" rx="3" />
-                  <rect class="line" x="156" y="134" width="76" height="6" rx="3" />
-                  <text class="label" x="200" y="222" text-anchor="middle">notes.pdf</text>
-                </g>
-                <!-- step 1: lesson scenes -->
-                <g class="s s1">
-                  <rect class="scene sc1" x="44" y="58" width="96" height="70" rx="10" />
-                  <rect class="scene sc2" x="152" y="58" width="96" height="70" rx="10" />
-                  <rect class="scene sc3" x="260" y="58" width="96" height="70" rx="10" />
-                  <circle class="spark" cx="92" cy="93" r="10" />
-                  <path class="spark-line" d="M180 105 l14 -18 l14 12 l14 -22" />
-                  <rect class="spark" x="288" y="80" width="40" height="26" rx="5" />
-                  <text class="label" x="200" y="170" text-anchor="middle">lesson + quiz, schema-checked</text>
-                </g>
-                <!-- step 2: room code + students -->
-                <g class="s s2">
-                  <rect class="code" x="130" y="46" width="140" height="44" rx="12" />
-                  <text class="code-txt" x="200" y="76" text-anchor="middle">K7 Q2 MX</text>
-                  <circle class="kid k1" cx="96" cy="170" r="14" />
-                  <circle class="kid k2" cx="148" cy="186" r="14" />
-                  <circle class="kid k3" cx="200" cy="170" r="14" />
-                  <circle class="kid k4" cx="252" cy="186" r="14" />
-                  <circle class="kid k5" cx="304" cy="170" r="14" />
-                  <text class="label" x="200" y="128" text-anchor="middle">students join over WebSockets</text>
-                </g>
-                <!-- step 3: live chart -->
-                <g class="s s3">
-                  <line class="axis" x1="70" y1="200" x2="330" y2="200" />
-                  <rect class="bar b1" x="92" y="80" width="40" height="120" rx="6" />
-                  <rect class="bar b2" x="152" y="80" width="40" height="120" rx="6" />
-                  <rect class="bar b3" x="212" y="80" width="40" height="120" rx="6" />
-                  <rect class="bar b4" x="272" y="80" width="40" height="120" rx="6" />
-                  <text class="label" x="200" y="56" text-anchor="middle">answers stream in as live charts</text>
-                </g>
-              </svg>
+        <article class="proj" aria-labelledby="p-mind">
+          <div class="case" id="case">
+            <div class="case-lid">
+              <p class="board-head">Notes: why the sky is blue</p>
+              <ol class="notes">
+                <li data-n="1">Sunlight is a mix of every colour.</li>
+                <li data-n="2">Air scatters blue light far more than red, so blue reaches us from all over the sky.</li>
+                <li data-n="3">At sunset the light crosses much more air. The blue is scattered away and red is left.</li>
+              </ol>
+              <p class="answer" id="answer" role="status">Raise a hand below. The board answers only from these notes.</p>
             </div>
-            <ol class="demo-steps">
-              <li><button type="button" data-go="0">Teacher uploads notes</button></li>
-              <li><button type="button" data-go="1">Gemini builds the lesson</button></li>
-              <li><button type="button" data-go="2">Class joins with a code</button></li>
-              <li><button type="button" data-go="3">Answers become charts</button></li>
-            </ol>
-            <button class="demo-toggle" type="button" data-toggle aria-label="Pause animation">❚❚</button>
-          </div>
-          <div class="project-body">
-            <p class="project-index">01 <span>· Nov 2026 – Present</span></p>
-            <h3 class="project-name">MindStage</h3>
-            <p class="project-tagline">AI classroom platform for teachers and students</p>
-            <ul class="project-points">
-              <li>Built a <strong>RAG pipeline</strong> (pgvector + Gemini) that answers student doubts only from the teacher's notes.</li>
-              <li>Live classes on a <strong>6-letter room code</strong>; <strong>WebSockets</strong> sync the lesson and stream students' answers to the teacher as live charts.</li>
-              <li>Strict <strong>Pydantic schema</strong> on Gemini-generated lessons and quizzes; <strong>21 tests</strong> run in CI.</li>
-            </ul>
-            <ul class="chips" aria-label="Stack">
-              <li>Python</li><li>FastAPI</li><li>PostgreSQL + pgvector</li><li>Gemini API</li><li>WebSockets</li><li>Next.js</li><li>Docker</li>
-            </ul>
-            <div class="project-links">
-              <a href="https://mindstage-ai.vercel.app" target="_blank" rel="noopener" class="btn btn-small btn-primary">Live site ↗</a>
-              <a href="https://github.com/ArslanML-Dev/mindstage" target="_blank" rel="noopener" class="btn btn-small btn-ghost">Code ↗</a>
+            <div class="case-hinge" aria-hidden="true"><span></span><span></span></div>
+            <div class="case-base">
+              <button type="button" class="kid" data-ask="blue"><svg viewBox="0 0 60 66" aria-hidden="true"><path class="hand" d="M44 48V16" stroke="#9c6446" stroke-width="7" stroke-linecap="round" /><path d="M10 66c0-20 40-20 40 0z" fill="#f2a93b" /><circle cx="28" cy="34" r="13" fill="#9c6446" /><path d="M15 34c-2-20 28-22 27-2-8 0-12-2-15-6-2 4-6 7-12 8z" fill="#1b2447" /></svg><span>Why is the sky blue?</span></button>
+              <button type="button" class="kid" data-ask="red"><svg viewBox="0 0 60 66" aria-hidden="true"><path class="hand" d="M44 48V16" stroke="#b97b58" stroke-width="7" stroke-linecap="round" /><path d="M10 66c0-20 40-20 40 0z" fill="#fbeedd" /><path d="M13 48c-4-34 34-34 30 0z" fill="#1b2447" /><circle cx="28" cy="35" r="12" fill="#b97b58" /><path d="M17 31c4-10 18-10 22 0-8-3-14-3-22 0z" fill="#1b2447" /></svg><span>Why is sunset red?</span></button>
+              <button type="button" class="kid" data-ask="train"><svg viewBox="0 0 60 66" aria-hidden="true"><path class="hand" d="M44 48V16" stroke="#9c6446" stroke-width="7" stroke-linecap="round" /><path d="M10 66c0-20 40-20 40 0z" fill="#b7d9cc" /><circle cx="28" cy="34" r="13" fill="#9c6446" /><path d="M14 28h28l8 4H14z" fill="#2c6b5c" /><path d="M16 28c0-16 24-16 24 0z" fill="#2c6b5c" /></svg><span>Can trains fly?</span></button>
             </div>
           </div>
-        </article>
-
-        <!-- Bio Mantra -->
-        <article class="project p-bio reveal" data-project>
-          <div class="demo" data-demo data-steps="4" aria-label="Animated walkthrough of Bio Mantra">
-            <div class="demo-stage" data-step="0">
-              <svg viewBox="0 0 400 260" role="img" aria-label="Hourly readings feed a forecast, SHAP explains it, and eco-action photos are verified">
-                <rect class="board" x="10" y="10" width="380" height="240" rx="18" />
-                <!-- step 0: hourly readings -->
-                <g class="s s0">
-                  <circle class="dot d1" cx="60" cy="150" r="5" /><circle class="dot d2" cx="88" cy="128" r="5" />
-                  <circle class="dot d3" cx="116" cy="140" r="5" /><circle class="dot d4" cx="144" cy="110" r="5" />
-                  <circle class="dot d5" cx="172" cy="120" r="5" /><circle class="dot d6" cx="200" cy="96" r="5" />
-                  <circle class="dot d7" cx="228" cy="112" r="5" /><circle class="dot d8" cx="256" cy="90" r="5" />
-                  <circle class="dot d9" cx="284" cy="104" r="5" /><circle class="dot d10" cx="312" cy="84" r="5" />
-                  <text class="label" x="200" y="212" text-anchor="middle">37,008 hourly PM2.5 readings</text>
-                </g>
-                <!-- step 1: forecast line -->
-                <g class="s s1">
-                  <path class="trend" d="M50 160 C 100 130, 130 150, 170 118 S 250 96, 290 104" />
-                  <path class="forecast" d="M290 104 C 315 110, 335 86, 356 80" />
-                  <circle class="pin" cx="356" cy="80" r="8" />
-                  <rect class="pill" x="282" y="38" width="96" height="28" rx="14" />
-                  <text class="pill-txt" x="330" y="57" text-anchor="middle">tomorrow</text>
-                  <text class="label" x="190" y="212" text-anchor="middle">LightGBM: 26% lower error</text>
-                </g>
-                <!-- step 2: SHAP bars -->
-                <g class="s s2">
-                  <line class="axis" x1="200" y1="50" x2="200" y2="190" />
-                  <rect class="shap up u1" x="200" y="62" width="120" height="20" rx="5" />
-                  <rect class="shap dn u2" x="120" y="94" width="80" height="20" rx="5" />
-                  <rect class="shap up u3" x="200" y="126" width="70" height="20" rx="5" />
-                  <rect class="shap dn u4" x="160" y="158" width="40" height="20" rx="5" />
-                  <text class="label" x="200" y="222" text-anchor="middle">SHAP: why, in one sentence</text>
-                </g>
-                <!-- step 3: verified photo + leaf -->
-                <g class="s s3">
-                  <rect class="frame" x="120" y="44" width="160" height="130" rx="14" />
-                  <path class="stem" d="M200 160 C 200 130, 200 110, 200 92" />
-                  <path class="leaf l1" d="M200 120 C 176 112, 168 92, 172 80 C 190 84, 202 100, 200 120 Z" />
-                  <path class="leaf l2" d="M200 104 C 222 98, 232 78, 228 66 C 208 70, 198 86, 200 104 Z" />
-                  <circle class="tick-bg" cx="268" cy="56" r="18" />
-                  <path class="tick" d="M259 56 l6 6 l12 -13" />
-                  <text class="label" x="200" y="212" text-anchor="middle">YOLOv8 + geofence verify eco-actions</text>
-                </g>
-              </svg>
-            </div>
-            <ol class="demo-steps">
-              <li><button type="button" data-go="0">Read the air, hourly</button></li>
-              <li><button type="button" data-go="1">Forecast tomorrow</button></li>
-              <li><button type="button" data-go="2">Explain with SHAP</button></li>
-              <li><button type="button" data-go="3">Verify eco-actions</button></li>
-            </ol>
-            <button class="demo-toggle" type="button" data-toggle aria-label="Pause animation">❚❚</button>
-          </div>
-          <div class="project-body">
-            <p class="project-index">02 <span>· Oct 2026 – Present</span></p>
-            <h3 class="project-name">Bio Mantra</h3>
-            <p class="project-tagline">Air-quality forecasting and climate-action app</p>
-            <div class="metric-row">
-              <div class="metric"><span class="metric-num">26%</span><span class="metric-label">lower error than a persistence baseline (MAE 18.1 vs 24.3 µg/m³)</span></div>
-              <div class="metric"><span class="metric-num">77%</span><span class="metric-label">recall on Poor-or-worse air days</span></div>
-            </div>
-            <ul class="project-points">
-              <li>Trained <strong>LightGBM</strong> on <strong>37,008 hourly readings</strong> to forecast next-day PM2.5.</li>
-              <li><strong>SHAP</strong> explains each forecast in one plain sentence.</li>
-              <li>Verified eco-action photos with <strong>YOLOv8</strong>, geofencing and duplicate checks, plus human review.</li>
+          <div class="proj-text">
+            <h3 id="p-mind">MindStage</h3>
+            <p class="tag">AI classroom platform for teachers and students. Nov 2026 to now.</p>
+            <ul class="pts">
+              <li>A <strong>RAG pipeline</strong> (pgvector + Gemini) answers student doubts only from the teacher's notes.</li>
+              <li>Live classes run on a <strong>6-letter room code</strong>. WebSockets sync the lesson and stream answers to the teacher as live charts.</li>
+              <li>A strict <strong>Pydantic schema</strong> checks every Gemini lesson and quiz, and <strong>21 tests</strong> run in CI.</li>
             </ul>
-            <ul class="chips" aria-label="Stack">
-              <li>Python</li><li>LightGBM</li><li>SHAP</li><li>Pandas</li><li>YOLOv8</li><li>FastAPI</li><li>SQLite</li><li>React + Capacitor</li><li>Docker</li>
-            </ul>
-            <div class="project-links">
-              <a href="https://biomantra.vercel.app" target="_blank" rel="noopener" class="btn btn-small btn-primary">Live site ↗</a>
-              <a href="https://github.com/ArslanML-Dev/biomantra" target="_blank" rel="noopener" class="btn btn-small btn-ghost">Code ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Yatra AI -->
-        <article class="project p-yatra reveal" data-project>
-          <div class="demo" data-demo data-steps="4" aria-label="Animated walkthrough of Yatra AI">
-            <div class="demo-stage" data-step="0">
-              <svg viewBox="0 0 400 260" role="img" aria-label="A spoken trip request becomes scored places, clustered into days on a map">
-                <rect class="board" x="10" y="10" width="380" height="240" rx="18" />
-                <path class="river" d="M10 190 C 90 170, 140 210, 220 190 S 340 160, 390 176" />
-                <!-- step 0: voice -->
-                <g class="s s0">
-                  <rect class="mic" x="186" y="70" width="28" height="48" rx="14" />
-                  <path class="mic-arc" d="M174 104 a26 26 0 0 0 52 0" />
-                  <path class="wave w1" d="M140 94 q6 -16 12 0 q6 16 12 0" />
-                  <path class="wave w2" d="M236 94 q6 -16 12 0 q6 16 12 0" />
-                  <text class="label" x="200" y="160" text-anchor="middle">“2 days in Lucknow, food + history”</text>
-                </g>
-                <!-- step 1: scored pins -->
-                <g class="s s1">
-                  <path class="pin-a p1" d="M90 120 a12 12 0 1 1 24 0 c0 10 -12 22 -12 22 s-12 -12 -12 -22z" />
-                  <path class="pin-a p2" d="M150 80 a12 12 0 1 1 24 0 c0 10 -12 22 -12 22 s-12 -12 -12 -22z" />
-                  <path class="pin-b p3" d="M226 110 a12 12 0 1 1 24 0 c0 10 -12 22 -12 22 s-12 -12 -12 -22z" />
-                  <path class="pin-b p4" d="M288 70 a12 12 0 1 1 24 0 c0 10 -12 22 -12 22 s-12 -12 -12 -22z" />
-                  <text class="label" x="200" y="222" text-anchor="middle">multi-factor scoring picks places</text>
-                </g>
-                <!-- step 2: clusters + route -->
-                <g class="s s2">
-                  <circle class="cluster ca" cx="132" cy="108" r="54" />
-                  <circle class="cluster cb" cx="270" cy="100" r="54" />
-                  <path class="route" d="M102 126 C 130 70, 150 96, 162 96 S 220 150, 238 126 S 290 80, 300 86" />
-                  <text class="label" x="200" y="222" text-anchor="middle">4 km clusters become days</text>
-                </g>
-                <!-- step 3: day cards -->
-                <g class="s s3">
-                  <rect class="day dy1" x="60" y="52" width="130" height="120" rx="14" />
-                  <rect class="day dy2" x="210" y="52" width="130" height="120" rx="14" />
-                  <text class="day-t" x="80" y="80">Day 1</text><text class="day-t" x="230" y="80">Day 2</text>
-                  <rect class="slot" x="80" y="94" width="90" height="10" rx="5" /><rect class="slot" x="80" y="114" width="70" height="10" rx="5" /><rect class="slot" x="80" y="134" width="80" height="10" rx="5" />
-                  <rect class="slot" x="230" y="94" width="80" height="10" rx="5" /><rect class="slot" x="230" y="114" width="90" height="10" rx="5" /><rect class="slot" x="230" y="134" width="60" height="10" rx="5" />
-                  <text class="label" x="200" y="222" text-anchor="middle">time-slotted itinerary on the map</text>
-                </g>
-              </svg>
-            </div>
-            <ol class="demo-steps">
-              <li><button type="button" data-go="0">Say where you want to go</button></li>
-              <li><button type="button" data-go="1">Score the places</button></li>
-              <li><button type="button" data-go="2">Cluster into days</button></li>
-              <li><button type="button" data-go="3">Get a day-wise plan</button></li>
-            </ol>
-            <button class="demo-toggle" type="button" data-toggle aria-label="Pause animation">❚❚</button>
-          </div>
-          <div class="project-body">
-            <p class="project-index">03 <span>· Aug 2026</span></p>
-            <h3 class="project-name">Yatra AI</h3>
-            <p class="project-tagline">AI travel planner, built for Smart India Hackathon 2026</p>
-            <ul class="project-points">
-              <li>Generates <strong>day-wise itineraries</strong> from multi-factor scoring, <strong>4 km geographic clusters</strong> and time slots.</li>
-              <li>Interactive <strong>map</strong> (Leaflet + OpenStreetMap) with hands-free <strong>voice input</strong>.</li>
-            </ul>
-            <ul class="chips" aria-label="Stack">
-              <li>TypeScript</li><li>Next.js</li><li>Leaflet + OpenStreetMap</li><li>Web Speech API</li>
-            </ul>
-            <div class="project-links">
-              <a href="https://yatra-ai-five.vercel.app" target="_blank" rel="noopener" class="btn btn-small btn-primary">Live site ↗</a>
-              <a href="https://github.com/ArslanML-Dev/yatra-ai" target="_blank" rel="noopener" class="btn btn-small btn-ghost">Code ↗</a>
-            </div>
+            <p class="stack">Python, FastAPI, PostgreSQL + pgvector, Gemini API, WebSockets, Next.js, Docker</p>
+            <p class="go"><a class="btn btn-ink" href="https://mindstage-ai.vercel.app" target="_blank" rel="noopener">Open MindStage</a><a class="btn btn-line" href="https://github.com/ArslanML-Dev/mindstage" target="_blank" rel="noopener">Code</a></p>
           </div>
         </article>
       </div>
     </section>
 
-    <!-- ============ PROOF ============ -->
-    <section class="section" id="proof">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="kicker">Competitive programming</p>
-          <h2 class="section-title">Contests and <em>daily practice</em></h2>
-          <p class="section-sub">I take part in CodeChef contests and post my DSA practice on LinkedIn.</p>
-        </div>
-        <div class="proof-grid">
-          <div class="proof-card proof-card-big reveal" data-tilt>
-            <p class="proof-label">CodeChef</p>
-            <p class="proof-headline">2-Star <span>max rating 1497</span></p>
-            <ul class="proof-list">
-              <li><strong>Rank 474</strong> in Monday Munch 032</li>
-              <li><strong>Rank 632</strong> in Starters 266</li>
-              <li><strong>15 rated</strong> contests</li>
+    <section class="bio">
+      <div class="scallop" aria-hidden="true"></div>
+      <div class="wrap">
+        <article class="proj proj-flip" aria-labelledby="p-bio">
+          <div class="glass" id="glass">
+            <svg viewBox="0 0 440 440" aria-hidden="true">
+              <defs><clipPath id="lens"><circle cx="220" cy="190" r="164" /></clipPath></defs>
+              <path d="M176 340l-48 96M264 340l48 96M220 350v86" stroke="#74172c" stroke-width="12" stroke-linecap="round" />
+              <g clip-path="url(#lens)">
+                <rect x="40" y="10" width="360" height="360" fill="#a9d6cb" />
+                <circle cx="300" cy="110" r="30" fill="#f7d774" />
+                <path d="M40 270l70-60 60 44 70-76 80 70 80-40v170H40z" fill="#6fae9d" />
+                <path d="M60 370V250h40v-24h34v44h22v-70h46v60h20v-30c0-30 52-30 52 0v30h22v-84h44v70h24v-28h40v152z" fill="#2c6b5c" />
+                <path d="M168 214h8v10h-8zM184 214h8v10h-8zM168 236h8v10h-8zM184 236h8v10h-8zM308 190h8v10h-8zM324 190h8v10h-8zM308 212h8v10h-8zM324 212h8v10h-8z" fill="#ffd98a" />
+                <rect id="haze" x="40" y="10" width="360" height="360" fill="#b98a5e" opacity=".3" />
+              </g>
+              <circle cx="220" cy="190" r="170" fill="none" stroke="#1b2447" stroke-width="20" />
+              <circle cx="220" cy="190" r="170" fill="none" stroke="#f2a93b" stroke-width="8" />
+              <path d="M96 92a166 166 0 0 1 60-52" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none" opacity=".7" />
+            </svg>
+            <div class="dial">
+              <label for="pm">Turn up tomorrow's PM2.5</label>
+              <input type="range" id="pm" min="5" max="320" value="95" />
+              <p class="read" id="pm-out" role="status"><b>95 µg/m³, Poor.</b> Keep the long run for another day.</p>
+            </div>
+          </div>
+          <div class="proj-text">
+            <h3 id="p-bio">Bio Mantra</h3>
+            <p class="tag">Air-quality forecasting and climate-action app. Oct 2026 to now.</p>
+            <p class="figure"><b>26%</b> lower error than guessing tomorrow will be like today (MAE 18.1 vs 24.3 µg/m³)</p>
+            <ul class="pts">
+              <li>Trained <strong>LightGBM</strong> on <strong>37,008 hourly readings</strong> to forecast next-day PM2.5.</li>
+              <li><strong>77% recall</strong> on Poor-or-worse air days, and <strong>SHAP</strong> explains each forecast in one plain sentence.</li>
+              <li>Eco-action photos are checked with <strong>YOLOv8</strong>, geofencing and duplicate checks, plus human review.</li>
             </ul>
-            <a href="https://www.codechef.com/users/arslanml_dev" target="_blank" rel="noopener" class="text-link">CodeChef profile ↗</a>
+            <p class="stack">Python, LightGBM, SHAP, Pandas, YOLOv8, FastAPI, SQLite, React + Capacitor, Docker</p>
+            <p class="go"><a class="btn btn-ink" href="https://biomantra.vercel.app" target="_blank" rel="noopener">Open Bio Mantra</a><a class="btn btn-line" href="https://github.com/ArslanML-Dev/biomantra" target="_blank" rel="noopener">Code</a></p>
           </div>
-          <div class="proof-card reveal" data-tilt>
-            <p class="proof-label">Problem solving</p>
-            <p class="proof-headline">170+ <span>problems</span></p>
-            <p class="proof-text">Solved across CodeChef and LeetCode, mostly in Python.</p>
-            <a href="https://leetcode.com/u/arslantechno05/" target="_blank" rel="noopener" class="text-link">LeetCode profile ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="yatra">
+      <svg class="hills" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110V70C160 10 300 20 460 66 640 116 760 8 960 22c190 12 300 70 480 30v58z" /></svg>
+      <div class="wrap">
+        <article class="proj proj-wide" aria-labelledby="p-yatra">
+          <div class="proj-text">
+            <h3 id="p-yatra">Yatra AI</h3>
+            <p class="tag">AI travel planner, built with my team for Smart India Hackathon 2026. Aug 2026.</p>
+            <ul class="pts">
+              <li>Builds <strong>day-wise itineraries</strong> from multi-factor scoring, <strong>4 km geographic clusters</strong> and time slots.</li>
+              <li>Interactive <strong>map</strong> (Leaflet + OpenStreetMap) with hands-free <strong>voice input</strong>.</li>
+            </ul>
+            <p class="stack">TypeScript, Next.js, Leaflet + OpenStreetMap, Web Speech API</p>
+            <p class="go"><a class="btn btn-gold" href="https://yatra-ai-five.vercel.app" target="_blank" rel="noopener">Open Yatra AI</a><a class="btn btn-line" href="https://github.com/ArslanML-Dev/yatra-ai" target="_blank" rel="noopener">Code</a></p>
           </div>
-          <div class="proof-card reveal" data-tilt>
-            <p class="proof-label">Hackathon</p>
-            <p class="proof-headline">SIH <span>2026</span></p>
-            <p class="proof-text">Built Yatra AI with my team for Smart India Hackathon 2026.</p>
-            <a href="https://github.com/ArslanML-Dev/yatra-ai" target="_blank" rel="noopener" class="text-link">See the code ↗</a>
+          <div class="map">
+            <svg id="map" viewBox="0 0 640 420" role="group" aria-label="Paper map of Lucknow. Tap places to add or remove them from the trip">
+              <path d="M0 14L160 0l160 14L480 0l160 14v392l-160 14-160-14-160 14L0 406z" fill="#fbeedd" />
+              <path d="M160 0l160 14v392l-160 14zM480 0l160 14v392l-160 14z" fill="#f3dcc6" />
+              <path d="M40 -10c40 90 150 70 210 120s110 40 170 70 130 60 240 40" transform="translate(-10 20)" stroke="#8fc4bd" stroke-width="24" fill="none" stroke-linecap="round" />
+              <path id="route" fill="none" stroke="#a3243b" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 11" />
+              <g id="pins"></g>
+              <g id="auto-fly" data-dream="auto" role="button" tabindex="0" aria-label="An auto-rickshaw with wings. Tap to make it flap"><circle r="34" cy="-20" fill="transparent" /><use href="#auto" x="-36" y="-44" width="72" height="46" /></g>
+            </svg>
+            <p class="map-out" id="map-out" role="status">Tap the places you want to see.</p>
           </div>
-          <div class="proof-card reveal" data-tilt>
-            <p class="proof-label">In public</p>
-            <p class="proof-headline">30-day <span>DSA challenge</span></p>
-            <p class="proof-text">Posting what I solve and what I learned, every day, on LinkedIn.</p>
-            <a href="https://www.linkedin.com/in/arslan-khan-ab41b62ba/" target="_blank" rel="noopener" class="text-link">Follow along ↗</a>
-          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ INTERLUDE: into the night ============ -->
+    <div class="inter inter-night" data-inter="dip">
+      <span class="stars on" aria-hidden="true"></span>
+      <svg class="run flip" aria-hidden="true"></svg>
+      <svg class="cloud n1" aria-hidden="true"><use href="#cloud-long" /></svg>
+      <svg class="cloud n2" aria-hidden="true"><use href="#cloud" /></svg>
+    </div>
+
+    <!-- ============ CONTESTS ============ -->
+    <section id="proof" class="proof">
+      <div class="wrap">
+        <h2 class="big">Contests and daily practice</h2>
+        <div class="flap">
+          <table>
+            <thead><tr><th scope="col">What</th><th scope="col">Where</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Best rating, 2-Star</th><td>CodeChef, 15 rated contests</td><td data-flap>1497</td></tr>
+              <tr><th scope="row">Monday Munch 032</th><td>CodeChef</td><td data-flap>Rank 474</td></tr>
+              <tr><th scope="row">Starters 266</th><td>CodeChef</td><td data-flap>Rank 632</td></tr>
+              <tr><th scope="row">Problems solved</th><td>CodeChef and LeetCode</td><td data-flap>170+</td></tr>
+              <tr><th scope="row">Smart India Hackathon 2026</th><td>With my team</td><td data-flap>Yatra AI</td></tr>
+              <tr><th scope="row">DSA challenge, in public</th><td>LinkedIn</td><td data-flap>30 days</td></tr>
+            </tbody>
+          </table>
         </div>
+        <p class="go"><a class="btn btn-gold" href="https://www.codechef.com/users/arslanml_dev" target="_blank" rel="noopener">CodeChef profile</a><a class="btn btn-line" href="https://leetcode.com/u/arslantechno05/" target="_blank" rel="noopener">LeetCode profile</a></p>
       </div>
     </section>
 
     <!-- ============ SKILLS ============ -->
-    <section class="section" id="skills">
-      <div class="drift-band" aria-hidden="true">
-        <div class="drift-row"><span>RAG</span><span>pgvector</span><span>FastAPI</span><span>LightGBM</span><span>SHAP</span><span>YOLOv8</span><span>WebSockets</span><span>Docker</span><span>Next.js</span><span>Pandas</span><span>RAG</span><span>pgvector</span><span>FastAPI</span><span>LightGBM</span><span>SHAP</span><span>YOLOv8</span><span>WebSockets</span><span>Docker</span><span>Next.js</span><span>Pandas</span></div>
+    <section id="skills" class="skills">
+      <div class="wrap">
+        <h2 class="big">What's in my luggage</h2>
+        <p class="lead">Things I've used in my projects or studied in college.</p>
+        <div class="bags">
+          <div class="bag b1"><h3>Languages</h3><p>Python (Proficient), SQL</p></div>
+          <div class="bag b2"><h3>GenAI &amp; LLMs</h3><p>RAG, pgvector, Gemini &amp; OpenAI APIs, Prompt Engineering</p></div>
+          <div class="bag b3"><h3>ML &amp; Deep Learning</h3><p>scikit-learn, LightGBM, SHAP, PyTorch basics, CNNs, YOLOv8</p></div>
+          <div class="bag b4"><h3>Backend &amp; Deployment</h3><p>FastAPI, REST APIs, WebSockets, PostgreSQL, Docker, CI/CD, Vercel</p></div>
+          <div class="bag b5"><h3>Data</h3><p>NumPy, Pandas, Matplotlib, EDA, Feature Engineering, Time Series</p></div>
+          <div class="bag b6"><h3>Core CS</h3><p>DSA, OOP, DBMS, Operating Systems, System Design basics, Git</p></div>
+        </div>
       </div>
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="kicker">Skills</p>
-          <h2 class="section-title">What I build <em>with</em></h2>
-          <p class="section-sub">What I've used in my projects or studied in college.</p>
+      <div class="shelf" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ ABOUT: inside the carriage ============ -->
+    <section id="about" class="about">
+      <div class="wrap about-grid">
+        <div class="window">
+          <img src="photo.jpg" alt="Portrait of Arslan Khan" width="840" height="840" loading="lazy" />
+          <span class="blind" aria-hidden="true"></span>
         </div>
-        <div class="skills-grid">
-          <div class="skill-group reveal">
-            <h3>Languages</h3>
-            <ul class="chips"><li>Python (Proficient)</li><li>SQL</li></ul>
-          </div>
-          <div class="skill-group reveal">
-            <h3>GenAI &amp; LLMs</h3>
-            <ul class="chips"><li>RAG</li><li>pgvector</li><li>Gemini &amp; OpenAI APIs</li><li>Prompt Engineering</li></ul>
-          </div>
-          <div class="skill-group reveal">
-            <h3>ML &amp; Deep Learning</h3>
-            <ul class="chips"><li>scikit-learn</li><li>LightGBM</li><li>SHAP</li><li>PyTorch basics</li><li>CNNs</li><li>YOLOv8</li></ul>
-          </div>
-          <div class="skill-group reveal">
-            <h3>Data</h3>
-            <ul class="chips"><li>NumPy</li><li>Pandas</li><li>Matplotlib</li><li>EDA</li><li>Feature Engineering</li><li>Time Series</li></ul>
-          </div>
-          <div class="skill-group reveal">
-            <h3>Backend &amp; Deployment</h3>
-            <ul class="chips"><li>FastAPI</li><li>REST APIs</li><li>WebSockets</li><li>PostgreSQL</li><li>Docker</li><li>CI/CD</li><li>Vercel</li></ul>
-          </div>
-          <div class="skill-group reveal">
-            <h3>Core CS</h3>
-            <ul class="chips"><li>DSA</li><li>OOP</li><li>DBMS</li><li>Operating Systems</li><li>System Design basics</li><li>Git</li></ul>
-          </div>
+        <div class="about-copy">
+          <h2 class="big">It's past 11 PM, so I'm building something</h2>
+          <p>I'm Arslan, a third-year B.Tech CSE (Data Science) student from Lucknow, studying at GL Bajaj in Greater Noida. My mind wanders a lot. It goes to flying trains, odd gadgets and rooms that fold into suitcases, and some of that turns into software.</p>
+          <p>I like building the whole thing myself: the model, the API and the deploy. I want to be an AI/ML engineer whose work people actually use. Away from the laptop, I swim freestyle.</p>
+          <p class="want">Looking for <strong>AI/ML and SDE internships</strong>.</p>
         </div>
+        <div class="ticket">
+          <h3>Education</h3>
+          <dl>
+            <div><dt>2024 to 2028</dt><dd><b>B.Tech, Computer Science &amp; Engineering (Data Science)</b>GL Bajaj Institute of Technology &amp; Management, Greater Noida (AKTU)</dd></div>
+            <div><dt>2023</dt><dd><b>Class XII (ISC, Science), 85.5%</b>St. Dominic Savio School, Lucknow</dd></div>
+            <div><dt>2021</dt><dd><b>Class X (ICSE), 90.8%</b>St. Dominic Savio School, Lucknow</dd></div>
+          </dl>
+        </div>
+        <figure class="poster">
+          <a href="IEEE_Poster-1.png" target="_blank" rel="noopener"><img src="IEEE_Poster-thumb.jpg" alt="Recruitment poster designed for the IEEE Student Branch, GL Bajaj" width="220" height="280" loading="lazy" /></a>
+          <figcaption>I design too. This is my recruitment poster for the IEEE Student Branch at GL Bajaj. <a href="canva-certificate.pdf" target="_blank" rel="noopener">Canva Essentials certificate</a></figcaption>
+        </figure>
       </div>
     </section>
 
-    <!-- ============ ABOUT ============ -->
-    <section class="section" id="about">
-      <div class="container about-grid">
-        <div class="about-copy reveal">
-          <p class="kicker">About</p>
-          <h2 class="section-title">A bit <em>about me</em></h2>
-          <p>
-            I'm Arslan, a third-year B.Tech CSE (Data Science) student from Lucknow, studying at GL Bajaj in
-            Greater Noida. My goal is simple: become an AI/ML engineer who builds things people actually use.
-          </p>
-          <p>
-            I like building the whole thing myself: the model, the API and the deploy. Most of my coding happens
-            after 11 PM, once college and contests are done for the day.
-          </p>
-          <p>
-            Outside of code, I swim freestyle.
-          </p>
-          <p class="margin-note" aria-hidden="true">best ideas arrive after 11 PM ☾</p>
+    <!-- ============ CONTACT: the last station ============ -->
+    <section id="contact" class="contact">
+      <svg class="cloud d1" aria-hidden="true"><use href="#cloud" /></svg>
+      <svg class="cloud d2" aria-hidden="true"><use href="#cloud-long" /></svg>
+      <button class="kettle" type="button" data-dream="kettle" aria-label="A tea kettle flying as a hot-air balloon. Tap to boil it"><svg viewBox="0 0 150 210" aria-hidden="true"><use href="#kettle" /></svg><span class="steam" aria-hidden="true"></span></button>
+      <div class="wrap">
+        <h2 class="big">Hiring an intern, or need a hackathon teammate?</h2>
+        <div class="sign">
+          <p class="sign-name" aria-label="Arslan Khan"><span lang="hi" aria-hidden="true">अर्सलान ख़ान</span><span aria-hidden="true">ARSLAN KHAN</span><span lang="ur" dir="rtl" aria-hidden="true">ارسلان خان</span></p>
+          <p class="sign-mail"><a href="mailto:arslantechno05@gmail.com?subject=Hi%20Arslan">arslantechno05@gmail.com</a></p>
+          <p class="sign-alt">Lucknow, India. Remote, hybrid or on-site.<br />Height above sea level: depends on the daydream.</p>
         </div>
-
-        <div class="about-side">
-          <div class="info-card reveal">
-            <h3>Education</h3>
-            <ol class="timeline">
-              <li>
-                <p class="edu-date">Aug 2024 – Jun 2028</p>
-                <p class="edu-title">B.Tech, Computer Science &amp; Engineering (Data Science)</p>
-                <p class="edu-meta">GL Bajaj Institute of Technology &amp; Management, Greater Noida (AKTU)</p>
-              </li>
-              <li>
-                <p class="edu-date">2023</p>
-                <p class="edu-title">Class XII (ISC, Science) · <strong>85.5%</strong></p>
-                <p class="edu-meta">St. Dominic Savio School, Lucknow</p>
-              </li>
-              <li>
-                <p class="edu-date">2021</p>
-                <p class="edu-title">Class X (ICSE) · <strong>90.8%</strong></p>
-                <p class="edu-meta">St. Dominic Savio School, Lucknow</p>
-              </li>
-            </ol>
-          </div>
-
-          <div class="info-card reveal">
-            <h3>Right now</h3>
-            <ul class="now-list">
-              <li>Building and improving <strong>MindStage</strong> and <strong>Bio Mantra</strong></li>
-              <li>Running a public <strong>30-day DSA challenge</strong> on LinkedIn</li>
-              <li>Looking for <strong>AI/ML and SDE internships</strong></li>
-            </ul>
-          </div>
-
-          <div class="info-card design-card reveal">
-            <a href="IEEE_Poster-1.png" target="_blank" rel="noopener" class="design-thumb">
-              <img src="IEEE_Poster-thumb.jpg" alt="Recruitment poster designed for the IEEE Student Branch, GL Bajaj" width="220" height="280" loading="lazy" />
-            </a>
-            <div>
-              <h3>Design side</h3>
-              <p>I design in Canva too, like this recruitment poster for the IEEE Student Branch at GL Bajaj.</p>
-              <p class="design-links">
-                <a href="IEEE_Poster-1.png" target="_blank" rel="noopener" class="text-link">View poster ↗</a>
-                <a href="canva-certificate.pdf" target="_blank" rel="noopener" class="text-link">Canva Essentials certificate ↗</a>
-              </p>
-            </div>
-          </div>
-        </div>
+        <div class="posts" aria-hidden="true"><span></span><span></span></div>
+        <p class="go center">
+          <button type="button" class="btn btn-red" id="copy-email" data-email="arslantechno05@gmail.com">Copy email</button>
+          <a href="https://www.linkedin.com/in/arslan-khan-ab41b62ba/" target="_blank" rel="noopener" class="btn btn-line">LinkedIn</a>
+          <a href="https://github.com/ArslanML-Dev" target="_blank" rel="noopener" class="btn btn-line">GitHub</a>
+          <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-line">Resume</a>
+        </p>
       </div>
-    </section>
-
-    <!-- ============ CONTACT ============ -->
-    <section class="section contact" id="contact">
-      <div class="container">
-        <div class="contact-box reveal">
-          <div class="moonrise" aria-hidden="true"></div>
-          <p class="kicker">Contact</p>
-          <h2 class="contact-title">Hiring an intern or need a hackathon teammate? <em>Email me.</em></h2>
-          <p class="contact-email-row">
-            <a href="mailto:arslantechno05@gmail.com" class="contact-email">arslantechno05@gmail.com</a>
-            <button type="button" class="btn btn-small btn-ghost" id="copy-email" data-email="arslantechno05@gmail.com">Copy email</button>
-          </p>
-          <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
-          <div class="contact-cta">
-            <a href="mailto:arslantechno05@gmail.com?subject=Hi%20Arslan" class="btn btn-primary">Email me</a>
-            <a href="https://www.linkedin.com/in/arslan-khan-ab41b62ba/" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
-            <a href="https://github.com/ArslanML-Dev" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
-            <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Resume ↗</a>
-          </div>
-          <p class="contact-loc">Based in Lucknow, India · Open to remote, hybrid and on-site</p>
-        </div>
-      </div>
+      <div class="platform" data-inter="arrive"><svg class="run" aria-hidden="true"></svg></div>
     </section>
   </main>
 
-  <!-- ============ FOOTER ============ -->
   <footer class="footer">
-    <div class="container footer-inner">
-      <p>© <span id="year">2026</span> Arslan Khan</p>
-      <p>Hand-built with HTML, CSS and JavaScript · <a href="https://github.com/ArslanML-Dev/arslan-portfolio" target="_blank" rel="noopener">Source</a></p>
+    <div class="wrap">
+      <p class="punch"><span id="punch-text">Daydreams found: 0 of 5</span><span class="holes" id="holes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></p>
+      <p>© <span id="year">2026</span> Arslan Khan. Made with plain HTML, SVG, CSS and JavaScript. <a href="https://github.com/ArslanML-Dev/arslan-portfolio" target="_blank" rel="noopener">Source</a></p>
     </div>
   </footer>
+
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  <svg class="run finale" id="finale" aria-hidden="true"></svg>
 
   <script src="app.js"></script>
 </body>
