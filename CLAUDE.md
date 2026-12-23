@@ -6,9 +6,9 @@ Static personal portfolio site. Live at https://arslan-portfolio-lac.vercel.app 
 Plain HTML, CSS and vanilla JavaScript. No framework, no build step, no package.json.
 
 ## Key files
-- `index.html`: all page sections and content (home, about, skills, education, achievements, hobbies, contact).
+- `index.html`: all copy, plus the inline SVG drawings (train, clouds, gadgets) in the first `<svg class="defs">` block.
 - `style.css`: all styling, including responsive rules.
-- `app.js`: navbar and hamburger menu, active-link tracking, scroll reveal, skill bars, typed text, counters, particles, contact form validation.
+- `app.js`: the `Train` class and scroll scenes, project gadgets, contest board, hidden daydreams, menu, copy email.
 - `resume.pdf`, `photo.jpg`, `IEEE_Poster-1.png`, `canva-certificate.pdf`: assets linked from the page. Replace a file in place; keep the same name so links keep working.
 
 ## Run locally
