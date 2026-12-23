@@ -66,7 +66,6 @@ button, input { font: inherit; color: inherit; }
 .btn:active, .ask button:active, .tool:active { transform: translateY(1px); }
 .btn-line { border-color: currentColor; } .btn-line:hover { background: var(--text); color: var(--sheet); border-color: var(--text); }
 .big { font: 300 clamp(2.5rem, 6.2vw, 5.6rem)/1.06 var(--display); letter-spacing: -.012em; text-wrap: balance; overflow-wrap: break-word; }
-.lead { font-size: clamp(1.15rem, 1.6vw, 1.4rem); max-width: 36em; color: var(--soft); margin-top: 1.4rem; text-wrap: balance; }
 
 /* ---------- 1. the cabin ---------- */
 .hero { position: relative; height: 100svh; min-height: 600px; overflow: hidden; }

@@ -1,6 +1,6 @@
 # Arslan Khan portfolio: notes for Claude Code
 
-Static personal portfolio site. Live at https://arslan-portfolio-lac.vercel.app (Vercel, deploys from `main`).
+Static personal portfolio site. Live at https://arslan-portfolio-dusky.vercel.app (Vercel, deploys from `main`).
 
 ## Stack
 Plain HTML, CSS and vanilla JavaScript, plus self-hosted GSAP, Lenis, Vanta and three.js in `vendor/`. No framework, no build step, no package.json.

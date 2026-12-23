@@ -1,12 +1,12 @@
 <p align="center">
-  <a href="https://arslan-portfolio-lac.vercel.app">
+  <a href="https://arslan-portfolio-dusky.vercel.app">
     <img src="assets/og.jpg" alt="The portfolio's first screen: a dark leather jet cabin at night, rain on the windows, and the name Arslan Khan with its pencil construction lines left in" width="100%" />
   </a>
 </p>
 
 # Arslan Khan's portfolio
 
-**Live: [arslan-portfolio-lac.vercel.app](https://arslan-portfolio-lac.vercel.app)** · [Resume](https://arslan-portfolio-lac.vercel.app/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/arslan-khan-ab41b62ba/) · arslantechno05@gmail.com
+**Live: [arslan-portfolio-dusky.vercel.app](https://arslan-portfolio-dusky.vercel.app)** · [Resume](https://arslan-portfolio-dusky.vercel.app/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/arslan-khan-ab41b62ba/) · arslantechno05@gmail.com
 
 One page: three live AI projects, contest results, skills and contact, told as a night flight that ends just before the rain.
 

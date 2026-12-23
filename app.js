@@ -37,7 +37,7 @@ const tools = [
   ['#home', ...email],
   ['.d-book', 'Open MindStage', 'https://mindstage-ai.vercel.app'],
   ['.d-city', 'Open Bio Mantra', 'https://biomantra.vercel.app'],
-  ['.d-map', 'Open Yatra AI', 'https://yatra-ai-five.vercel.app'],
+  ['.d-map', 'Open Yatra AI', 'https://yatra-ai-xi.vercel.app'],
   ['#proof', 'CodeChef profile', 'https://www.codechef.com/users/arslanml_dev'],
   ['#about', ...email],
   ['#skills', ...email],
