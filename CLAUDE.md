@@ -3,14 +3,14 @@
 Static personal portfolio site. Live at https://arslan-portfolio-dusky.vercel.app (Vercel, deploys from `main`).
 
 ## Stack
-Plain HTML, CSS and vanilla JavaScript, plus self-hosted GSAP, Lenis, Vanta and three.js in `vendor/`. No framework, no build step, no package.json.
+Plain HTML, CSS and vanilla JavaScript, plus self-hosted GSAP, ScrollTrigger and Lenis in `vendor/`. No framework, no build step, no package.json.
 
 ## Key files
 - `index.html`: all copy. One page; old `?awake` links land on it.
 - `style.css`: all styling. `html.night` or `html.day` (dark or light).
 - `boot.js`: sets those classes before first paint. `app.js`: menu, header button (changes with the section), project demos, copy email.
-- `sky.js`: Vanta clouds plus the rain and moon shader; colours per section are in `SKIES`. `motion.js`: scroll choreography and the light trails in Contests.
-- `assets/dream/`: rendered pictures. If a cabin picture changes, update the window position in `throughTheWindow()`.
+- `film.js`: the camera and every cut between scenes. `score.js`: mixes the score per scene; `assets/score/score.py` generates it.
+- `assets/film/`: landscapes named `<scene>-<night|day>[-tall].webp`. Credits (CC BY-SA 4.0) must stay in the page footer and README.
 - `resume.pdf`, `photo.jpg`, `IEEE_Poster-1.png`, `canva-certificate.pdf`: assets linked from the page. Replace a file in place; keep the same name so links keep working.
 
 ## Run locally
