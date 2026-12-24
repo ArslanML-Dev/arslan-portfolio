@@ -1,5 +1,5 @@
 /* Arslan Khan portfolio: menu, day and night, and the small demo beside each project.
-   Works without film.js and score.js. */
+   Works even when the film cannot run (film.js). */
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -24,6 +24,23 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && navLinks
 document.addEventListener('click', (e) => { if (!e.target.closest('.nav-in')) setMenu(false); });
 const links = [...navLinks.querySelectorAll('a[href^="#"]')];
 links.forEach((a) => a.addEventListener('click', () => setMenu(false)));
+/* a link to a chapter lands on its finished shot, not on the empty road before it */
+const chapters = { '#home': 0, '#projects': 1.95, '#proof': 7.34, '#about': 7.94, '#contact': 9.9 };
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || !(a.hash in chapters) || !film.scrollFor) return;
+  e.preventDefault();
+  window.scrollTo({ top: chapters[a.hash] ? film.scrollFor(chapters[a.hash]) : 0, behavior: 'instant' });
+  history.replaceState(null, '', a.hash);
+});
+addEventListener('load', () => { if (location.hash in chapters && film.scrollFor) window.scrollTo({ top: film.scrollFor(chapters[location.hash]), behavior: 'instant' }); });
+/* the header gets a shade behind it only while a sheet of text passes underneath */
+const under = new Set();
+const underSpy = new IntersectionObserver((entries) => {
+  entries.forEach((e) => { if (e.isIntersecting) under.add(e.target); else under.delete(e.target); });
+  root.classList.toggle('over', under.size > 0);
+}, { rootMargin: '0px 0px -92% 0px' });
+document.querySelectorAll('.card, .dial, .ledger, .letter, .credits section, .title :is(h2, h3, .lead)').forEach((el) => underSpy.observe(el));
 /* scenes overlap while one cuts into the next, so the later one wins */
 const here = '-20% 0px -79% 0px';
 const inView = new Set();
@@ -63,14 +80,13 @@ function showFlight() {
   const day = root.classList.contains('day');
   flightBtn.textContent = day ? 'Night' : 'Day';
   flightBtn.setAttribute('aria-label', day ? 'Night, switch to the dark version' : 'Day, switch to the light version');
-  themeColour.content = day ? '#e7ece8' : '#0b1210';
+  themeColour.content = day ? '#e9e6df' : '#07080c';
 }
 flightBtn.addEventListener('click', () => {
   const day = root.classList.toggle('day');
   root.classList.toggle('night', !day);
   try { localStorage.setItem('flight', day ? 'day' : 'night'); } catch { /* not remembered, still switched */ }
   showFlight();
-  document.dispatchEvent(new Event('flight'));
 });
 showFlight();
 
@@ -86,7 +102,6 @@ asks.forEach((b) => {
   b.addEventListener('click', () => {
     asks.forEach((k) => k.setAttribute('aria-pressed', String(k === b)));
     $('answer').textContent = doubts[b.dataset.ask];
-    document.dispatchEvent(new Event('answered'));
   });
 });
 
@@ -100,17 +115,13 @@ const bands = [
   [Infinity, 'Severe', 'You can barely see the city.'],
 ];
 const pm = $('pm');
-/* the haze over the valley: the slider sets it, and film.js can thicken it during the change of scene */
-let extraFog = 0;
-function drawFog() { const own = clamp((Number(pm.value) - 12) / 300, 0, 1) ** 0.8 * 0.92; $('haze').style.opacity = own + (1 - own) * extraFog; }
-function setFog(v) { extraFog = v; drawFog(); }
 function showAir() {
   const v = Number(pm.value);
   const [, name, tip] = bands.find(([max]) => v <= max);
   const b = document.createElement('b');
   b.textContent = `${v} µg/m³, ${name}.`;
   $('pm-out').replaceChildren(b, ` ${tip}`);
-  drawFog();
+  film.haze = clamp((v - 25) / 290, 0, 1) ** 0.85; /* the scene behind takes the same air */
 }
 pm.addEventListener('input', showAir);
 showAir();
@@ -196,15 +207,3 @@ $('copy-email').addEventListener('click', async (e) => {
   try { await navigator.clipboard.writeText(mail); say('Email copied.'); } catch { say(mail); }
 });
 $('year').textContent = new Date().getFullYear();
-
-/* ---------- The courtyard floor above the credits: eight-fold stars, ring by ring ---------- */
-(function floor() {
-  const ring = make('g', {}, $('floor'));
-  const point = (r, a) => `${(r * Math.cos(a)).toFixed(1)} ${(r * Math.sin(a)).toFixed(1)}`;
-  /* join every k-th of n points on a circle; n and k share no factor, so one line closes the star */
-  [[8, 3, 110], [16, 5, 230], [24, 7, 360], [32, 9, 490]].forEach(([n, k, r]) => {
-    make('circle', { r }, ring);
-    const pts = Array.from({ length: n }, (_, i) => point(r, (i * k * 2 * Math.PI) / n));
-    make('path', { d: `M${pts.join('L')}Z` }, ring);
-  });
-}());

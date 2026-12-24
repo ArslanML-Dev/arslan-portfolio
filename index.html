@@ -6,7 +6,7 @@
   <title>Arslan Khan | AI/ML Engineer · GenAI · Python</title>
   <meta name="description"
     content="Arslan Khan: B.Tech CSE (Data Science) student, batch 2028, who has built and deployed 3 live AI products: MindStage, Bio Mantra and Yatra AI. CodeChef 2-Star (1574), 240+ problems solved." />
-  <meta name="theme-color" content="#0b1210" />
+  <meta name="theme-color" content="#07080c" />
   <meta property="og:title" content="Arslan Khan | AI/ML Engineer · GenAI · Python" />
   <meta property="og:description" content="I build AI products, and I ship them. 3 live products, CodeChef 2-Star (1574), 240+ problems solved." />
   <meta property="og:image" content="https://arslan-portfolio-dusky.vercel.app/assets/og.jpg" />
@@ -15,12 +15,13 @@
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..700&family=Rozha+One&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
   <script src="boot.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+  <canvas id="stage" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="navbar" id="navbar">
@@ -34,7 +35,7 @@
         <li><a href="#contact">Contact</a></li>
         <li><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></li>
         <li><button type="button" class="sound" id="flight">Day</button></li>
-        <li><button type="button" class="sound" id="sound" aria-pressed="false">Play the score</button></li>
+        <li><button type="button" class="sound" id="sound" aria-pressed="false">Sound on</button></li>
       </ul>
       <a class="tool" id="tool" href="mailto:arslantechno05@gmail.com" target="_blank" rel="noopener">Copy email</a>
       <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
@@ -42,20 +43,19 @@
   </header>
 
   <main id="main">
-    <!-- ============ Opening: the name stands behind the mountain ============ -->
-    <section class="scene opening" id="home">
-      <div class="shot" id="opening">
-        <div class="plate far on" data-plate="sky" aria-hidden="true"></div>
-        <h1 id="name"><span>Arslan</span> <span>Khan</span></h1>
-        <div class="plate near on" data-plate="peak" aria-hidden="true"></div>
-        <div class="intro">
-        <p class="hero-line">I build AI products, and I ship them.</p>
-        <p class="hero-intro"><strong>AI/ML Engineer, GenAI, Python.</strong> B.Tech CSE (Data Science) student, batch 2028, with <strong>3 AI products live</strong>: a RAG classroom, an air-quality forecaster with 26% lower error and an SIH travel planner.</p>
-        <p class="go">
-          <a href="#projects" class="btn btn-full">See the projects</a>
-          <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-line">Resume (PDF)</a>
-        </p>
-        <ul class="hero-links" aria-label="Profiles">
+    <!-- Every block with data-s owns a stretch of the film (film.js); data-on says when its words are up. -->
+    <section id="home">
+      <div class="reel r-home" data-s="0 1.28 1.5">
+        <div class="title intro" data-on="-1 0.28">
+          <h1 class="sr">Arslan Khan</h1>
+          <p class="lead">Patiently restless.</p>
+          <p class="hero-intro">I turn ambitious ideas into AI products people can open. <strong>AI/ML Engineer, GenAI, Python.</strong> B.Tech CSE (Data Science) student, batch 2028, with <strong>3 AI products live</strong>: a RAG classroom, an air-quality forecaster with 26% lower error and an SIH travel planner.</p>
+          <p class="go">
+            <a href="#projects" class="btn btn-full">See the projects</a>
+            <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-line">Resume (PDF)</a>
+            <button type="button" class="btn replay" id="replay">Play with sound</button>
+          </p>
+          <ul class="hero-links" aria-label="Profiles">
           <li><a href="https://github.com/ArslanML-Dev" target="_blank" rel="noopener">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/arslan-khan-ab41b62ba/" target="_blank" rel="noopener">LinkedIn</a></li>
           <li><a href="https://leetcode.com/u/arslantechno05/" target="_blank" rel="noopener">LeetCode</a></li>
@@ -65,19 +65,17 @@
       </div>
     </section>
 
-    <!-- ============ Projects ============ -->
     <div id="projects"><h2 class="sr">Projects</h2>
 
-    <section class="scene tilt" id="mindstage" aria-labelledby="p-mindstage">
-      <div class="shot">
-        <div class="plate" data-plate="lake" aria-hidden="true"></div>
-        <div class="plate close" data-plate="lake-close" aria-hidden="true"></div>
-        <div class="title">
+    <section id="mindstage" aria-labelledby="p-mindstage">
+      <div class="reel r-mind" data-s="1.5 1.98 2.08">
+        <div class="title side" data-on="1.55 20">
           <h3 id="p-mindstage">MindStage</h3>
-          <p class="line">Still water shows what stands above it. MindStage answers from what the teacher wrote.</p>
+          <p class="lead">The notes cleared their throat and started teaching. Confident guessing is left to other AIs.</p>
         </div>
       </div>
-      <div class="card">
+      <div class="hold" data-s="2.08 2.45">
+        <div class="card">
         <div class="facts">
             <p class="tag">AI classroom platform for teachers and students. Nov 2026 to now.</p>
             <ul class="pts">
@@ -97,20 +95,19 @@
               <p class="answer" id="answer" role="status"></p>
             </div>
         </div>
+        </div>
       </div>
     </section>
 
-    <section class="scene fog" id="biomantra" aria-labelledby="p-biomantra">
-      <div class="shot">
-        <div class="plate" data-plate="hills" aria-hidden="true"></div>
-        <div class="plate close" data-plate="hills-close" aria-hidden="true"></div>
-        <div class="haze" id="haze" aria-hidden="true"></div>
-        <div class="title">
+    <section id="biomantra" aria-labelledby="p-biomantra">
+      <div class="reel r-bio" data-s="2.45 3.6 3.72">
+        <div class="title side" data-on="3.28 20">
           <h3 id="p-biomantra">Bio Mantra</h3>
-          <p class="line">Tomorrow's air, forecast tonight.</p>
+          <p class="lead">The air never calls ahead. Now it does.</p>
         </div>
       </div>
-      <div class="card">
+      <div class="hold" data-s="3.72 4.15">
+        <div class="card slim">
         <div class="facts">
             <p class="tag">Air-quality forecasting and climate-action app. Oct 2026 to now.</p>
             <p class="figure"><b>26%</b> lower error than guessing tomorrow will be like today (MAE 18.1 vs 24.3 µg/m³)</p>
@@ -122,24 +119,32 @@
             <p class="stack">Python, LightGBM, SHAP, Pandas, YOLOv8, FastAPI, SQLite, React + Capacitor, Docker</p>
             <p class="go"><a class="btn btn-full" href="https://biomantra.vercel.app" target="_blank" rel="noopener">Open Bio Mantra</a><a class="btn btn-line" href="https://github.com/ArslanML-Dev/biomantra" target="_blank" rel="noopener">Code</a></p>
         </div>
-        <div class="demo">
-          <label for="pm">Slide the PM2.5 down. The valley behind this page clears.</label>
+        </div>
+        <div class="demo dial">
+          <label for="pm">Slide the PM2.5 down. The air behind this page clears.</label>
           <input type="range" id="pm" min="5" max="320" value="210" />
           <p class="read" id="pm-out" role="status"></p>
         </div>
       </div>
     </section>
 
-    <section class="scene pan" id="yatra" aria-labelledby="p-yatra">
-      <div class="shot">
-        <div class="plate" data-plate="road" aria-hidden="true"></div>
-        <div class="plate close" data-plate="road-close" aria-hidden="true"></div>
-        <div class="title">
+    <section id="yatra" aria-labelledby="p-yatra">
+      <div class="reel r-yatra" data-s="4.15 5.72 5.8">
+        <div class="title side" data-on="5.22 20">
           <h3 id="p-yatra">Yatra AI</h3>
-          <p class="line">A full day in Lucknow, in the right order.</p>
+          <p class="lead">Lucknow is never in a hurry. Your afternoon is.</p>
         </div>
       </div>
-      <div class="card">
+      <div class="hold" data-s="5.8 6.05">
+        <div class="card atlas">
+        <div class="demo">
+          <svg viewBox="0 0 640 420" role="group" aria-label="Six places in Lucknow on one route">
+              <path id="route" fill="none" />
+              <g id="pins"></g>
+              <circle id="traveller" r="5" />
+            </svg>
+            <p class="map-out" id="map-out" role="status">Tap a place to add it to the trip.</p>
+        </div>
         <div class="facts">
             <p class="tag">AI travel planner, built with my team for Smart India Hackathon 2026. Aug 2026 to now.</p>
             <ul class="pts">
@@ -149,32 +154,26 @@
             <p class="stack">TypeScript, Next.js, Gemini API, Leaflet + OpenStreetMap, Web Speech API</p>
             <p class="go"><a class="btn btn-full" href="https://yatra-ai-xi.vercel.app" target="_blank" rel="noopener">Open Yatra AI</a><a class="btn btn-line" href="https://github.com/ArslanML-Dev/yatra-ai" target="_blank" rel="noopener">Code</a></p>
         </div>
-        <div class="demo">
-          <svg viewBox="0 0 640 420" role="group" aria-label="Six places in Lucknow on one route">
-              <path id="route" fill="none" />
-              <g id="pins"></g>
-              <circle id="traveller" r="5" />
-            </svg>
-            <p class="map-out" id="map-out" role="status">Tap a place to add it to the trip.</p>
         </div>
       </div>
     </section>
 
     </div>
 
-    <!-- ============ Contests: four quick cuts, then the full table ============ -->
-    <section class="scene cuts" id="proof" aria-labelledby="h-proof">
-      <div class="shot">
-        <div class="plate" data-plate="summit" aria-hidden="true"></div>
-        <div class="cut" aria-hidden="true"><b>1574</b><span>CodeChef rating, 2-Star</span></div>
-        <div class="cut" aria-hidden="true"><b>230</b><span>rank in Starters 269, Division 3</span></div>
-        <div class="cut" aria-hidden="true"><b>31</b><span>rated contests</span></div>
-        <div class="cut" aria-hidden="true"><b>240+</b><span>problems solved</span></div>
+    <section id="proof" aria-labelledby="h-proof">
+      <div class="reel r-proof" data-s="6.05 7.25 7.34">
+        <div class="title cuts" aria-hidden="true">
+          <p data-on="6.25 6.5" data-cut>CodeChef rating, 2-Star</p>
+          <p data-on="6.5 6.75" data-cut>rank in Starters 269, Division 3</p>
+          <p data-on="6.75 7" data-cut>rated contests</p>
+          <p data-on="7 20" data-cut>problems solved</p>
+        </div>
       </div>
-      <div class="card one">
-        <div class="facts">
-        <h2 id="h-proof" class="big">Contests and daily practice</h2>
-        <table>
+      <div class="hold" data-s="7.34 7.5">
+        <div class="ledger">
+          <h2 id="h-proof">Contests and daily practice</h2>
+          <p class="lead">The clock has never once wished me luck.</p>
+          <table>
           <thead class="sr"><tr><th scope="col">What</th><th scope="col">Where</th><th scope="col">Result</th></tr></thead>
           <tbody>
             <tr><th scope="row">Rating, 2-Star</th><td>CodeChef, highest so far</td><td class="res">1574</td></tr>
@@ -185,31 +184,30 @@
             <tr><th scope="row">30-day LinkedIn challenge</th><td>DSA, posted in public</td><td class="res">30 of 30</td></tr>
           </tbody>
         </table>
-        <p class="go"><a class="btn btn-full" href="https://www.codechef.com/users/arslanml_dev" target="_blank" rel="noopener">CodeChef profile</a><a class="btn btn-line" href="https://leetcode.com/u/arslantechno05/" target="_blank" rel="noopener">LeetCode profile</a></p>
+          <p class="go"><a class="btn btn-full" href="https://www.codechef.com/users/arslanml_dev" target="_blank" rel="noopener">CodeChef profile</a><a class="btn btn-line" href="https://leetcode.com/u/arslantechno05/" target="_blank" rel="noopener">LeetCode profile</a></p>
         </div>
       </div>
     </section>
 
-    <!-- ============ About ============ -->
-    <section class="scene calm" id="about" aria-labelledby="h-about">
-      <div class="shot">
-        <div class="plate" data-plate="rain" aria-hidden="true"></div>
-        <div class="lights" id="lights" aria-hidden="true"></div>
-        <div class="title"><h2 id="h-about">My favourite weather is the hour before rain</h2><p class="line">The breeze comes first. Nobody is in a hurry.</p></div>
+    <section id="about" aria-labelledby="h-about">
+      <div class="reel r-about" data-s="7.5 7.95 8.05">
+        <div class="title still" data-on="7.6 20">
+          <h2 id="h-about">A dream is a first draft. I'm working on the final copy.</h2>
+        </div>
       </div>
-      <div class="card">
-        <div class="facts">
+      <div class="hold" data-s="8.05 8.45">
+        <div class="letter">
+          <img src="photo.jpg" alt="Portrait of Arslan Khan" width="840" height="840" loading="lazy" />
+          <div>
           <p>I'm Arslan, a third-year B.Tech CSE (Data Science) student from Lucknow, studying at GL Bajaj in Greater Noida. I daydream a lot, and some of it turns into software.</p>
           <p>I like building the whole thing myself: the model, the API and the deploy. I want to be an AI/ML engineer whose work people actually use. Away from the laptop I swim freestyle and sketch portraits.</p>
           <p class="want">Looking for <strong>AI/ML and SDE internships</strong>.</p>
+          </div>
         </div>
-        <div class="demo portrait"><img src="photo.jpg" alt="Portrait of Arslan Khan" width="840" height="840" loading="lazy" /></div>
       </div>
     </section>
 
-    <!-- ============ End credits: the plain facts ============ -->
-    <div class="credits" id="credits">
-      <svg class="floor" id="floor" viewBox="-500 -500 1000 1000" aria-hidden="true"></svg>
+    <div class="credits" data-s="8.45 9">
       <section id="skills" class="wrap">
         <h2>Skills</h2>
         <p class="note">Things I've used in my projects or studied in college.</p>
@@ -234,7 +232,11 @@
             <figcaption>I design too. This is my recruitment poster for the IEEE Student Branch at GL Bajaj. <a href="canva-certificate.pdf" target="_blank" rel="noopener">Canva Essentials certificate</a></figcaption>
           </figure>
       </section>
-      <section id="contact" class="wrap contact">
+    </div>
+
+    <section id="contact">
+      <div class="reel r-contact" data-s="9 9.98 10.15">
+        <div class="title signoff" data-on="9.25 10.4">
           <h2 class="big">Hiring an intern, or need a hackathon teammate?</h2>
           <p class="mail"><a href="mailto:arslantechno05@gmail.com?subject=Hi%20Arslan">arslantechno05@gmail.com</a></p>
           <p class="note">Lucknow, India. Remote, hybrid or on-site.</p>
@@ -244,20 +246,22 @@
             <a href="https://github.com/ArslanML-Dev" target="_blank" rel="noopener" class="btn btn-line">GitHub</a>
             <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-line">Resume (PDF)</a>
           </p>
-      </section>
+        </div>
+      </div>
+      <div class="reel r-end" data-s="10.15 10.9 11">
+        <p class="title last" data-on="10.75 20">Arslan Khan will return.</p>
+      </div>
       <footer class="wrap footer">
-        <p id="photo-credits">All of it is India: <a href="https://commons.wikimedia.org/wiki/File:Gonbo_Rangjon_Shinko_La_Zanskar_Jun24_A7CR_00332.jpg" target="_blank" rel="noopener">Gonbo Rangjon, Zanskar</a>, <a href="https://commons.wikimedia.org/wiki/File:Reflection_Gemoor_Khar_Pond_Lahaul_Jun24_A7CR_01248.jpg" target="_blank" rel="noopener">Gemur, Lahaul</a>, <a href="https://commons.wikimedia.org/wiki/File:SE_Morning_View_Sheikalmudi_Feb26_A7CR_10377.jpg" target="_blank" rel="noopener">Valparai, Tamil Nadu</a>, <a href="https://commons.wikimedia.org/wiki/File:Road_Padum_Zanskar_Range_Jun24_A7CR_00818.jpg" target="_blank" rel="noopener">the road to Padum, Ladakh</a> by Tagooty, and <a href="https://commons.wikimedia.org/wiki/File:Breathtaking_beauty_of_Dzukou_Valley_in_Manipur-Nagaland_border_(edit).jpg" target="_blank" rel="noopener">Dzükou Valley, Nagaland</a> by Samudra Bikash Hazarika. Photographs from Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, cropped and colour graded for this page.</p>
-        <p>The score is original, written for this page in raag Yaman and played by code. © <span id="year">2026</span> Arslan Khan. <a href="https://github.com/ArslanML-Dev/arslan-portfolio" target="_blank" rel="noopener">Source</a></p>
+        <p>Film and score are original, made for this page in code. The music is in raag Yaman. © <span id="year">2026</span> Arslan Khan. <a href="https://github.com/ArslanML-Dev/arslan-portfolio" target="_blank" rel="noopener">Source</a></p>
       </footer>
-    </div>
+    </section>
   </main>
 
   <p class="toast" id="toast" role="status" aria-live="polite"></p>
-  <script src="vendor/gsap.min.js" defer></script>
-  <script src="vendor/ScrollTrigger.min.js" defer></script>
-  <script src="vendor/lenis.min.js" defer></script>
+  <script src="vendor/three.min.js" defer></script>
+  <script src="letters.js" defer></script>
+  <script src="film.js" defer></script>
   <script src="app.js" defer></script>
   <script src="score.js" defer></script>
-  <script src="film.js" defer></script>
 </body>
 </html>

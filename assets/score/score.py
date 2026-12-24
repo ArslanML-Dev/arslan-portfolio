@@ -168,6 +168,33 @@ def drive():
     return room(track, 2.2, 0.35)
 
 
+def crowd():
+    """The last scene: a slow tune for a night field, with everybody humming it an octave down."""
+    track = np.zeros((2, LOOP))
+    lines = [
+        [(69, 3), (71, 1), (73, 2), (74, 2), (73, 1), (71, 1), (69, 2), (66, 4)],
+        [(64, 1), (66, 1), (69, 2), (71, 3), (69, 1), (68, 1), (69, 3), (66, 4)],
+        [(74, 3), (76, 1), (78, 4), (76, 1), (74, 1), (73, 2), (71, 4)],
+        [(73, 1), (74, 1), (71, 2), (69, 2), (68, 1), (66, 1), (64, 2), (66, 2), (62, 4)],
+    ]
+    for i, line in enumerate(lines):
+        add(track, i * 16, flute(line), pan=0.1, gain=0.2)
+        beat = i * 16
+        for note, length in line:
+            for k in range(3):  # three rows of voices
+                add(track, beat, strings(note - 12, length + 0.6, 900 + 250 * k), pan=(k - 1) * 0.6, gain=0.11)
+            beat += length
+    for bar in range(BARS):
+        chord = CHORDS[bar // 4][(bar % 4) // 2]
+        for step in range(8):
+            add(track, bar * 4 + step / 2, santoor(chord[1:][(0, 2, 1, 3)[step % 4]] + 12), pan=0.6 * np.sin(step * 2.1), gain=0.045)
+        for beat in range(4):
+            add(track, bar * 4 + beat, drum(44, 0.9), gain=0.34 if beat % 2 == 0 else 0.2)
+        if bar % 2 == 1:
+            add(track, bar * 4 + 3, drum(120, 0.5, 1), pan=0.2, gain=0.1)
+    return room(track, 3.0, 0.55)
+
+
 def save(name, track, peak):
     """Level the loop, wrap its ends, and write an mp3."""
     track = sosfilt(butter(2, 28, "high", fs=SR, output="sos"), track)
@@ -184,3 +211,4 @@ if __name__ == "__main__":
     save("ground", ground(), 0.5)
     save("tune", tune(), 0.5)
     save("drive", drive(), 0.6)
+    save("crowd", crowd(), 0.55)
