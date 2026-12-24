@@ -13,6 +13,7 @@ Plain HTML, CSS and vanilla JavaScript, plus self-hosted three.js (r134) in `ven
 - `letters.js`: outlines of the metal letters and digits. A new character needs its outline added here.
 - `score.js`: sound is on by default and starts at the first click, tap or key (browsers block it before that); mixes the score per chapter; `assets/score/score.py` and `opening.py` generate it. `opening.py` follows the cut times in `film.js`.
 - `assets/shots/`: real screenshots of the projects, shown as glass screens.
+- `docs/`: how the film and the score work, and how to change the site. `docs/assets/` holds the README's pictures.
 - `resume.pdf`, `photo.jpg`, `IEEE_Poster-1.png`, `canva-certificate.pdf`: assets linked from the page. Replace a file in place; keep the same name so links keep working.
 
 ## Run locally

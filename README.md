@@ -1,43 +1,74 @@
 <p align="center">
   <a href="https://arslan-portfolio-dusky.vercel.app">
-    <img src="assets/og.jpg" alt="The portfolio's first screen: the name Arslan Khan in brushed metal, with a low sun breaking through haze behind it" width="100%" />
+    <picture>
+      <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/assets/opening-night.jpg">
+      <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/opening-day.jpg">
+      <source media="(prefers-color-scheme: dark)" srcset="docs/assets/opening-night.webp">
+      <img src="docs/assets/opening-day.webp" width="100%" alt="The opening of the site: a column of light lands, the camera is thrown back, and the name Arslan Khan stands in metal against the sky">
+    </picture>
   </a>
 </p>
 
-# Arslan Khan's portfolio
+<p align="center">
+  <b><a href="https://arslan-portfolio-dusky.vercel.app">Watch it live</a></b> &nbsp;·&nbsp;
+  <a href="https://arslan-portfolio-dusky.vercel.app/resume.pdf">Resume</a> &nbsp;·&nbsp;
+  <a href="https://www.linkedin.com/in/arslan-khan-ab41b62ba/">LinkedIn</a> &nbsp;·&nbsp;
+  <a href="docs/README.md">How it is made</a>
+</p>
 
-**Live: [arslan-portfolio-dusky.vercel.app](https://arslan-portfolio-dusky.vercel.app)** · [Resume](https://arslan-portfolio-dusky.vercel.app/resume.pdf) · [LinkedIn](https://www.linkedin.com/in/arslan-khan-ab41b62ba/) · arslantechno05@gmail.com
+My portfolio is one page, directed as a short film that you play by scrolling. Three live AI projects, contest results, skills and contact each get a chapter with its own light and camera. Every frame is drawn live in the browser, with no video and no stock pictures. On GitHub's dark theme you see its night version above, and on the light theme its day.
 
-One page: three live AI projects, contest results, skills and contact, directed as one short film that you play by scrolling.
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/reel.jpg">
+    <img src="docs/assets/reel.webp" width="100%" alt="The film from the name to the contests: through the letter A to the MindStage lesson screen, which breaks into the grey air of Bio Mantra, up through cloud and down over the green map of Yatra AI, then metal numbers on red">
+  </picture>
+</p>
 
-## What to try
+<h2>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/headings/try-this-dark.svg">
+    <img src="docs/assets/headings/try-this-light.svg" height="30" alt="Try this">
+  </picture>
+</h2>
 
-- **Reload and wait six seconds.** The opening runs once, then the page is yours.
-- **Scroll slowly.** Each chapter is filmed in its own way, and scrolling back plays it in reverse.
-- **Play with sound** runs the opening again with its music. The score is original, in raag Yaman, and never starts by itself.
-- **Day and Night** are the light and dark versions, lit separately.
-- **The button at the top right** changes with the chapter: open the project you are reading about, see the contest profile, or copy the email.
-- **One small demo beside each project:**
+- **Scroll back up.** The film plays in reverse, because every frame is worked out from where you are on the page.
+- **Click once** and the score starts. Browsers keep a page silent until then. It is original, in raag Yaman, and written in Python.
+- **Switch Day and Night.** They are lit separately.
+- **Stay for the credits.** The skills roll by themselves inside an eclipse, and stop when you touch them.
+- **Use the demo beside each project.** They run in the page with sample data:
 
 | Project | Demo | What it shows |
 |:--|:--|:--|
+| [Yatra AI](https://github.com/ArslanML-Dev/yatra-ai) | Six stops in Lucknow | Tries every order of your stops and keeps the shortest |
 | [MindStage](https://github.com/ArslanML-Dev/mindstage) | Ask the notes | Answers come from the notes, or not at all |
 | [Bio Mantra](https://github.com/ArslanML-Dev/biomantra) | Haze in the scene | What each PM2.5 band on the CPCB scale looks like |
-| [Yatra AI](https://github.com/ArslanML-Dev/yatra-ai) | Six stops in Lucknow | Tries every order of your stops and keeps the shortest |
 
+<h2>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/headings/one-clock-dark.svg">
+    <img src="docs/assets/headings/one-clock-light.svg" height="30" alt="One clock">
+  </picture>
+</h2>
 
-The demos run in the page with sample data. The real projects are linked beside them.
+Each block of the page owns a stretch of the film. The scroll position becomes a moment `s`, and `film.js` draws that moment, so there is no animation state that can break halfway.
 
-## How it is built
+```mermaid
+flowchart LR
+    A["Scroll"] --> B["Moment s"] --> C["film.js<br/>scene, camera, light"] --> D["Lens pass<br/>blur, bloom, grain"] --> E["Screen"]
+    B --> F["score.js<br/>music for the chapter"]
+```
 
-HTML, CSS and JavaScript with no build step. The film is drawn live in WebGL with three.js: no video, no stock pictures. three.js is served from `vendor/`, so the strict Content-Security-Policy in `vercel.json` stays in place.
+Slow devices get fewer pixels and keep the frame rate. With reduced motion you get one still picture for each chapter. Without WebGL or JavaScript, the same words sit on a plain page. [How the film works](docs/film.md) and [how the score works](docs/score.md) go further.
 
-- **One clock:** every block of the page has a `data-s` range, a stretch of the film. `film.js` turns the scroll position into a moment `s` and draws that moment, so any frame can be reached from any direction.
-- **One cause, one effect:** a scene ends by starting the next. The light that lands switches the name on, the lesson screen breaks into the dust of the air-quality chapter, and the camera leaves that air through a cloud and comes out over a map.
-- **The metal** is a small shader: each pixel works out which of three soft boxes it would reflect.
-- **The lens** is one last pass over the picture: motion blur, focus, bloom, light rays and grain.
-- **Score:** `assets/score/score.py` and `opening.py` synthesise every sound with NumPy. The browser loads the loops only when asked and mixes them by chapter with Web Audio.
-- **Slow devices** get fewer pixels, not fewer frames. **Reduced motion** gets one still picture for each chapter. **No WebGL or no JavaScript** gets the same words on a plain page.
+<h2>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/headings/files-dark.svg">
+    <img src="docs/assets/headings/files-light.svg" height="30" alt="Files">
+  </picture>
+</h2>
+
+Plain HTML, CSS and JavaScript with three.js. No framework and no build step.
 
 ```bash
 python -m http.server 8000   # then open http://localhost:8000
@@ -45,12 +76,14 @@ python -m http.server 8000   # then open http://localhost:8000
 
 | File | What is in it |
 |:--|:--|
-| `index.html` | All the copy |
-| `style.css` | Night and day versions |
-| `boot.js` | Picks night or day before the first paint |
-| `app.js` | Menu, header button, night and day, the three project demos |
-| `film.js` | The film: scenes, camera, light, lens |
-| `letters.js` | Outlines of the letters and digits that appear in metal (Archivo, SIL Open Font License) |
-| `score.js` | Loads and mixes the score |
+| `index.html`, `style.css` | All the words, and the night and day versions |
+| `boot.js`, `app.js` | Night or day before the first paint; menu, demos and credits |
+| `film.js`, `letters.js` | The film, and the outlines of its metal letters |
+| `score.js`, `assets/score/` | Mixes the score; the Python that writes it |
 | `assets/shots/` | Real screens of the three projects |
 | `vendor/` | three.js and its licence |
+| `docs/` | [Notes on the film, the score and changing the site](docs/README.md) |
+
+---
+
+<sub>Made by Arslan Khan · arslantechno05@gmail.com · Letters outlined from Archivo (SIL Open Font License)</sub>
