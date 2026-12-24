@@ -86,4 +86,4 @@ python -m http.server 8000   # then open http://localhost:8000
 
 ---
 
-<sub>Made by Arslan Khan · arslantechno05@gmail.com · Letters outlined from Archivo (SIL Open Font License)</sub>
+Made by Arslan Khan · arslantechno05@gmail.com · Letters outlined from Archivo (SIL Open Font License)
