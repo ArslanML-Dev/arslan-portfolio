@@ -15,7 +15,7 @@
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,300..800&family=Marcellus&display=swap" rel="stylesheet">
   <script src="boot.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -34,9 +34,9 @@
         <li><a href="#skills">Skills</a></li>
         <li><a href="#contact">Contact</a></li>
         <li><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></li>
-        <li><button type="button" class="sound" id="flight">Day</button></li>
-        <li><button type="button" class="sound" id="sound" aria-pressed="false">Sound on</button></li>
+        <li><button type="button" class="sound sky" id="flight" role="switch" aria-checked="false" aria-label="Day version"><span>Night</span><span>Day</span></button></li>
       </ul>
+      <button type="button" class="sound mute" id="sound"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" stroke-linejoin="round" /><path class="wave" d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6a8.5 8.5 0 0 1 0 12" /><path class="off" d="M16 9.5l5 5M21 9.5l-5 5" /></svg><span>Mute</span></button>
       <a class="tool" id="tool" href="mailto:arslantechno05@gmail.com" target="_blank" rel="noopener">Copy email</a>
       <button class="menu-btn" id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
     </nav>
@@ -48,12 +48,12 @@
       <div class="reel r-home" data-s="0 1.28 1.5">
         <div class="title intro" data-on="-1 0.28">
           <h1 class="sr">Arslan Khan</h1>
-          <p class="lead">Patiently restless.</p>
-          <p class="hero-intro">I turn ambitious ideas into AI products people can open. <strong>AI/ML Engineer, GenAI, Python.</strong> B.Tech CSE (Data Science) student, batch 2028, with <strong>3 AI products live</strong>: a RAG classroom, an air-quality forecaster with 26% lower error and an SIH travel planner.</p>
+          <p class="lead">Nobody handed me the part, so I wrote one.</p>
+          <p class="hero-intro">I'm a third-year student with <strong>3 AI products live</strong>. One teaches a class from the teacher's own notes. One forecasts tomorrow's air with 26% lower error than the simple guess. One plans your days in Lucknow. <strong>AI/ML Engineer, GenAI, Python.</strong> B.Tech CSE (Data Science), batch 2028.</p>
           <p class="go">
             <a href="#projects" class="btn btn-full">See the projects</a>
             <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-line">Resume (PDF)</a>
-            <button type="button" class="btn replay" id="replay">Play with sound</button>
+            <button type="button" class="btn replay" id="replay">Watch the opening</button>
           </p>
           <ul class="hero-links" aria-label="Profiles">
           <li><a href="https://github.com/ArslanML-Dev" target="_blank" rel="noopener">GitHub</a></li>
@@ -62,6 +62,7 @@
           <li><a href="https://www.codechef.com/users/arslanml_dev" target="_blank" rel="noopener">CodeChef</a></li>
         </ul>
         </div>
+        <p class="cue" id="cue" hidden>Click anywhere for sound</p>
       </div>
     </section>
 
@@ -78,17 +79,19 @@
         <div class="card">
         <div class="facts">
             <p class="tag">AI classroom platform for teachers and students. Nov 2026 to now.</p>
+            <p class="premise">I know the class where the board fills up and everyone copies instead of understanding. MindStage is the class I wanted. A teacher names a topic or uploads notes, and it comes back as a visual lesson for the smartboard.</p>
             <ul class="pts">
-              <li>A <strong>RAG pipeline</strong> (pgvector + Gemini) answers student doubts only from the teacher's notes.</li>
-              <li>Live classes run on a <strong>6-letter room code</strong>. WebSockets sync the lesson and stream answers to the teacher as live charts.</li>
-              <li>A strict <strong>Pydantic schema</strong> checks every Gemini lesson and quiz, and <strong>47 tests</strong> run in CI.</li>
+              <li>Doubts go through a <strong>RAG pipeline</strong> (pgvector + Gemini). It searches the teacher's notes, answers only from them and shows the passages it used.</li>
+              <li>Every Gemini lesson has to pass a strict <strong>Pydantic schema</strong>. Break the rules and it goes back for another take, up to three times.</li>
+              <li>Live classes run on a <strong>6-letter room code</strong>. WebSockets move every screen together and stream answers back as live charts. On autopilot, the lesson waits when a quarter of the room taps "I'm lost".</li>
+              <li>After the bell, quiz questions return as flashcards after 1, 3, 7 and 16 days. <strong>47 tests</strong> run in CI.</li>
             </ul>
             <p class="stack">Python, FastAPI, PostgreSQL + pgvector, Gemini API, WebSockets, Next.js, Docker</p>
             <p class="go"><a class="btn btn-full" href="https://mindstage-ai.vercel.app" target="_blank" rel="noopener">Open MindStage</a><a class="btn btn-line" href="https://github.com/ArslanML-Dev/mindstage" target="_blank" rel="noopener">Code</a></p>
         </div>
         <div class="demo">
           <div class="ask">
-              <p class="ask-hint">Try it. This one has notes on light, and nothing else.</p>
+              <p class="ask-hint">Try it. This one has read two things: notes on light, and my resume.</p>
               <button type="button" data-ask="blue">Why is the sky blue?</button>
               <button type="button" data-ask="red">Why is sunset red?</button>
               <button type="button" data-ask="hire">Should I hire Arslan?</button>
@@ -110,11 +113,13 @@
         <div class="card slim">
         <div class="facts">
             <p class="tag">Air-quality forecasting and climate-action app. Oct 2026 to now.</p>
+            <p class="premise">Every winter in Lucknow the AQI turns red, everyone posts a screenshot, and nothing else happens. Bio Mantra tells a campus what tomorrow's air will be like and why, then gives people points for doing something about it.</p>
             <p class="figure"><b>26%</b> lower error than guessing tomorrow will be like today (MAE 18.1 vs 24.3 µg/m³)</p>
             <ul class="pts">
-              <li>Trained <strong>LightGBM</strong> on <strong>37,008 hourly readings</strong> to forecast next-day PM2.5.</li>
-              <li><strong>77% recall</strong> on Poor-or-worse air days, and <strong>SHAP</strong> explains each forecast in one plain sentence.</li>
-              <li>Eco-action photos are checked with <strong>YOLOv8</strong>, geofencing and duplicate checks, plus human review. <strong>73 tests</strong> run in CI.</li>
+              <li><strong>LightGBM</strong>, trained on <strong>37,008 hourly readings</strong>, forecasts next-day PM2.5 and catches Poor-or-worse days with <strong>77% recall</strong>.</li>
+              <li><strong>SHAP</strong> turns each forecast into one plain sentence, in English or Hindi.</li>
+              <li>Eco-action photos are hard to fake. Each one faces a clock check, a campus geofence and a duplicate check before <strong>YOLOv8</strong> looks at it, and the uncertain ones go to a person.</li>
+              <li>A verified dumping report stays on the map as a hotspot until a verified clean-up closes it. <strong>73 tests</strong> run in CI.</li>
             </ul>
             <p class="stack">Python, LightGBM, SHAP, Pandas, YOLOv8, FastAPI, SQLite, React + Capacitor, Docker</p>
             <p class="go"><a class="btn btn-full" href="https://biomantra.vercel.app" target="_blank" rel="noopener">Open Bio Mantra</a><a class="btn btn-line" href="https://github.com/ArslanML-Dev/biomantra" target="_blank" rel="noopener">Code</a></p>
@@ -147,11 +152,14 @@
         </div>
         <div class="facts">
             <p class="tag">AI travel planner, built with my team for Smart India Hackathon 2026. Aug 2026 to now.</p>
+            <p class="premise">Planning a trip to a city you don't know means a dozen open tabs before you learn what is near what. Tell Yatra AI in one sentence, in English, Hindi or Hinglish, and it plans days that make sense on a map.</p>
             <ul class="pts">
-              <li>Builds <strong>day-wise itineraries</strong> from multi-factor scoring, <strong>4 km geographic clusters</strong> and time slots. <strong>Gemini</strong> plans the trip, and the rule engine takes over if it fails.</li>
-              <li>Interactive <strong>map</strong> (Leaflet + OpenStreetMap) with hands-free <strong>voice input</strong>, and a route map that compares road, walking and metro. <strong>210 tests</strong> run in CI.</li>
+              <li><strong>Gemini</strong> reads the request and picks only real places from the guide. If it fails, my rule engine takes over with multi-factor scoring, <strong>4 km geographic clusters</strong> and time slots.</li>
+              <li>The route comes alive as a <strong>3D flyover</strong> (MapLibre), and a route map compares road, walking and metro.</li>
+              <li>You can plan by <strong>voice</strong>, and navigation text comes in 16 languages.</li>
+              <li>The SOS page works offline, for the day the trip doesn't go to plan. <strong>210 tests</strong> run in CI.</li>
             </ul>
-            <p class="stack">TypeScript, Next.js, Gemini API, Leaflet + OpenStreetMap, Web Speech API</p>
+            <p class="stack">TypeScript, Next.js, Gemini API, Leaflet + OpenStreetMap, MapLibre GL, Web Speech API</p>
             <p class="go"><a class="btn btn-full" href="https://yatra-ai-xi.vercel.app" target="_blank" rel="noopener">Open Yatra AI</a><a class="btn btn-line" href="https://github.com/ArslanML-Dev/yatra-ai" target="_blank" rel="noopener">Code</a></p>
         </div>
         </div>
@@ -192,54 +200,57 @@
     <section id="about" aria-labelledby="h-about">
       <div class="reel r-about" data-s="7.5 7.95 8.05">
         <div class="title still" data-on="7.6 20">
-          <h2 id="h-about">A dream is a first draft. I'm working on the final copy.</h2>
+          <h2 id="h-about">Potential is a polite word for “not&nbsp;yet”. I ship anyway.</h2>
         </div>
       </div>
       <div class="hold" data-s="8.05 8.45">
         <div class="letter">
           <img src="photo.jpg" alt="Portrait of Arslan Khan" width="840" height="840" loading="lazy" />
           <div>
-          <p>I'm Arslan, a third-year B.Tech CSE (Data Science) student from Lucknow, studying at GL Bajaj in Greater Noida. I daydream a lot, and some of it turns into software.</p>
-          <p>I like building the whole thing myself: the model, the API and the deploy. I want to be an AI/ML engineer whose work people actually use. Away from the laptop I swim freestyle and sketch portraits.</p>
+          <p>I'm Arslan, a third-year B.Tech CSE (Data Science) student from Lucknow, studying at GL Bajaj in Greater Noida. I daydream a lot. The dreams that survive the night get a repo, a database and a live link.</p>
+          <p>I build the whole thing: the model, the API and the deploy. I want to be an AI/ML engineer whose work people use on an ordinary Tuesday. Away from the laptop I swim freestyle and sketch portraits.</p>
           <p class="want">Looking for <strong>AI/ML and SDE internships</strong>.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <div class="credits" data-s="8.45 9">
+    <!-- The end credits. They roll by themselves while nobody touches the page (app.js). -->
+    <div class="credits" id="credits" data-s="8.45 9">
+      <p class="billing">Written, built and shipped by <b>Arslan Khan</b></p>
       <section id="skills" class="wrap">
         <h2>Skills</h2>
-        <p class="note">Things I've used in my projects or studied in college.</p>
-        <dl class="skills">
-            <div><dt>Languages</dt><dd>Python (Proficient), SQL</dd></div>
-            <div><dt>GenAI &amp; LLMs</dt><dd>RAG, pgvector, Gemini &amp; OpenAI APIs, Prompt Engineering</dd></div>
-            <div><dt>ML &amp; Deep Learning</dt><dd>scikit-learn, LightGBM, SHAP, PyTorch basics, CNNs, YOLOv8</dd></div>
-            <div><dt>Backend &amp; Deployment</dt><dd>FastAPI, REST APIs, WebSockets, PostgreSQL, Docker, CI/CD, Vercel</dd></div>
-            <div><dt>Data</dt><dd>NumPy, Pandas, Matplotlib, EDA, Feature Engineering, Time Series</dd></div>
-            <div><dt>Core CS</dt><dd>DSA, OOP, DBMS, Operating Systems, System Design basics, Git</dd></div>
-          </dl>
+        <p class="note">The crew. Some are on set every night. Some are still in rehearsal, and say so.</p>
+        <dl class="crew">
+          <div><dt>Languages</dt><dd>Python (Proficient)</dd><dd>SQL</dd></div>
+          <div><dt>GenAI &amp; LLMs</dt><dd>RAG</dd><dd>pgvector</dd><dd>Gemini &amp; OpenAI APIs</dd><dd>Prompt Engineering</dd></div>
+          <div><dt>ML &amp; Deep Learning</dt><dd>scikit-learn</dd><dd>LightGBM</dd><dd>SHAP</dd><dd>PyTorch basics</dd><dd>CNNs</dd><dd>YOLOv8</dd></div>
+          <div><dt>Backend &amp; Deployment</dt><dd>FastAPI</dd><dd>REST APIs</dd><dd>WebSockets</dd><dd>PostgreSQL</dd><dd>Docker</dd><dd>CI/CD</dd><dd>Vercel</dd></div>
+          <div><dt>Data</dt><dd>NumPy</dd><dd>Pandas</dd><dd>Matplotlib</dd><dd>EDA</dd><dd>Feature Engineering</dd><dd>Time Series</dd></div>
+          <div><dt>Core CS</dt><dd>DSA</dd><dd>OOP</dd><dd>DBMS</dd><dd>Operating Systems</dd><dd>System Design basics</dd><dd>Git</dd></div>
+        </dl>
       </section>
       <section id="education" class="wrap" aria-labelledby="h-edu">
         <h2 id="h-edu">Education</h2>
-        <dl class="edu">
-            <div><dt>2024 to 2028</dt><dd><b>B.Tech, Computer Science &amp; Engineering (Data Science)</b>GL Bajaj Institute of Technology &amp; Management, Greater Noida (AKTU)</dd></div>
-            <div><dt>2023</dt><dd><b>Class XII (ISC, Science), 85.5%</b>St. Dominic Savio School, Lucknow</dd></div>
-            <div><dt>2021</dt><dd><b>Class X (ICSE), 90.8%</b>St. Dominic Savio School, Lucknow</dd></div>
-          </dl>
-          <figure class="poster">
-            <a href="IEEE_Poster-1.png" target="_blank" rel="noopener"><img src="IEEE_Poster-thumb.jpg" alt="Recruitment poster designed for the IEEE Student Branch, GL Bajaj" width="220" height="280" loading="lazy" /></a>
-            <figcaption>I design too. This is my recruitment poster for the IEEE Student Branch at GL Bajaj. <a href="canva-certificate.pdf" target="_blank" rel="noopener">Canva Essentials certificate</a></figcaption>
-          </figure>
+        <p class="note">Every origin story has a classroom in it. Mine is still in session.</p>
+        <dl class="crew edu">
+          <div><dt>2024 to 2028</dt><dd>B.Tech, Computer Science &amp; Engineering (Data Science)<small>GL Bajaj Institute of Technology &amp; Management, Greater Noida (AKTU)</small></dd></div>
+          <div><dt>2023</dt><dd>Class XII (ISC, Science), 85.5%<small>St. Dominic Savio School, Lucknow</small></dd></div>
+          <div><dt>2021</dt><dd>Class X (ICSE), 90.8%<small>St. Dominic Savio School, Lucknow</small></dd></div>
+          <div class="poster"><dt>Poster design</dt><dd><a href="IEEE_Poster-1.png" target="_blank" rel="noopener"><img src="IEEE_Poster-thumb.jpg" alt="Recruitment poster designed for the IEEE Student Branch, GL Bajaj" width="220" height="280" loading="lazy" /></a><small>The poster department is also me. This one recruited for the IEEE Student Branch at GL Bajaj.</small><small><a href="canva-certificate.pdf" target="_blank" rel="noopener">Canva Essentials certificate</a></small></dd></div>
+        </dl>
       </section>
+      <p class="thanks">For the people at home, who leave a light on.</p>
+      <p class="thanks small">Any resemblance to a finished engineer is coincidental. He is still in production.</p>
+      <div class="roll" id="roll"><button type="button" id="roll-pause">Pause credits</button><a href="#contact">Skip</a></div>
     </div>
 
     <section id="contact">
       <div class="reel r-contact" data-s="9 9.98 10.15">
         <div class="title signoff" data-on="9.25 10.4">
-          <h2 class="big">Hiring an intern, or need a hackathon teammate?</h2>
+          <h2 class="big">Somewhere there is a hard problem and an empty chair.</h2>
           <p class="mail"><a href="mailto:arslantechno05@gmail.com?subject=Hi%20Arslan">arslantechno05@gmail.com</a></p>
-          <p class="note">Lucknow, India. Remote, hybrid or on-site.</p>
+          <p class="note">I'll take the chair. Looking for AI/ML and SDE internships, and always up for a hackathon.<br>Lucknow, India. Remote, hybrid or on-site.</p>
           <p class="go">
             <button type="button" class="btn btn-full" id="copy-email" data-email="arslantechno05@gmail.com">Copy email</button>
             <a href="https://www.linkedin.com/in/arslan-khan-ab41b62ba/" target="_blank" rel="noopener" class="btn btn-line">LinkedIn</a>
@@ -249,10 +260,11 @@
         </div>
       </div>
       <div class="reel r-end" data-s="10.15 10.9 11">
-        <p class="title last" data-on="10.75 20">Arslan Khan will return.</p>
+        <p class="title last" data-on="10.75 20">Arslan Khan will return <b>stronger.</b></p>
       </div>
       <footer class="wrap footer">
-        <p>Film and score are original, made for this page in code. The music is in raag Yaman. © <span id="year">2026</span> Arslan Khan. <a href="https://github.com/ArslanML-Dev/arslan-portfolio" target="_blank" rel="noopener">Source</a></p>
+        <p>© <span id="year">2026</span> Arslan Khan</p>
+        <p><a href="https://github.com/ArslanML-Dev/arslan-portfolio" target="_blank" rel="noopener">Source code</a></p>
       </footer>
     </section>
   </main>

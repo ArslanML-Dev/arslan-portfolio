@@ -8,10 +8,10 @@ Plain HTML, CSS and vanilla JavaScript, plus self-hosted three.js (r134) in `ven
 ## Key files
 - `index.html`: all copy. One page; old `?awake` links land on it.
 - `style.css`: all styling. `html.night` or `html.day` (dark or light).
-- `boot.js`: sets those classes before first paint. `app.js`: menu, header button (changes with the section), project demos, copy email.
+- `boot.js`: sets those classes before first paint. `app.js`: menu, header button (changes with the section), project demos, the end credits that roll by themselves, copy email.
 - `film.js`: the WebGL film behind the page. `rest(s, k)` draws the moment `s`; blocks in `index.html` own ranges of `s` through `data-s="start [end-of-hold] end"`, and `data-on` says when words show. Open `/#film` and call `filmFrame(seconds, s)` in the console to look at single frames.
 - `letters.js`: outlines of the metal letters and digits. A new character needs its outline added here.
-- `score.js`: mixes the score per chapter; `assets/score/score.py` and `opening.py` generate it. `opening.py` follows the cut times in `film.js`.
+- `score.js`: sound is on by default and starts at the first click, tap or key (browsers block it before that); mixes the score per chapter; `assets/score/score.py` and `opening.py` generate it. `opening.py` follows the cut times in `film.js`.
 - `assets/shots/`: real screenshots of the projects, shown as glass screens.
 - `resume.pdf`, `photo.jpg`, `IEEE_Poster-1.png`, `canva-certificate.pdf`: assets linked from the page. Replace a file in place; keep the same name so links keep working.
 
