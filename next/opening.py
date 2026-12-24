@@ -12,7 +12,7 @@ from scipy.signal import butter, sosfilt
 sys.path.insert(0, str(Path(__file__).parent.parent / "assets/score"))
 from score import BEAT, CHORDS, LOOP, SR, add, drum, flute, hz, lowpass, rng, room, santoor, strings, tanpura  # noqa: E402
 
-CUTS = (0.7, 2.2, 3.42, 4.2, 4.72)  # each glimpse of the name
+CUTS = (0.7, 1.95, 2.9, 3.6, 4.0, 4.32, 4.58)  # each glimpse of the name
 HIT = 6.0                           # the full name
 END = 38.0
 
@@ -35,27 +35,41 @@ def breath(seconds):
     return sosfilt(butter(2, (300, 5200), "band", fs=SR, output="sos"), rng.standard_normal(len(t))) * (t / seconds) ** 3
 
 
+def halo(midi, seconds):
+    """A wordless, choir-like glow: soft sines that fade in and shimmer."""
+    t = np.arange(int(seconds * SR)) / SR
+    out = sum(a * np.sin(2 * np.pi * hz(midi) * k * (1 + c) * t + 2.2 * np.sin(2 * np.pi * (0.21 + 40 * abs(c)) * t))
+              for k, a in ((1, 1), (2, 0.32), (3, 0.1)) for c in (-0.0021, 0.0004, 0.0026))
+    return out / 4 * np.clip(t / 2.4, 0, 1) ** 1.4 * np.clip((seconds - t) / 4, 0, 1)
+
+
 def suspense():
     track = np.zeros((2, LOOP))
     for i, cut in enumerate(CUTS):
-        power = 0.45 + 0.13 * i
+        power = 0.45 + 0.09 * i
         at(track, cut, drum(40, 1.6), gain=0.6 * power)
-        at(track, cut, brass(26, 1.8, 260 + 170 * i), gain=0.55 * power)
-        at(track, cut - 0.5, breath(0.5), pan=0.5 - 0.25 * i, gain=0.1 * power)
+        at(track, cut, brass(26, 1.8, 260 + 120 * i), gain=0.55 * power)
+        at(track, cut - 0.5, breath(0.5), pan=0.5 - 0.16 * i, gain=0.1 * power)
     at(track, 0.7, strings(68, 6, 1800), pan=-0.5, gain=0.12)
     at(track, 2.2, strings(69, 4, 2200), pan=0.5, gain=0.12)
     track = room(track, 1.8, 0.4)
     t = np.arange(LOOP) / SR
-    return track * np.clip((5.06 - t) / 0.05, 0, 1)  # then real silence
+    return track * np.clip((4.84 - t) / 0.04, 0, 1)  # then real silence
 
 
 def payoff():
     track = np.zeros((2, LOOP))
-    at(track, 5.3, santoor(81), gain=0.09)  # the one small light
+    t = np.arange(int(0.9 * SR)) / SR  # one small light, falling
+    at(track, 5.08, np.sin(2 * np.pi * np.cumsum(1175 * 2 ** (-1.6 * (t / 0.9) ** 2)) / SR) * np.clip(t / 0.2, 0, 1), gain=0.035)
     at(track, HIT, drum(34, 3.0), gain=1.0)
     at(track, HIT, brass(26, 4.5, 1100), gain=0.6)
     for k, note in enumerate((50, 57, 61, 66, 69, 74)):
         at(track, HIT - 0.15, strings(note, 9, 1900), pan=(k - 2.5) * 0.3, gain=0.22)
+    for k, note in enumerate((69, 74, 78, 81, 85)):  # the light opens: D major with its raised seventh
+        at(track, HIT + 0.25 * k, halo(note, 15), pan=(k - 2) * 0.4, gain=0.11)
+        at(track, 24 + 0.3 * k, halo(note - 5, 13), pan=(2 - k) * 0.4, gain=0.09)
+    for i, note in enumerate((62, 66, 69, 73, 74, 78, 81, 86)):
+        at(track, HIT + 0.9 + 0.17 * i, santoor(note), pan=-0.6 + 0.17 * i, gain=0.07)
     for bar in range(8):
         start = HIT + 2 + bar * 4 * BEAT
         chord = CHORDS[(bar // 4) % 4][(bar // 2) % 2]
