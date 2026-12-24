@@ -208,7 +208,7 @@ const film = { haze: 0.5, s: 0 };
     sea.geometry.setAttribute('position', new T.BufferAttribute(p, 3)); sea.geometry.setAttribute('k', new T.BufferAttribute(kk, 3)); }
 
   /* contest numbers, cut from the same metal as the name */
-  const figures = ['1574', '230', '31', '240+'].map((text) => {
+  const figures = ['1533', '230', '31', '240+'].map((text) => {
     const g = new T.Group(); const w = [...text].reduce((a, c) => a + LETTERS[c].w - 0.05, 0); let x = -w / 2;
     [...text].forEach((c) => { g.add(new T.Mesh(geo(c).clone().translate(x, 0, 0), M1)); x += LETTERS[c].w - 0.05; }); g.visible = false; scene.add(g); return { g, w };
   });
