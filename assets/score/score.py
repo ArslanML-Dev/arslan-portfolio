@@ -1,8 +1,9 @@
 """The score, written as code. Nothing here is sampled or borrowed.
 
-Scale: raag Yaman (D E F# G# A B C#). 16 bars at 72 bpm, rendered as three
-loops that share one clock: ground (drone and strings), tune (santoor and
-flute), drive (drums and low strings). film.js fades them per scene.
+Scale: raag Yaman (D E F# G# A B C#). 16 bars at 72 bpm, rendered as loops
+that share one clock: ground (drone and strings), tune (santoor and flute),
+drive (drums and low strings), crowd (the last scene) and organ (home, about
+and the end credits). score.js fades them per scene.
 
     pip install numpy scipy && python assets/score/score.py    # needs ffmpeg
 """
@@ -195,6 +196,42 @@ def crowd():
     return room(track, 3.0, 0.55)
 
 
+def organ(midi, seconds, full=0.5):
+    """A pipe organ note. `full` pulls out more stops: 0 is one soft flute rank, 1 is the whole case."""
+    n = int((seconds + 0.25) * SR)
+    t = np.arange(n) / SR
+    stops = ((0.5, 0.55 * full), (1, 1.0), (2, 0.5), (3, 0.34 * full), (4, 0.3 * full + 0.06), (6, 0.2 * full ** 2), (8, 0.14 * full ** 2))
+    out = np.zeros(n)
+    for foot, level in stops:
+        f = hz(midi) * foot
+        if level < 0.01 or f > 9000:
+            continue
+        for cents in (-2.2, 2.6):  # two ranks, never quite in tune
+            w = 2 * np.pi * f * 2 ** (cents / 1200) * t + rng.random() * 6.28
+            out += level * (np.sin(w) + 0.16 * np.sin(2 * w) + 0.07 * np.sin(3 * w))
+    speak = lowpass(rng.standard_normal(n), 3000) * np.exp(-t * 60) * 0.12  # the pipe takes a breath
+    return (out / 3 + speak) * np.clip(t / 0.035, 0, 1) * np.clip((seconds + 0.25 - t) / 0.25, 0, 1)
+
+
+# five notes turning inside bars of eight, so the pattern keeps landing somewhere new
+CELL = (0, 2, 1, 3, 2)
+
+
+def pipes():
+    """The organ loop: the turning pattern over long pedals, one breath per chord."""
+    track = np.zeros((2, LOOP))
+    for i in range(8):
+        chord = CHORDS[i // 2][i % 2]
+        add(track, i * 8, organ(chord[0] if chord[0] < 42 else chord[0] - 12, 8 * BEAT, 0.7), gain=0.3)
+        for k, note in enumerate(chord[1:]):
+            add(track, i * 8, organ(note, 8 * BEAT, 0.25), pan=(k - 1.5) * 0.4, gain=0.07)
+        for step in range(16):
+            note = chord[1:][CELL[(i * 16 + step) % 5]] + 12
+            swell = 0.75 + 0.25 * np.sin(np.pi * step / 16)
+            add(track, i * 8 + step / 2, organ(note, 0.36, 0.45), pan=0.35 * np.sin(step), gain=0.17 * swell)
+    return room(track, 4.6, 0.8)
+
+
 def save(name, track, peak):
     """Level the loop, wrap its ends, and write an mp3."""
     track = sosfilt(butter(2, 28, "high", fs=SR, output="sos"), track)
@@ -212,3 +249,4 @@ if __name__ == "__main__":
     save("tune", tune(), 0.5)
     save("drive", drive(), 0.6)
     save("crowd", crowd(), 0.55)
+    save("organ", pipes(), 0.5)

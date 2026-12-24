@@ -1,6 +1,6 @@
 /* The film behind the page. One camera, and a different way of filming each chapter:
-   a light falls (home), stage lamps (MindStage), dust (Bio Mantra), an aerial dive (Yatra AI),
-   hard cuts (contests), stillness (about), a night crowd (contact).
+   a light lands and a dark sun rises (home), stage lamps (MindStage), dust (Bio Mantra), an aerial dive (Yatra AI),
+   hard cuts (contests), stillness (about), an eclipse (credits), a night crowd (contact).
    The opening runs on time, everything after it runs on scroll. The page reads fine without this file. */
 const film = { haze: 0.5, s: 0 };
 (function take() {
@@ -69,22 +69,28 @@ const film = { haze: 0.5, s: 0 };
     float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
     float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<5;i++){s+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}`;
   const air = {
-    clock: { value: 0 }, wave: light.wave, land: light.land, amount: { value: 0 }, smog: { value: 0 }, paper: { value: 0 }, sun: { value: new T.Vector3(0, 0.05, -1) }, shade: { value: 0 }, portrait: { value: 0 },
+    clock: { value: 0 }, wave: light.wave, land: light.land, amount: { value: 0 }, smog: { value: 0 }, paper: { value: 0 }, sun: { value: new T.Vector3(0, 0.05, -1) }, shade: { value: 0 }, portrait: { value: 0 }, ecl: { value: new T.Vector4(0, 0, 1, 0) }, disc: { value: 0 }, spin: { value: 0 }, asp: { value: 1 },
     high: { value: new T.Color('#1d3558').convertSRGBToLinear() }, low: { value: new T.Color('#e39a6c').convertSRGBToLinear() }, core: { value: new T.Color('#ffdca6').convertSRGBToLinear() },
     fwd: { value: new T.Vector3() }, side: { value: new T.Vector3() }, rise: { value: new T.Vector3() },
   };
   const sky = new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({
     depthTest: false, depthWrite: false, uniforms: air,
     vertexShader: 'uniform vec3 fwd,side,rise;varying vec3 D;varying vec2 S;void main(){S=position.xy;D=fwd+side*S.x+rise*S.y;gl_Position=vec4(S,1.,1.);}',
-    fragmentShader: `varying vec3 D;varying vec2 S;uniform vec3 sun,high,low,core;uniform float clock,amount,shade,portrait,wave,smog,paper;uniform vec3 land;${NOISE}
+    fragmentShader: `varying vec3 D;varying vec2 S;uniform vec3 sun,high,low,core;uniform float clock,amount,shade,portrait,wave,smog,paper,disc,spin,asp;uniform vec4 ecl;uniform vec3 land;${NOISE}
       void main(){vec3 d=normalize(D);float up=d.y;vec2 q=vec2(atan(d.x,-d.z)*2.4,up*7.);q.x+=clock*.012;
         float f=fbm(q+1.6*fbm(q*.7+clock*.018));float g=max(dot(d,normalize(sun)),0.);
         vec3 c=mix(low*.42,high,smoothstep(-.04,.2,up+(f-.5)*.34));
         c+=low*pow(g,22.)*(.1+1.2*f)*.75+core*pow(g,170.)*(.5+.9*f);
         c+=mix(low,core,.4)*smoothstep(.5,.85,f)*pow(g,5.)*.3;
         c=mix(c,mix(high*.35,low*.55,f*f*1.2),smoothstep(.02,-.16,up)*.85);
-        float dark=portrait>.5?smoothstep(.35,-.55,S.y):smoothstep(.25,-.75,S.x);c=mix(c,vec3(.34,.27,.18)*(.55+.7*f)*mix(1.,1.5,paper),smog*.93);c=paper>.5?mix(c,vec3(.86,.83,.76),.72*shade*dark):c*(1.-.8*shade*dark);
-        vec3 o=normalize(land-cameraPosition);c*=smoothstep(wave*.2,wave*.2-.45,distance(d.xy,o.xy));gl_FragColor=vec4(c*amount,1.);}`,
+        float dark=portrait>.5?smoothstep(.35,-.55,S.y):smoothstep(.25,-.75,S.x);c=mix(c,vec3(.34,.27,.18)*(.55+.7*f)*mix(1.,1.5,paper),smog*.93);c=mix(c*(1.-.8*shade*dark),mix(c,vec3(.86,.83,.76),.72*shade*dark),paper);
+        vec3 o=normalize(land-cameraPosition);c*=smoothstep(wave*.2,wave*.2-.45,distance(d.xy,o.xy));c*=amount;
+        if(ecl.w>.001){vec2 e=vec2(S.x*asp,S.y)-ecl.xy;float r=length(e);vec2 w=e/max(r,1e-4);float x=r-ecl.z;float a=smoothstep(-.005,.005,x);
+          float s1=fbm(w*2.4+vec2(r*.5-clock*.06,clock*.03)),s2=fbm(w*8.+vec2(clock*.03,-r*2.));float bead=pow(max(dot(w,vec2(cos(spin),sin(spin))),0.),14.);
+          float g2=a*(exp(-x*2.6)*1.5*s1*s1+exp(-x*13.)*(.25+.6*s2))+exp(-abs(x)*75.)*(.5+1.8*bead)+bead*exp(-abs(x)*7.)*.9;g2*=ecl.w*(1.-.8*min(1.,shade*1.5)*dark);
+          c=mix(c,mix(vec3(.0012,.0016,.003),vec3(.66,.645,.6),paper),(1.-a)*disc);
+          c=mix(c+mix(vec3(.86,.4,.13),vec3(1.,.84,.58),clamp(g2*.7,0.,1.))*g2,mix(c,vec3(.98,.6,.24),clamp(g2*.62,0.,.9)),paper);}
+        gl_FragColor=vec4(c,1.);}`,
   }));
   sky.frustumCulled = false; sky.renderOrder = -10; scene.add(sky);
   const veils = [];
@@ -207,6 +213,25 @@ const film = { haze: 0.5, s: 0 };
     [...text].forEach((c) => { g.add(new T.Mesh(geo(c).clone().translate(x, 0, 0), M1)); x += LETTERS[c].w - 0.05; }); g.visible = false; scene.add(g); return { g, w };
   });
 
+  /* the arrival: a column of light comes down, and the ground throws sparks */
+  const beam = new T.Mesh(new T.PlaneGeometry(5, 14), new T.ShaderMaterial({
+    transparent: true, depthWrite: false, depthTest: false, blending: T.AdditiveBlending, uniforms: { on: { value: 0 }, head: { value: 0 }, wide: { value: 1 }, clock: air.clock },
+    vertexShader: 'varying vec2 P;void main(){P=position.xy+vec2(0.,7.);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+    fragmentShader: `varying vec2 P;uniform float on,head,wide,clock;${NOISE}
+      void main(){float y=P.y-head;float f=fbm(vec2(P.x*3.,P.y*.9+clock*9.));float x=abs(P.x+(f-.5)*.12*wide)/wide;
+        float a=exp(-x*26.)*1.6+exp(-x*7.)*(.15+.55*f)+exp(-x*2.2)*.07;a*=smoothstep(-.02,.25,y)*(.6+.4*smoothstep(7.,1.,y))*smoothstep(2.5,1.6,abs(P.x));gl_FragColor=vec4(mix(vec3(1.,.55,.2),vec3(1.,.93,.8),clamp(a,0.,1.))*a*on,1.);}`,
+  }));
+  beam.visible = false; beam.renderOrder = 5; scene.add(beam);
+  const sparks = new T.Points(new T.BufferGeometry(), new T.ShaderMaterial({
+    transparent: true, depthWrite: false, blending: T.AdditiveBlending, uniforms: { k: { value: 0 }, px: { value: 8 } },
+    vertexShader: 'attribute vec3 d;uniform float k,px;varying float o;void main(){float life=1.2+2.6*fract(d.x*7.3+d.z*3.1);float slow=(1.-exp(-k*2.2))/2.2;vec3 p=position+d*slow*5.;p.y+=-.55*k*k*.35;p.y=abs(p.y);p.x+=sin(k*2.+d.z*9.)*.08*k;o=clamp(1.-k/life,0.,1.);vec4 v=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*v;gl_PointSize=px*(1.+2.*fract(d.y*9.7))/max(-v.z,.4);}',
+    fragmentShader: 'varying float o;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(mix(vec3(1.,.35,.08),vec3(1.,.85,.6),o)*smoothstep(.5,.05,d)*o*1.8,1.);}',
+  }));
+  { const n = 420; const p = new Float32Array(n * 3); const d = new Float32Array(n * 3); const rnd = (i) => { const x = Math.sin(i * 41.37 + 2.7) * 43758.5453; return x - Math.floor(x); };
+    for (let i = 0; i < n; i += 1) { const a = rnd(i) * Math.PI * 2; const f = 0.25 + rnd(i + 700) ** 2 * 1.5; d.set([Math.cos(a) * f, (0.15 + rnd(i + 1400)) * f * 0.75, Math.sin(a) * f * 0.8], i * 3); }
+    sparks.geometry.setAttribute('position', new T.BufferAttribute(p, 3)); sparks.geometry.setAttribute('d', new T.BufferAttribute(d, 3)); }
+  sparks.visible = false; sparks.frustumCulled = false; scene.add(sparks);
+
   /* two small lights for the quiet moments */
   const dotTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'); const g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, '#fff'); g.addColorStop(0.18, 'rgba(255,255,255,.8)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new T.CanvasTexture(c); })();
   const dot = (colour) => { const s = new T.Sprite(new T.SpriteMaterial({ map: dotTex, color: colour, transparent: true, blending: T.AdditiveBlending, depthTest: false })); s.visible = false; scene.add(s); return s; };
@@ -244,7 +269,7 @@ const film = { haze: 0.5, s: 0 };
   const v = (x, y, z) => new T.Vector3(x, y, z);
   function look(pos, at, fov = 35, roll = 0) { cam.position.copy(pos); cam.up.set(Math.sin(roll), Math.cos(roll), 0); cam.fov = fov; cam.lookAt(at); cam.updateProjectionMatrix(); }
   function box(i, x, y, w, h, colour, power) { light.boxes.value[i].set(x, y, w, h); light.tint.value[i].set(colour).multiplyScalar(power); }
-  const reset = () => { [0, 1, 2].forEach((i) => box(i, 0, 0, 0.1, 0.1, '#000', 0)); Object.assign(lens.uniforms.pan.value, { x: 0, y: 0 }); lens.uniforms.rush.value = 0; lens.uniforms.blur.value = 0; lens.uniforms.flare.value = 0; lens.uniforms.fade.value = 1; lens.uniforms.mid.value.set(0.5, 0.5); screens.forEach((s) => { s.on = 0; }); gold.visible = blue.visible = false; light.ink.value = 1; light.soft.value = 0.5; light.base.value = 0.055; world('home'); air.smog.value = 0; heaven(0); lens.uniforms.wash.value = 0; mind.real = 1; phones.forEach((q) => { q.real = 1; }); kin.forEach((q) => { q.visible = false; }); lamps.forEach((l) => { l.visible = false; }); stops.forEach((l) => { l.visible = false; }); figures.forEach((f) => { f.g.visible = false; }); land.visible = false; sea.visible = false; swarm.visible = false; light.wave.value = 99; lens.uniforms.ring.value.w = 0; };
+  const reset = () => { [0, 1, 2].forEach((i) => box(i, 0, 0, 0.1, 0.1, '#000', 0)); Object.assign(lens.uniforms.pan.value, { x: 0, y: 0 }); lens.uniforms.rush.value = 0; lens.uniforms.blur.value = 0; lens.uniforms.flare.value = 0; lens.uniforms.fade.value = 1; lens.uniforms.mid.value.set(0.5, 0.5); screens.forEach((s) => { s.on = 0; }); gold.visible = blue.visible = false; light.ink.value = 1; light.soft.value = 0.5; light.base.value = 0.055; world('home'); air.smog.value = 0; heaven(0); lens.uniforms.wash.value = 0; mind.real = 1; phones.forEach((q) => { q.real = 1; }); kin.forEach((q) => { q.visible = false; }); lamps.forEach((l) => { l.visible = false; }); stops.forEach((l) => { l.visible = false; }); figures.forEach((f) => { f.g.visible = false; }); land.visible = false; sea.visible = false; swarm.visible = false; beam.visible = false; sparks.visible = false; air.ecl.value.w = 0; light.wave.value = 99; lens.uniforms.ring.value.w = 0; };
   /* every chapter has its own air: [high, low, core, strength] for night and for day */
   const lin = (hex) => new T.Color(hex).convertSRGBToLinear();
   const worlds = {
@@ -255,14 +280,15 @@ const film = { haze: 0.5, s: 0 };
     proof: [['#140406', '#b3202a', '#ff8d6b', 1], ['#e9ddd0', '#d9584c', '#ffd9c4', 1.25]],
     about: [['#24395f', '#a98fa6', '#f2b48c', 0.8], ['#a9c0dc', '#eab59c', '#ffe9d6', 0.95]],
     plain: [['#16243d', '#33415c', '#8a97b0', 1], ['#d6dfe6', '#e6e2da', '#ffffff', 1.4]],
-    night: [['#0d1a36', '#4b67a0', '#ffc98a', 1], ['#0d1a36', '#4b67a0', '#ffc98a', 1]],
+    night: [['#0d1a36', '#4b67a0', '#ffc98a', 1], ['#33406e', '#e0793f', '#ffd08a', 1.15]],
   };
   Object.values(worlds).forEach((w) => w.forEach((p) => { for (let i = 0; i < 3; i += 1) p[i] = lin(p[i]); }));
-  let day = 0; let power = 1;
+  let day = 0; let power = 1; const tint = new T.Color();
   function world(a, b = a, k = 0) {
-    const p = worlds[a][day]; const q = worlds[b][day];
-    air.high.value.copy(p[0]).lerp(q[0], k); air.low.value.copy(p[1]).lerp(q[1], k); air.core.value.copy(p[2]).lerp(q[2], k); power = lerp(p[3], q[3], k);
-    air.paper.value = day && b !== 'night' ? 1 : 0;
+    const p = worlds[a]; const q = worlds[b]; /* night to day is a slow sunrise, so `day` can be anything from 0 to 1 */
+    ['high', 'low', 'core'].forEach((n, i) => air[n].value.copy(p[0][i]).lerp(p[1][i], day).lerp(tint.copy(q[0][i]).lerp(q[1][i], day), k));
+    power = lerp(lerp(p[0][3], p[1][3], day), lerp(q[0][3], q[1][3], day), k);
+    air.paper.value = b === 'night' ? 0 : day;
   }
   const heaven = (amount, x = 0, y = 0.05, shade = 0, rays = amount * 0.75) => { light.rim.value = amount * 1.3; air.amount.value = amount * power; air.sun.value.set(x, y, -1); air.shade.value = shade; lens.uniforms.rays.value = rays; };
 
@@ -277,8 +303,8 @@ const film = { haze: 0.5, s: 0 };
     { a: 4.32, b: 4.58, at: 'L4', p: [-0.5, 0.1, 0.6], q: [-0.2, 0.2, 0.46], l: [0, 0.3, 0.1], x: [4, -2], c: '#ffe3bd' },
     { a: 4.58, b: 4.8, at: 'H8', p: [0.1, 0.36, 0.62], q: [0.1, 0.36, 0.36], l: [0.05, 0.36, 0], x: [-3, 4], c: '#ffffff' },
   ];
-  const home = () => { const t = Math.tan((35 * Math.PI) / 360); const d = Math.max((wide.w * (tall ? 1.14 : 1.16)) / (2 * t * cam.aspect), 3); return v(0, tall ? wide.h * 0.32 : 0.62, d); };
-  const homeAt = () => v(0, tall ? wide.h * 0.26 : -0.14, 0);
+  const home = () => { const t = Math.tan((35 * Math.PI) / 360); const d = Math.max((wide.w * (tall ? 1.14 : 1.16)) / (2 * t * cam.aspect), 3); return v(0, tall ? wide.h * 0.1 : 0.62, d); };
+  const homeAt = () => v(0, tall ? wide.h * -0.12 : -0.14, 0);
 
   function opening(t) {
     reset(); name.visible = wet.visible = true;
@@ -292,24 +318,33 @@ const film = { haze: 0.5, s: 0 };
       heaven(0.05 + 0.035 * glimpses.indexOf(g), 0, 0.05, 0, 0.3); lens.uniforms.fade.value = (g.a < 4 ? Math.min(1, (t - g.a) / 0.1) : 1); lens.uniforms.flare.value = 0.5;
       return;
     }
-    look(home(), homeAt());
     if (t < HIT) {
       if (t > 5.05) { /* silence, then one small light falls */
-        const k = (t - 5.05) / (HIT - 5.05); const l = light.land.value; gold.visible = true; gold.material.opacity = ramp(k, 0, 0.3); light.wave.value = 0;
-        gold.position.set(l.x, lerp(tall ? 3.4 : 2.5, 0.03, k ** 3), l.z); gold.scale.setScalar(0.2); lens.uniforms.pan.value.y = 0.05 * k * k;
+        const k = (t - 5.05) / (HIT - 5.05); const l = light.land.value; light.wave.value = 0; const up = 1 - ramp(k, 0.1, 0.95);
+        look(v(l.x + 0.5, 0.32, home().z * 0.42), v(l.x, 0.3 + up * 1.9, 0), 38, 0.05); /* we wait low, looking up at it */
+        fall(1, lerp(9, 0, k ** 2.2), lerp(0.25, 0.8, k)); lens.uniforms.pan.value.y = 0.09 * k * k; lens.uniforms.flare.value = 0.4 * k;
       } else lens.uniforms.fade.value = 0;
       return;
     }
     settle((t - HIT));
   }
-  /* full name: hard hit, then the light keeps drifting */
+  function fall(on, head, wide) {
+    const l = light.land.value; const b = beam.material.uniforms; beam.visible = on > 0.003; beam.position.set(l.x, 7, l.z);
+    b.on.value = on; b.head.value = head; b.wide.value = wide;
+  }
+  /* full name: it lands beside us, we are thrown back, and a dark sun lights up behind the name */
   function settle(k) {
     const hit = Math.exp(-k * 2.6); const h = home();
-    look(v(Math.sin(k * 0.25) * 0.35, h.y, h.z * (1 - 0.035 * hit)), homeAt());
+    const back = Math.exp(-k * 1.9); const l = light.land.value; const shake = 0.055 * Math.exp(-k * 3.2); const a = homeAt();
+    look(v(Math.sin(k * 0.25) * 0.35 + (l.x + 0.5) * back + Math.sin(k * 71) * shake, lerp(h.y, 0.3, back) + Math.sin(k * 87 + 1) * shake, h.z * (1 - 0.58 * back)), v(lerp(a.x, l.x, back), lerp(a.y, 0.3, back), 0), 35, 0.05 * back + Math.sin(k * 63) * shake * 0.35);
+    fall(Math.exp(-k * 2.1) * 1.5, 0, 0.8 + 2.2 * Math.min(1, k * 2)); if (k < 0.02) beam.visible = true;
+    sparks.visible = k < 4; sparks.position.set(l.x, 0, l.z); sparks.material.uniforms.k.value = k; sparks.material.uniforms.px.value = target.height * 0.02;
     const sweep = Math.sin(k * 0.32 - 0.9) * 7;
     box(0, sweep, 0.4, 3.2, 3.4, '#ffc78a', 0.85 + hit * 1.5);
     box(1, sweep - 9, 2, 1.1, 7, '#fff1dc', 0.8 + hit); box(2, sweep + 10, 3, 1.4, 6, '#6d97df', 0.55);
-    light.soft.value = 1.6; light.base.value = 0.62; light.ink.value = day ? 0.16 : 1; heaven(ramp(k, -1.2, 2.2) * (tall ? 0.58 : 0.7) + hit * 0.25, tall ? 0.1 : 0.045, tall ? 0.15 : 0.03, day * (tall ? 1 : 0.85), tall ? 0.3 : 0.6); lens.uniforms.wash.value = Math.exp(-k * 14) * 0.05;
+    light.soft.value = 1.6; light.base.value = 0.62; light.ink.value = lerp(1, 0.045, day); heaven(ramp(k, -1.2, 2.2) * (tall ? 0.58 : 0.7) + hit * 0.25, tall ? 0.1 : 0.045, tall ? 0.15 : 0.03, lerp(tall ? 0.85 : 0.55, tall ? 1 : 0.85, day), tall ? 0.3 : 0.6); lens.uniforms.wash.value = Math.exp(-k * 14) * 0.05;
+    const m = v(0, wide.h / 2, 0).project(cam); air.ecl.value.set(m.x * cam.aspect, m.y, (tall ? 0.42 : 0.74) * (1 - Math.exp(-k * 1.7)) + 0.02 * k / (1 + k), (0.42 + 1.5 * Math.exp(-k * 0.7)) * lerp(1, 0.7, day));
+    air.disc.value = 0.72 * lerp(1, 0.3, day); air.spin.value = 0.9 + k * 0.05;
     const c = light.land.value.clone().project(cam); light.wave.value = k < 4 ? k * 5.2 + 0.1 : 99;
     lens.uniforms.ring.value.set(c.x / 2 + 0.5, c.y / 2 + 0.5, k * 0.75, 0.07 * Math.exp(-k * 1.9)); /* where it lands, everything lights up */ lens.uniforms.flare.value = 0.5 + hit * 2.2; lens.uniforms.rush.value = hit * 0.05;
   }
@@ -322,7 +357,7 @@ const film = { haze: 0.5, s: 0 };
       settle(k); const h = cam.position.clone(); const e = clamp(s / 1.12); const z = e ** 2.6; const side = ramp(e, 0, 0.72);
       const p = v(lerp(h.x, hole.x, side), lerp(h.y, hole.y, side), lerp(h.z, -1.6, z));
       const a = homeAt(); const ahead = v(hole.x, hole.y, -11); look(p, v(lerp(a.x, ahead.x, side), lerp(a.y, ahead.y, side), lerp(a.z, ahead.z, side)), 35);
-      const near = ramp(e, 0.62, 0.86) * (1 - ramp(e, 0.93, 1)); lens.uniforms.rush.value = near * 0.22;
+      const near = ramp(e, 0.62, 0.86) * (1 - ramp(e, 0.93, 1)); lens.uniforms.rush.value = near * 0.3; cam.rotateZ(0.22 * ramp(e, 0.3, 0.95)); air.ecl.value.z *= 1 + 5 * e ** 2; air.ecl.value.w *= 1 - ramp(e, 0.55, 0.85); beam.visible = false;
       const c = hole.clone().project(cam); if (p.z > 0.3) lens.uniforms.mid.value.set(c.x / 2 + 0.5, c.y / 2 + 0.5);
       mind.on = ramp(e, 0.6, 0.9) * 1.4; mind.real = 0; lens.uniforms.wash.value = Math.max(lens.uniforms.wash.value, ramp(e, 0.88, 1) * 0.85);
       gold.visible = true; gold.material.opacity = ramp(e, 0.2, 0.5); gold.scale.setScalar(0.2); gold.position.set(hole.x, hole.y, lerp(-2, -7, e));
@@ -383,25 +418,32 @@ const film = { haze: 0.5, s: 0 };
     f.g.visible = true; const push = 1 - (1 - clamp(e)) ** 3; const slam = Math.exp(-e * 9); const fit = Math.max((f.w * (tall ? 1.16 : 1.5)) / (2 * Math.tan((35 * Math.PI) / 360) * cam.aspect), 2.6);
     look(v(q.p[0] * fit * 0.55, 0.36 + q.p[1] * fit * 0.4, q.p[2] * fit * lerp(1.16, 1, push) - slam * fit * 0.2), v(q.l[0] * f.w, (tall ? 0.1 : 0.3) + q.l[1], 0.1), 35, q.roll * lerp(1.3, 0.8, push));
     const sweep = lerp(q.x[0], q.x[1], clamp(e * 0.7 + Math.sin(k * 0.3) * 0.08)); box(0, sweep, 0.6, 1.5, 5, '#ffe9dc', 1.5 + slam); box(1, sweep + 5.5, 1, 0.5, 7, '#ff5a3c', 1.4); box(2, -sweep, 4.5, 7, 0.35, '#ff3326', 1);
-    light.base.value = 0.07; light.soft.value = 0.6; light.ink.value = day ? 0.45 : 1; heaven(0.3 + 0.5 * day, 0.02, 0.02, 0, 0.35);
+    light.base.value = 0.07; light.soft.value = 0.6; light.ink.value = lerp(1, 0.22, day); heaven(0.3 + 0.5 * day, 0.02, 0.02, 0, 0.35);
     lens.uniforms.pan.value.set(0.4 * slam * (i % 2 ? -1 : 1), 0); lens.uniforms.ring.value.set(0.5, 0.45, e * 1.6, 0.05 * Math.exp(-e * 6)); lens.uniforms.flare.value = 0.5 + slam;
   }
 
   /* about and skills: after the noise nothing moves but two lights */
   function still(s, k) {
-    reset(); const dim = ramp(s, 8.45, 8.8); world('about', 'plain', dim); const d = 8;
-    look(v(120, 1.6, d), v(120 + Math.sin(k * 0.1) * 0.15, 1.75, 0)); heaven(lerp(0.72, 0.5, dim), tall ? 0.05 : 0.3, tall ? 0.14 : -0.03, 1 - dim, 0.2 * (1 - dim));
-    lens.uniforms.wash.value = 0.5 * (1 - ramp(s, 7.5, 7.62)); lens.uniforms.blur.value = lerp(0.02, 0.006, ramp(s, 7.55, 7.95)) + dim * 0.014;
+    reset(); const dim = ramp(s, 8.4, 8.52); world('about', 'plain', dim); const d = 8;
+    look(v(120, 1.6, d), v(120 + Math.sin(k * 0.1) * 0.15, 1.75, 0)); heaven(lerp(0.72, lerp(0.16, 0.62, day), dim), tall ? 0.05 : 0.3, tall ? 0.14 : -0.03, 1 - dim, 0.2 * (1 - dim));
+    lens.uniforms.wash.value = 0.5 * (1 - ramp(s, 7.5, 7.62)); lens.uniforms.blur.value = lerp(0.02, 0.006, ramp(s, 7.55, 7.95)) * (1 - ramp(s, 8.5, 8.6));
     const near = ramp(s, 7.6, 8.4); const right = tall ? 0 : 2.25; [[gold, 1], [blue, -1]].forEach(([q, m]) => {
       q.visible = dim < 1; q.material.opacity = 0.95 * (1 - dim); q.scale.setScalar(m > 0 ? 0.95 : 0.8);
       q.position.set(120 + right + m * lerp(1.5, 0.34, near) * (tall ? 0.7 : 1), (tall ? 3.1 : 2) + Math.sin(k * 0.55 + m) * 0.12 + m * 0.1, 0);
     });
+    /* the end credits roll inside an eclipse: the light is all there, held back, and by the last line it gets out */
+    if (dim > 0) {
+      const q = clamp((s - 8.45) / 0.55); const out = ramp(q, 0.84, 1);
+      air.ecl.value.set(0, 0, (tall ? 0.8 : Math.min(1.2, cam.aspect * 0.7)) * (1 - 0.25 * out), dim * (tall ? lerp(0.2, 0.45, q) : lerp(0.3, 0.8, q)) + out * 1.8);
+      air.disc.value = dim * (1 - 0.5 * out); air.spin.value = lerp(3.5, 1.57, q); lens.uniforms.wash.value = Math.max(lens.uniforms.wash.value, 0.7 * ramp(q, 0.93, 1));
+    }
   }
 
   /* contact: the light gets home, and it was never the only one */
   function crowd(s, k) {
-    reset(); world('plain', 'night', ramp(s, 9, 9.12)); const end = ramp(s, 10.25, 10.4); const rise = ramp(s, 9, 9.9);
+    reset(); const end = ramp(s, 10.25, 10.4); world('night'); lens.uniforms.wash.value = 0.7 * (1 - ramp(s, 9, 9.2)); const rise = ramp(s, 9, 9.9);
     look(v(240, 1.7 + rise * 1.5, 8), v(240, 1.7 + rise * 0.75, 0), 38); heaven(0.62 * (1 - end), 0, -0.1, 0, 0.35 * (1 - end));
+    if (day > 0.01 && end > 0) { world('plain'); heaven(end * 0.9 * day, 0, 0.6, 0, 0); air.paper.value = 0; } /* by day the film ends in white, not black */
     sea.visible = end < 1; seaMat.uniforms.on.value = ramp(s, 9.02, 9.6) * (1 - end); seaMat.uniforms.clock.value = k; seaMat.uniforms.px.value = target.height * 0.011;
     lens.uniforms.blur.value = 0.004 + 0.012 * (1 - ramp(s, 9, 9.35)); guide(236, 4.6, 0, k); quiet(1 - end, k, s);
     if (end >= 1) { const fall = clamp((s - 10.45) / 0.3); kin.forEach((q) => { q.visible = false; }); blue.visible = false; gold.visible = fall > 0 && fall < 1; gold.material.opacity = Math.sin(fall * Math.PI) ** 0.5; gold.scale.setScalar(0.2); gold.position.set(240, 6.4 - fall * fall * 3, 0); }
@@ -438,16 +480,16 @@ const film = { haze: 0.5, s: 0 };
   }
   film.scrollFor = (s) => { const q = blocks.find((o) => s >= o.a && s <= o.b) || blocks[0]; if (q.stay === null) return q.top + ((s - q.a) / (q.b - q.a)) * q.size + 1;
     const held = q.size - innerHeight; return q.top + 1 + (s < q.stay ? ((s - q.a) / (q.stay - q.a)) * held : held + ((s - q.stay) / (q.b - q.stay)) * innerHeight); };
-  const root = document.documentElement; let tone = '';
+  const root = document.documentElement; let tone = ''; const dayNow = () => (root.classList.contains('day') ? 1 : 0);
   function frame(t, s) {
-    lens.uniforms.time.value = t % 10; air.clock.value = t; air.portrait.value = tall ? 1 : 0; film.s = s; day = root.classList.contains('day') ? 1 : 0;
+    lens.uniforms.time.value = t % 10; air.clock.value = t; air.portrait.value = tall ? 1 : 0; air.asp.value = cam.aspect; root.style.setProperty('--strong', ramp(s, 10.6, 10.9).toFixed(3)); film.s = s; day = film.day === undefined ? dayNow() : film.day;
     if (s < 0.004) opening(t); else rest(s, Math.max(0, t - HIT));
-    const dark = !day || (s < 0.004 && t < HIT + 0.9) || (s > 1.19 && s < 1.56) || (s > 6.12 && s < 6.27) || s > 9.03;
+    const dark = day < 0.5 || (s < 0.004 && t < HIT + 0.9) || (s > 1.19 && s < 1.56) || (s > 6.12 && s < 6.27) || (s > 9.03 && s < 10.33);
     if (tone !== (dark ? 'dark' : 'light')) { tone = dark ? 'dark' : 'light'; root.dataset.tone = tone; }
     panels.forEach(({ el, a, b, first, cut }) => {
       const span = Math.min(0.12, (b - a) * 0.3); let o = ramp(s, a, a + span) * (1 - ramp(s, b - span * 0.7, b));
       if (cut) o = s >= a && s < b ? 1 : 0;
-      if (first) o = (1 - ramp(s, 0.05, b)) * (s > 0.004 ? 1 : ramp(t, HIT + 0.7, HIT + 1.7));
+      if (first) o = (1 - ramp(s, 0.05, b)) * (s > 0.004 ? 1 : ramp(t, HIT + 1.2, HIT + 2.2));
       el.style.opacity = o; el.style.visibility = o > 0.01 ? 'visible' : 'hidden'; if (!first && !cut && !still0) el.style.transform = `translateY(${(1 - ramp(s, a, a + span * 1.6)) * 26}px)`;
     });
     cam.updateMatrixWorld(); const tan = Math.tan((cam.fov * Math.PI) / 360); const m = cam.matrixWorld;
@@ -464,7 +506,7 @@ const film = { haze: 0.5, s: 0 };
   let zero = performance.now(); let s = aimAt(scrollY); let moved = 0; let count = 0;
   if (still0 || s > 0.02) zero -= HIT * 1000 + 4000;
   film.replay = () => { zero = performance.now(); s = 0; };
-  film.time = () => (performance.now() - zero) / 1000;
+  film.HIT = HIT; film.time = () => (performance.now() - zero) / 1000;
   ['wheel', 'touchmove', 'keydown'].forEach((e) => addEventListener(e, () => { if (film.time() < HIT && scrollY > 4) zero = performance.now() - HIT * 1000; }, { passive: true }));
   let last = 0; let slow = 0;
   (function loop() {
@@ -473,6 +515,7 @@ const film = { haze: 0.5, s: 0 };
     let aim = aimAt(scrollY); if (still0) aim = poses.reduce((p, q) => (Math.abs(q - aim) < Math.abs(p - aim) ? q : p));
     if (Math.abs(aim - s) > 0.0005) moved = now;
     if (still0 || Math.abs(aim - s) > 1.1) s = aim; else { s += (aim - s) * (1 - Math.exp(-gap / 170)); if (Math.abs(aim - s) < 0.0005) s = aim; }
+    film.day = still0 || film.day === undefined ? dayNow() : film.day + (dayNow() - film.day) * (1 - Math.exp(-gap / 320)); if (Math.abs(dayNow() - film.day) < 0.004) film.day = dayNow(); else moved = now;
     count += 1; const resting = now - moved > 900 && film.time() > HIT + 5; if (resting && count % 2) return; /* half the work while someone reads */
     if (!resting) { slow = lerp(slow, Math.min(gap, 100), 0.05); if (slow > 26 && quality > 0.45) { quality -= 0.15; slow = 0; resize(); } } /* a slower phone gets softer pixels, never a stutter */
     frame(still0 ? HIT + 5 : film.time(), s);

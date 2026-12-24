@@ -40,7 +40,7 @@ const underSpy = new IntersectionObserver((entries) => {
   entries.forEach((e) => { if (e.isIntersecting) under.add(e.target); else under.delete(e.target); });
   root.classList.toggle('over', under.size > 0);
 }, { rootMargin: '0px 0px -92% 0px' });
-document.querySelectorAll('.card, .dial, .ledger, .letter, .credits section, .title :is(h2, h3, .lead)').forEach((el) => underSpy.observe(el));
+document.querySelectorAll('.card, .dial, .ledger, .letter, .credits > *:not(.roll), .title :is(h2, h3, .lead)').forEach((el) => underSpy.observe(el));
 /* scenes overlap while one cuts into the next, so the later one wins */
 const here = '-20% 0px -79% 0px';
 const inView = new Set();
@@ -78,8 +78,7 @@ const flightBtn = $('flight');
 const themeColour = document.querySelector('meta[name=theme-color]');
 function showFlight() {
   const day = root.classList.contains('day');
-  flightBtn.textContent = day ? 'Night' : 'Day';
-  flightBtn.setAttribute('aria-label', day ? 'Night, switch to the dark version' : 'Day, switch to the light version');
+  flightBtn.setAttribute('aria-checked', String(day)); /* both names stay visible, the current one is lit */
   themeColour.content = day ? '#e9e6df' : '#07080c';
 }
 flightBtn.addEventListener('click', () => {
@@ -94,7 +93,7 @@ showFlight();
 const doubts = {
   blue: 'Air scatters blue light far more than red, so blue reaches your eyes from the whole sky. It says so in my notes.',
   red: 'Evening light crosses much more air. The blue is gone by the time it reaches you, and red is left. That is in my notes too.',
-  hire: "That isn't in my notes, so I won't make something up. He did ask me to say yes.",
+  hire: 'Yes, and it is in my notes. Three AI products live. 330 automated tests keeping them honest. An air forecast with 26% lower error than the simple guess. He is in third year. Imagine him with your team.',
 };
 const asks = document.querySelectorAll('[data-ask]');
 asks.forEach((b) => {
@@ -193,6 +192,32 @@ function travel() {
   });
 }
 planTrip();
+
+/* ---------- The end credits roll on their own while nobody touches the page ---------- */
+(function credits() {
+  const box = $('credits'); const pause = $('roll-pause'); const bar = $('roll');
+  if (reduceMotion || !root.classList.contains('film')) { bar.hidden = true; return; }
+  let stopped = false; let touched = performance.now(); let y = 0; let last = 0; let running = false;
+  const wait = () => { touched = performance.now(); running = false; };
+  ['wheel', 'touchstart', 'touchmove', 'pointerdown', 'keydown'].forEach((e) => addEventListener(e, wait, { passive: true }));
+  pause.addEventListener('click', () => { stopped = !stopped; pause.textContent = stopped ? 'Roll credits' : 'Pause credits'; touched = stopped ? Infinity : 0; });
+  new IntersectionObserver(([e]) => {
+    bar.classList.toggle('on', e.isIntersecting);
+    if (e.isIntersecting) { wait(); last = 0; requestAnimationFrame(step); } else last = -1;
+  }, { rootMargin: '-45% 0px -45% 0px' }).observe(box);
+  function step(now) {
+    if (last < 0) return;
+    const gap = Math.min(now - (last || now), 120); last = now;
+    const busy = stopped || document.hidden || now - touched < 1600 || navLinks.classList.contains('open') || String(getSelection()) || (bar.contains(document.activeElement) === false && box.contains(document.activeElement));
+    if (busy) running = false;
+    else {
+      if (!running || Math.abs(scrollY - y) > 4) { running = true; y = scrollY; } /* a link or the scrollbar moved the page: carry on from there */
+      y += (gap * innerHeight) / 13000; /* one screen every 13 seconds, about the pace of a cinema */
+      scrollTo({ top: y, behavior: 'instant' });
+    }
+    requestAnimationFrame(step);
+  }
+}());
 
 /* ---------- Copy email + footer year ---------- */
 let toastTimer;
