@@ -1,5 +1,5 @@
 /* Arslan Khan portfolio: menu, day and night, and the small demo beside each project.
-   Works without sky.js and motion.js. */
+   Works without film.js and score.js. */
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -24,10 +24,14 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && navLinks
 document.addEventListener('click', (e) => { if (!e.target.closest('.nav-in')) setMenu(false); });
 const links = [...navLinks.querySelectorAll('a[href^="#"]')];
 links.forEach((a) => a.addEventListener('click', () => setMenu(false)));
-const spy = new IntersectionObserver((entries) => entries.forEach((e) => {
-  const a = links.find((l) => l.hash === `#${e.target.id}`);
-  if (a) { if (e.isIntersecting) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }
-}), { rootMargin: '-45% 0px -50% 0px' });
+/* scenes overlap while one cuts into the next, so the later one wins */
+const here = '-20% 0px -79% 0px';
+const inView = new Set();
+const spy = new IntersectionObserver((entries) => {
+  entries.forEach((e) => { if (e.isIntersecting) inView.add(e.target.id); else inView.delete(e.target.id); });
+  const now = links.filter((l) => inView.has(l.hash.slice(1))).pop();
+  links.forEach((l) => { if (l === now) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+}, { rootMargin: here });
 links.forEach((a) => { const s = document.querySelector(a.hash); if (s) spy.observe(s); });
 
 /* ---------- One button in the header that turns into what you need where you are ---------- */
@@ -35,9 +39,9 @@ const tool = $('tool');
 const email = ['Copy email', 'mailto:arslantechno05@gmail.com'];
 const tools = [
   ['#home', ...email],
-  ['.d-book', 'Open MindStage', 'https://mindstage-ai.vercel.app'],
-  ['.d-city', 'Open Bio Mantra', 'https://biomantra.vercel.app'],
-  ['.d-map', 'Open Yatra AI', 'https://yatra-ai-xi.vercel.app'],
+  ['#mindstage', 'Open MindStage', 'https://mindstage-ai.vercel.app'],
+  ['#biomantra', 'Open Bio Mantra', 'https://biomantra.vercel.app'],
+  ['#yatra', 'Open Yatra AI', 'https://yatra-ai-xi.vercel.app'],
   ['#proof', 'CodeChef profile', 'https://www.codechef.com/users/arslanml_dev'],
   ['#about', ...email],
   ['#skills', ...email],
@@ -48,7 +52,7 @@ const toolSpy = new IntersectionObserver((entries) => entries.forEach((e) => {
   const t = tools.find((k) => k.el === e.target);
   tool.textContent = t.text;
   tool.href = t.href;
-}), { rootMargin: '-45% 0px -50% 0px' });
+}), { rootMargin: here });
 tools.forEach((t) => toolSpy.observe(t.el));
 tool.addEventListener('click', (e) => { if (tool.href.startsWith('mailto:')) { e.preventDefault(); $('copy-email').click(); } });
 
@@ -59,7 +63,7 @@ function showFlight() {
   const day = root.classList.contains('day');
   flightBtn.textContent = day ? 'Night' : 'Day';
   flightBtn.setAttribute('aria-label', day ? 'Night, switch to the dark version' : 'Day, switch to the light version');
-  themeColour.content = day ? '#f4ecdd' : '#0a1220';
+  themeColour.content = day ? '#e7ece8' : '#0b1210';
 }
 flightBtn.addEventListener('click', () => {
   const day = root.classList.toggle('day');
@@ -96,14 +100,17 @@ const bands = [
   [Infinity, 'Severe', 'You can barely see the city.'],
 ];
 const pm = $('pm');
+/* the haze over the valley: the slider sets it, and film.js can thicken it during the change of scene */
+let extraFog = 0;
+function drawFog() { const own = clamp((Number(pm.value) - 12) / 300, 0, 1) ** 0.8 * 0.92; $('haze').style.opacity = own + (1 - own) * extraFog; }
+function setFog(v) { extraFog = v; drawFog(); }
 function showAir() {
   const v = Number(pm.value);
   const [, name, tip] = bands.find(([max]) => v <= max);
   const b = document.createElement('b');
   b.textContent = `${v} µg/m³, ${name}.`;
   $('pm-out').replaceChildren(b, ` ${tip}`);
-  $('smog').style.opacity = clamp((v - 12) / 300, 0, 1) ** 0.8;
-  window.smogLevel = v / 320;
+  drawFog();
 }
 pm.addEventListener('input', showAir);
 showAir();
@@ -129,10 +136,9 @@ function shortest(start, rest) {
 places.forEach((p) => {
   const g = make('g', p.start ? { class: 'pin home' } : { class: 'pin', role: 'button', tabindex: '0', 'aria-label': p.name }, $('pins'));
   make('circle', { cx: p.x, cy: p.y, r: 42, fill: 'transparent' }, g);
-  make('circle', { class: 'halo', cx: p.x, cy: p.y, r: 20 }, g);
-  make('path', { class: 'star', d: `M${p.x} ${p.y - 13}q1.6 11.400 13 13q-11.400 1.600-13 13q-1.600-11.400-13-13q11.400-1.600 13-13z` }, g);
-  p.num = make('text', { class: 'num', x: p.x + 16, y: p.y - 12 }, g);
-  const label = make('text', { x: p.x < 100 ? 48 : p.x, y: p.y + (p.x < 100 ? -28 : 42), 'text-anchor': p.x < 100 ? 'start' : 'middle' }, g);
+  make('circle', { class: 'spot', cx: p.x, cy: p.y, r: 15 }, g);
+  p.num = make('text', { class: 'num', x: p.x, y: p.y + 6 }, g);
+  const label = make('text', { x: p.x < 100 ? 48 : p.x, y: p.y + (p.x < 100 ? -28 : 46), 'text-anchor': p.x < 100 ? 'start' : 'middle' }, g);
   label.textContent = p.name;
   p.el = g;
   if (p.start) return;
@@ -151,7 +157,7 @@ function planTrip() {
     p.num.textContent = i >= 0 ? i + 1 : '';
   });
   $('route').setAttribute('d', `M${order.map((p) => `${p.x} ${p.y}`).join('L')}`);
-  $('map-out').textContent = !chosen.length ? 'Tap a star to start the trip.'
+  $('map-out').textContent = !chosen.length ? 'Tap a place to start the trip.'
     : `${order.map((p) => p.name).join(', ')}. I tried ${tried === 1 ? 'the only order' : `all ${tried} orders`} and kept the shortest.`;
   travel();
 }
@@ -176,7 +182,6 @@ function travel() {
   });
 }
 planTrip();
-document.addEventListener('travel', travel);
 
 /* ---------- Copy email + footer year ---------- */
 let toastTimer;
