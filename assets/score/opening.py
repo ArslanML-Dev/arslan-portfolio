@@ -1,16 +1,14 @@
-"""Sound for the opening, timed to the cuts in take.js. Original, raag Yaman in D.
+"""Sound for the opening, timed to the cuts in film.js. Original, raag Yaman in D.
 
-    pip install numpy scipy && python next/opening.py    # needs ffmpeg
+    pip install numpy scipy && python assets/score/opening.py    # needs ffmpeg
 """
 import subprocess
-import sys
 from pathlib import Path
 
 import numpy as np
 from scipy.signal import butter, sosfilt
 
-sys.path.insert(0, str(Path(__file__).parent.parent / "assets/score"))
-from score import BEAT, CHORDS, LOOP, SR, add, drum, flute, hz, lowpass, rng, room, santoor, strings, tanpura  # noqa: E402
+from score import BEAT, CHORDS, LOOP, SR, add, drum, flute, hz, lowpass, rng, room, santoor, strings, tanpura
 
 CUTS = (0.7, 1.95, 2.9, 3.6, 4.0, 4.32, 4.58)  # each glimpse of the name
 HIT = 6.0                           # the full name
@@ -57,6 +55,29 @@ def suspense():
     return track * np.clip((4.84 - t) / 0.04, 0, 1)  # then real silence
 
 
+def entrance():
+    """Four bars of slow, heavy walk after the name lands: big drum, late answer, low riff, brass on the turn."""
+    track = np.zeros((2, LOOP))
+    riff = ((0, 38), (0.75, 38), (1.5, 42), (2, 40), (2.75, 38), (3.25, 35), (3.5, 37))
+    for bar in range(4):
+        start = HIT + 2 + bar * 4 * BEAT
+        for beat, f0, g in ((0, 38, 0.95), (1.75, 42, 0.5), (2.5, 38, 0.8)):
+            at(track, start + beat * BEAT, drum(f0, 1.4), gain=g)
+        for beat, pan in ((1, -0.25), (3, 0.25)):
+            at(track, start + beat * BEAT, drum(96, 0.5, 1), pan=pan, gain=0.42)
+            at(track, start + beat * BEAT, drum(150, 0.25, 1), pan=-pan, gain=0.2)
+        for s in range(8):
+            at(track, start + s / 2 * BEAT, drum(210, 0.12, 1), pan=0.5, gain=0.05 if s % 2 else 0.09)
+        for beat, note in riff:
+            t = np.arange(int(0.9 * SR)) / SR
+            saw = lowpass(2 * ((hz(note) * t) % 1) - 1, 620) * np.exp(-t * 4) * np.clip(t / 0.006, 0, 1)
+            at(track, start + beat * BEAT, saw, gain=0.55)
+        if bar % 2:
+            at(track, start + 3 * BEAT, brass(33, 1.2, 900), gain=0.4)
+    at(track, HIT + 2 + 16 * BEAT, drum(34, 3.0), gain=0.8)  # and it lets go
+    return room(track, 1.6, 0.22)
+
+
 def payoff():
     track = np.zeros((2, LOOP))
     t = np.arange(int(0.9 * SR)) / SR  # one small light, falling
@@ -81,12 +102,12 @@ def payoff():
         if bar:
             for step, k in enumerate((0, 2, 3, 1)):
                 at(track, start + step * BEAT, santoor(chord[1:][k] + 12), pan=0.5 * np.sin(step * 1.7), gain=0.12)
-    at(track, 17.0, flute([(71, 1), (73, 1), (76, 3), (74, 1), (73, 4)]), pan=-0.12, gain=0.15)
+    at(track, 22.0, flute([(71, 1), (73, 1), (76, 3), (74, 1), (73, 4)]), pan=-0.12, gain=0.15)
     return room(track, 2.8, 0.55)
 
 
 if __name__ == "__main__":
-    mix = (suspense() + payoff())[:, :int(END * SR)]
+    mix = (suspense() + payoff() + 0.8 * entrance())[:, :int(END * SR)]
     mix = sosfilt(butter(2, 26, "high", fs=SR, output="sos"), mix)
     mix *= np.clip((END - np.arange(mix.shape[1]) / SR) / 5, 0, 1)
     mix = np.tanh(mix / np.abs(mix).max() * 1.7) * 0.8
