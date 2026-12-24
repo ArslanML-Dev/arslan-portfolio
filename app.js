@@ -196,3 +196,15 @@ $('copy-email').addEventListener('click', async (e) => {
   try { await navigator.clipboard.writeText(mail); say('Email copied.'); } catch { say(mail); }
 });
 $('year').textContent = new Date().getFullYear();
+
+/* ---------- The courtyard floor above the credits: eight-fold stars, ring by ring ---------- */
+(function floor() {
+  const ring = make('g', {}, $('floor'));
+  const point = (r, a) => `${(r * Math.cos(a)).toFixed(1)} ${(r * Math.sin(a)).toFixed(1)}`;
+  /* join every k-th of n points on a circle; n and k share no factor, so one line closes the star */
+  [[8, 3, 110], [16, 5, 230], [24, 7, 360], [32, 9, 490]].forEach(([n, k, r]) => {
+    make('circle', { r }, ring);
+    const pts = Array.from({ length: n }, (_, i) => point(r, (i * k * 2 * Math.PI) / n));
+    make('path', { d: `M${pts.join('L')}Z` }, ring);
+  });
+}());

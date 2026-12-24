@@ -34,6 +34,7 @@ HTML, CSS and JavaScript with no build step. Libraries are served from `vendor/`
 - **Camera:** each landscape is a `position: sticky` screen, and GSAP ScrollTrigger ties the camera to the scroll position. Lenis smooths the scroll.
 - **The name behind the mountain:** the photograph is split into two layers, sky and rock, with the heading between them.
 - **Score:** `assets/score/score.py` synthesises every sound with NumPy. The browser loads the three loops only when asked and fades them with Web Audio.
+- **Colour:** every scene has its own colour world. Red belongs to the contests and is used nowhere else.
 - **Loading:** a landscape is downloaded only when its scene is near.
 - **Reduced motion or no JavaScript:** everything is still readable, and nothing moves.
 
