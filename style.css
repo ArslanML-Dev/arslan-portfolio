@@ -42,7 +42,7 @@ strong { font-weight: 600; }
 
 /* ---------- navigation ---------- */
 .navbar { position: fixed; inset: 0 0 auto; z-index: 40; color: var(--over); transition: color .4s; }
-.navbar::before { content: ''; position: absolute; inset: 0 0 -34px; background: linear-gradient(rgba(var(--under), .86) 30%, rgba(var(--under), .55) 62%, rgba(var(--under), 0)); pointer-events: none; opacity: 0; transition: opacity .4s; }
+.navbar::before { content: ''; position: absolute; inset: 0 0 -34px; background: linear-gradient(rgba(var(--under), .86) 30%, rgba(var(--under), .55) 62%, rgba(var(--under), 0)); pointer-events: none; opacity: .55; transition: opacity .4s; }
 .over .navbar::before, html:not(.film) .navbar::before { opacity: 1; }
 .nav-in { position: relative; display: flex; align-items: center; gap: 1.2rem; width: min(1640px, 100% - clamp(2.5rem, 8vw, 8rem)); margin-inline: auto; height: 68px; }
 .nav-logo { font-weight: 700; font-stretch: 115%; text-decoration: none; margin-right: auto; padding: .8rem 0; white-space: nowrap; }
