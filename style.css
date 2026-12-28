@@ -106,7 +106,7 @@ strong { font-weight: 600; }
 /* Bio Mantra: a narrow sheet, so its own weather stays in view, then a dial you work with the scene behind it */
 .slim { display: block; width: min(600px, 100%); margin: 0; }
 .dial { width: min(600px, 100%); margin: 56vh 0 0; border-radius: 3px; }
-/* Yatra AI: the map comes first */
+/* Yatranama: the map comes first */
 .atlas { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); }
 
 /* ---------- demos ---------- */

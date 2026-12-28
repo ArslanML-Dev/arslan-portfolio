@@ -21,7 +21,7 @@ My portfolio is one page, directed as a short film that you play by scrolling. T
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/reel.jpg">
-    <img src="docs/assets/reel.webp" width="100%" alt="The film from the name to the contests: through the letter A to the MindStage lesson screen, which breaks into the grey air of Bio Mantra, up through cloud and down over the green map of Yatra AI, then metal numbers on red">
+    <img src="docs/assets/reel.webp" width="100%" alt="The film from the name to the contests: through the letter A to the MindStage lesson screen, which breaks into the grey air of Bio Mantra, up through cloud and down over the green map of Yatranama, then metal numbers on red">
   </picture>
 </p>
 
@@ -40,7 +40,7 @@ My portfolio is one page, directed as a short film that you play by scrolling. T
 
 | Project | Demo | What it shows |
 |:--|:--|:--|
-| [Yatra AI](https://github.com/ArslanML-Dev/yatra-ai) | Six stops in Lucknow | Tries every order of your stops and keeps the shortest |
+| [Yatranama](https://github.com/ArslanML-Dev/yatra-ai) (formerly Yatra AI) | Six stops in Lucknow | Tries every order of your stops and keeps the shortest |
 | [MindStage](https://github.com/ArslanML-Dev/mindstage) | Ask the notes | Answers come from the notes, or not at all |
 | [Bio Mantra](https://github.com/ArslanML-Dev/biomantra) | Haze in the scene | What each PM2.5 band on the CPCB scale looks like |
 

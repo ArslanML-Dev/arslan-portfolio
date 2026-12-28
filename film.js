@@ -1,5 +1,5 @@
 /* The film behind the page. One camera, and a different way of filming each chapter:
-   a light lands and a dark sun rises (home), stage lamps (MindStage), dust (Bio Mantra), an aerial dive (Yatra AI),
+   a light lands and a dark sun rises (home), stage lamps (MindStage), dust (Bio Mantra), an aerial dive (Yatranama),
    hard cuts (contests), stillness (about), an eclipse (credits), a night crowd (contact).
    The opening runs on time, everything after it runs on scroll. The page reads fine without this file. */
 const film = { haze: 0.5, s: 0 };
@@ -394,7 +394,7 @@ const film = { haze: 0.5, s: 0 };
     else crowd(s, k);
   }
 
-  /* Yatra AI: out of the cloud, a long fast dive over a green country drawn like a map, then calm */
+  /* Yatranama: out of the cloud, a long fast dive over a green country drawn like a map, then calm */
   function aerial(s, k) {
     reset(); world('yatra'); land.visible = true; const g = clamp((s - 4.6) / 0.8); const u = 1 - (1 - g) ** 2.3; const calm = clamp((s - 5.35) / 0.85); const out = ramp(s, 6.05, 6.2);
     const d = tall ? 14.8 : 8 * Math.max(1, 1.78 / cam.aspect); const c = v(LAND, 7.4, 2 - d); const p = flight.getPoint(u); p.x += LAND + Math.sin(calm * 1.4) * 0.9;

@@ -13,7 +13,7 @@ The opening is the only part that runs on time. It lasts six seconds until the l
 | 0 | Home | Glimpses of the metal, silence, a column of light, then the name in front of an eclipse |
 | 1.5 | MindStage | Through the letter A, then stage lamps come on one by one over a lesson screen |
 | 2.45 | Bio Mantra | The screen breaks into dust, and the haze follows the PM2.5 demo |
-| 4.15 | Yatra AI | Up through a cloud and a long dive over a green contour map |
+| 4.15 | Yatranama | Up through a cloud and a long dive over a green contour map |
 | 6.05 | Contests | Hard cuts between four metal numbers |
 | 7.5 | About | Nothing moves but two lights |
 | 8.45 | Credits | Skills and education roll inside an eclipse |
@@ -40,4 +40,4 @@ three.js is served from `vendor/`, so the strict Content-Security-Policy in `ver
 
 ## Looking at one frame
 
-Open the site with `/#film` and call `filmFrame(seconds, s)` in the console. `filmFrame(14, 5.7)` is the Yatra AI chapter.
+Open the site with `/#film` and call `filmFrame(seconds, s)` in the console. `filmFrame(14, 5.7)` is the Yatranama chapter.

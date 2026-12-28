@@ -1,6 +1,6 @@
 # Arslan Khan
 
-> B.Tech CSE (Data Science) student, batch 2028, who has built and deployed 3 live AI products: MindStage, Bio Mantra and Yatra AI.
+> B.Tech CSE (Data Science) student, batch 2028, who has built and deployed 3 live AI products: MindStage, Bio Mantra and Yatranama (formerly Yatra AI).
 
 - [Portfolio](https://arslan-portfolio-dusky.vercel.app/): projects, contests, skills and contact
 - [Resume (PDF)](https://arslan-portfolio-dusky.vercel.app/resume.pdf)
@@ -10,4 +10,4 @@
 ## Projects
 - [MindStage](https://mindstage-ai.vercel.app): a topic or a teacher's notes become a drawn lesson for the class
 - [Bio Mantra](https://biomantra.vercel.app): forecasts tomorrow's air and follows local reports until they are solved
-- [Yatra AI](https://yatra-ai-xi.vercel.app): a personalised AI travel companion, starting with Lucknow
+- [Yatranama](https://yatra-ai-xi.vercel.app): a personalised AI travel companion for India, starting with Lucknow (formerly Yatra AI)
