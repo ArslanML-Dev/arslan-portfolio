@@ -90,10 +90,10 @@
             <p class="tag">AI classroom platform for teachers and students. Nov 2026 to now.</p>
             <p class="premise">I know the class where the board fills up and everyone copies instead of understanding. MindStage is the class I wanted. A teacher names a topic or uploads notes, and it comes back as a visual lesson for the smartboard.</p>
             <ul class="pts">
-              <li>Doubts go through a <strong>RAG pipeline</strong> (pgvector + Gemini). It searches the teacher's notes, answers only from them and shows the passages it used.</li>
+              <li>Doubts go through a <strong>RAG pipeline</strong> (pgvector + Gemini). It searches the teacher's notes, answers only from them and shows the passages it used. Students can ask by voice, in English or <strong>11 Indian languages</strong>.</li>
               <li>Every Gemini lesson has to pass a strict <strong>Pydantic schema</strong>. Break the rules and it goes back for another take, up to three times.</li>
               <li>Live classes run on a <strong>6-letter room code</strong>. WebSockets move every screen together and stream answers back as live charts. On autopilot, the lesson waits when a quarter of the room taps "I'm lost".</li>
-              <li>After the bell, quiz questions return as flashcards after 1, 3, 7 and 16 days. <strong>47 tests</strong> run in CI.</li>
+              <li>After the bell, quiz questions return as flashcards after 1, 3, 7 and 16 days. <strong>More than 150 tests</strong> run in CI.</li>
             </ul>
             <p class="stack">Python, FastAPI, PostgreSQL + pgvector, Gemini API, WebSockets, Next.js, Docker</p>
             <p class="go"><a class="btn btn-full" href="https://mindstage-ai.vercel.app" target="_blank" rel="noopener">Open MindStage</a><a class="btn btn-line" href="https://github.com/ArslanML-Dev/mindstage" target="_blank" rel="noopener">Code</a></p>
@@ -122,15 +122,15 @@
         <div class="card slim">
         <div class="facts">
             <p class="tag">Air-quality forecasting and climate-action app. Oct 2026 to now.</p>
-            <p class="premise">Every winter in Lucknow the AQI turns red, everyone posts a screenshot, and nothing else happens. Bio Mantra tells a campus what tomorrow's air will be like and why, then gives people points for doing something about it.</p>
+            <p class="premise">Every winter in Lucknow the AQI turns red, everyone posts a screenshot, and nothing else happens. Bio Mantra turns the science into words anyone can follow: what tomorrow's air will be like, why, and what you can do about it.</p>
             <p class="figure"><b>26%</b> lower error than guessing tomorrow will be like today (MAE 18.1 vs 24.3 µg/m³)</p>
             <ul class="pts">
               <li><strong>LightGBM</strong>, trained on <strong>37,008 hourly readings</strong>, forecasts next-day PM2.5 and catches Poor-or-worse days with <strong>77% recall</strong>.</li>
-              <li><strong>SHAP</strong> turns each forecast into one plain sentence, in English or Hindi.</li>
-              <li>Eco-action photos are hard to fake. Each one faces a clock check, a campus geofence and a duplicate check before <strong>YOLOv8</strong> looks at it, and the uncertain ones go to a person.</li>
-              <li>A verified dumping report stays on the map as a hotspot until a verified clean-up closes it. <strong>73 tests</strong> run in CI.</li>
+              <li><strong>SHAP</strong> turns each forecast into one plain sentence. The site reads in English, Hindi and ten more Indian languages.</li>
+              <li>Eco-action photos are hard to fake. Each one faces a clock check, a location check and a duplicate check before <strong>YOLOv8</strong> looks at it, and the uncertain ones go to a person.</li>
+              <li>A verified dumping report stays on the map as a hotspot until a verified clean-up closes it. <strong>More than 150 tests</strong> run in CI.</li>
             </ul>
-            <p class="stack">Python, LightGBM, SHAP, Pandas, YOLOv8, FastAPI, SQLite, React + Capacitor, Docker</p>
+            <p class="stack">Python, LightGBM, SHAP, Pandas, YOLOv8, FastAPI, PostgreSQL, React + Capacitor, Docker</p>
             <p class="go"><a class="btn btn-full" href="https://biomantra.vercel.app" target="_blank" rel="noopener">Open Bio Mantra</a><a class="btn btn-line" href="https://github.com/ArslanML-Dev/biomantra" target="_blank" rel="noopener">Code</a></p>
         </div>
         </div>
@@ -165,8 +165,8 @@
             <ul class="pts">
               <li><strong>Gemini</strong> reads the request and picks only real places from the guide. If it fails, my rule engine takes over with place scoring, a <strong>theme for each day</strong> and time slots.</li>
               <li>The route comes alive as a <strong>3D flyover</strong> (MapLibre), and a route map compares road, walking and metro.</li>
-              <li>You can plan by <strong>voice</strong>, and navigation text comes in 16 languages.</li>
-              <li>The SOS page works offline, for the day the trip doesn't go to plan. <strong>242 tests</strong> run in CI.</li>
+              <li>You can plan by <strong>voice</strong>, and live navigation speaks the turns in 17 languages.</li>
+              <li>The SOS page works offline, for the day the trip doesn't go to plan. <strong>More than 300 tests</strong> run in CI.</li>
             </ul>
             <p class="stack">TypeScript, Next.js, Gemini API, Leaflet + OpenStreetMap, MapLibre GL, Web Speech API</p>
             <p class="go"><a class="btn btn-full" href="https://yatra-ai-xi.vercel.app" target="_blank" rel="noopener">Open Yatranama</a><a class="btn btn-line" href="https://github.com/ArslanML-Dev/yatra-ai" target="_blank" rel="noopener">Code</a></p>
@@ -217,7 +217,7 @@
           <img src="photo.jpg" alt="Portrait of Arslan Khan" width="840" height="840" loading="lazy" />
           <div>
           <p>I'm Arslan, a third-year B.Tech CSE (Data Science) student from Lucknow, studying at GL Bajaj in Greater Noida. I daydream a lot. The dreams that survive the night get a repo, a database and a live link.</p>
-          <p>I build the whole thing: the model, the API and the deploy. I want to be an AI/ML engineer whose work people use on an ordinary Tuesday. Away from the laptop I swim freestyle and sketch portraits.</p>
+          <p>I build the whole thing: the model, the API and the deploy. My projects sit between people who know a subject deeply and everyone else: teachers and their class, climate science and a street, a city and its visitors. I want to be an AI/ML engineer whose work people use on an ordinary Tuesday. Away from the laptop I swim freestyle and sketch portraits.</p>
           <p class="want">Looking for <strong>AI/ML and SDE internships</strong>.</p>
           </div>
         </div>
