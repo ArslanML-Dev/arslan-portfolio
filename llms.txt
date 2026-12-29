@@ -9,5 +9,5 @@
 
 ## Projects
 - [MindStage](https://mindstage-ai.vercel.app): a topic or a teacher's notes become a drawn lesson for the class
-- [Bio Mantra](https://biomantra.vercel.app): forecasts tomorrow's air and follows local reports until they are solved
+- [Bio Mantra](https://biomantra.vercel.app): forecasts tomorrow's air, explains it in plain words and follows local reports until they are solved
 - [Yatranama](https://yatra-ai-xi.vercel.app): a personalised AI travel companion for India, starting with Lucknow (formerly Yatra AI)
