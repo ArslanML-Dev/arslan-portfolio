@@ -58,7 +58,7 @@
         <div class="title intro" data-on="-1 0.28">
           <h1 class="sr">Arslan Khan</h1>
           <p class="lead">Nobody handed me the part, so I wrote one.</p>
-          <p class="hero-intro">I'm a third-year student with <strong>3 AI products live</strong>. One teaches a class from the teacher's own notes. One forecasts tomorrow's air with 26% lower error than the simple guess. One plans your days in Lucknow. <strong>AI/ML Engineer, GenAI, Python.</strong> B.Tech CSE (Data Science), batch 2028.</p>
+          <p class="hero-intro">I'm a third-year student with <strong>3 AI products live</strong>. One teaches a class from the teacher's own notes. One forecasts tomorrow's air with 27% lower error than the simple guess. One plans your days in Lucknow. <strong>AI/ML Engineer, GenAI, Python.</strong> B.Tech CSE (Data Science), batch 2028.</p>
           <p class="go">
             <a href="#projects" class="btn btn-full">See the projects</a>
             <a href="resume.pdf" target="_blank" rel="noopener" class="btn btn-line">Resume (PDF)</a>
@@ -123,11 +123,11 @@
         <div class="facts">
             <p class="tag">Air-quality forecasting and climate-action app. Oct 2026 to now.</p>
             <p class="premise">Every winter in Lucknow the AQI turns red, everyone posts a screenshot, and nothing else happens. Bio Mantra turns the science into words anyone can follow: what tomorrow's air will be like, why, and what you can do about it.</p>
-            <p class="figure"><b>26%</b> lower error than guessing tomorrow will be like today (MAE 18.1 vs 24.3 µg/m³)</p>
+            <p class="figure"><b>27%</b> lower error than guessing tomorrow will be like right now (MAE 18.6 vs 25.6 µg/m³). Tested over two years with the weather forecasts of those days, against the CAMS air model.</p>
             <ul class="pts">
-              <li><strong>LightGBM</strong>, trained on <strong>37,008 hourly readings</strong>, forecasts next-day PM2.5 and catches Poor-or-worse days with <strong>77% recall</strong>.</li>
+              <li><strong>LightGBM</strong>, trained on <strong>37,008 hourly readings</strong>, forecasts next-day PM2.5 and catches Poor-or-worse days with <strong>76% recall</strong>. Against a tougher guess, the last 24 hours, its error is 13% lower.</li>
               <li><strong>SHAP</strong> turns each forecast into one plain sentence, in English or Hindi.</li>
-              <li>Eco-action photos are hard to fake. Each one faces a clock check, a location check and a duplicate check before <strong>YOLOv8</strong> looks at it, and the uncertain ones go to a person.</li>
+              <li>Every eco-action photo faces a clock check, a location check and a duplicate check before <strong>YOLOv8</strong> looks at it, and the uncertain ones go to a person.</li>
               <li>A verified dumping report stays on the map as a hotspot until a verified clean-up closes it. <strong>More than 150 tests</strong> run in CI.</li>
             </ul>
             <p class="stack">Python, LightGBM, SHAP, Pandas, YOLOv8, FastAPI, PostgreSQL, React + Capacitor, Docker</p>
