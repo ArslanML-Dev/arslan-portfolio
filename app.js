@@ -93,7 +93,7 @@ showFlight();
 const doubts = {
   blue: 'Air scatters blue light far more than red, so blue reaches your eyes from the whole sky. It says so in my notes.',
   red: 'Evening light crosses much more air. The blue is gone by the time it reaches you, and red is left. That is in my notes too.',
-  hire: 'Yes, and it is in my notes. Three AI products live. More than 600 automated tests keeping them honest. An air forecast with 26% lower error than the simple guess. He is in third year. Imagine him with your team.',
+  hire: 'Yes, and it is in my notes. Three AI products live. More than 600 automated tests keeping them honest. An air forecast with 27% lower error than the simple guess. He is in third year. Imagine him with your team.',
 };
 const asks = document.querySelectorAll('[data-ask]');
 asks.forEach((b) => {
